@@ -1,11 +1,41 @@
-# Links and Page Relations
+# Hierarchical Relationships
+**Pages can be logically related to one another, in that the content on those pages is related. This section describes how pages can be related to one another in a logical hierarchy. This hierarchy is independent of the physical locations of those pages in the file system.**
 
-**Pages can be logically related to one another, in that the content on those pages is related. The logical relation between pages is independent of the physical locations of those pages in the file system.*
+A **logical relative** to a page A, is another page B that is related in content to A. The logical relation between A and B has nothing to do with their locations in the file directory, but rather a &ldquo;semantic filetree&rdquo; that describes how the pages are related. For example, the **logical root** is the home page of the site. This file may or may not exist at the root of the filetree.
 
-A *logical relative* to a page **A**, is another page **B** that is related in content to **A**. The logical relation between **A** and **B** has nothing to do with their locations in the file directory, but rather a &ldquo;semantic filetree&rdquo; that describes how the pages are related. For example, the *logical root* is the home page of the site. This file may or may not exist at the root of the filetree.
+Page B can be related to page A in different ways:
 
-Page **B** can be related to page **A** in different ways:
+- B may be a **logical child** of A, indicating that the content of B is a subset or tangential extension of the content of A.
+- B may be a **logical sibling** of A, but only if A and B are both *children* of the same page (say, page C).
 
-- **B** may be a <dfn id="d-logical-child>logical child</dfn> of **A**, indicating that the content of **B** is a subset or tangential extension of the content of **A**.
-- **B** may be a *logical sibling* of **A**, but only if **A** and **B** are both [children](d-logical-child) of the same page. This implication is unidirectional. That is, if A and B are children of the same parent C, they may not be logical siblings: they may be in separate groups of children of C. In that case, A and B can be thought of as “step-siblings.”
+  Note: This implication is unidirectional. That is, if A and B are children of the same parent C, they are *not necessarily* logical siblings: they may be in separate groups of children of C. In that case, A and B can be thought of as &ldquo;step-siblings.&rdquo;
 - B may be the unique logical parent of A, in other words, A is a child of B.
+
+There are also extended hierarchical relationships between pages:
+
+- B may be a **logical descendant** of A, which means exactly one of the following is true:
+  - either B is a *child* of A (in which case we say B is a &ldquo;direct descendant&rdquo; of A),
+  - or B is a child of a *descendant* of A. (This term is recursively defined.)
+- B may be a **logical ancestor** of A, meaning exactly one is true:
+  - either B is the *unique parent* of A (we say B is the &ldquo;direct ancestor&rdquo; of A),
+  - or B is the unique parent of an *ancestor* of A. (This term is recursively defined.)
+
+# Using the `rel` Attribute
+**When an `a` Element links the current document to another document, the `rel` attribute can be used to describe the relationship between the current document and the linked document. This relationship may be hierarchical, as described above, but there are also other types of relationships.**
+
+## Hierarchical `rel` values
+The following values can be used on an anchor&rsquo;s `rel` attribute to describe the hierarchical relationship between the current page and the linked page. More than one value may be specified (for example, `rel="top ancestor"`).
+
+*These values are not in [the HTML5 specification](http://www.w3.org/TR/html51/) and are not endorsed by the W3C. Nor are these values in the [Microformats specification](http://microformats.org/wiki/existing-rel-values).*
+
+- `rel="top"` &mdash; The anchor links to the *logical root*, that is, the common logical ancestor of all pages in the site. This value implies `rel="ancestor"`.
+- `rel="ancestor"` &mdash; The anchor links to a logical ancestor (which is possibly the parent) of the page.
+- `rel="parent"` &mdash; The anchor links to the unique logical parent of the page. This value implies `rel="ancestor"`.
+- `rel="sibling"` &mdash; The anchor links to a logical sibling of the page.
+- `rel="this"` &mdash; The anchor links to the current page. This value implies `rel="sibling"`.
+- `rel="child"` &mdash; The anchor links to a logical child of the page. This value implies `rel="descendant"`.
+- `rel="descendant"` &mdash; The anchor links to a logical descendant (which is possibly a child) of the page.
+
+Anchors on a page whose `href` attribute value begins with `#` link to the current document. If there is no `rel` attribute, or if the `rel` attribute exists but does not have a corresponding value, the said anchor&rsquo;s relationship implies `rel="this"`.
+
+The value of the `rel` attribute may also contain other tokens as well. In the case of conflicting tokens (e.g., `rel="parent child"`), the latter must be considered and the former must be disregarded.
