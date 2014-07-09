@@ -1,4 +1,5 @@
 # Hierarchical Relationships
+
 > Pages can be logically related to one another, in that the content on those pages is related. This section describes how pages can be related to one another in a logical hierarchy. This hierarchy is independent of the physical locations of those pages in the file system.
 
 A **logical relative** to a page A, is another page B that is related in content to A. The logical relation between A and B has nothing to do with their locations in the file directory, but rather a &ldquo;semantic filetree&rdquo; that describes how the pages are related. For example, the **logical root** is the home page of the site. This file may or may not exist at the root of the filetree.
@@ -20,13 +21,27 @@ There are also extended hierarchical relationships between pages:
   - either B is the *parent* of A (we say B is the &ldquo;direct ancestor&rdquo; of A),
   - or B is the parent of an *ancestor* of A. (This term is recursively defined.)
 
+The following table summarizes the properties of page relationships. For more information, see [Properties of Mathematical Relations]. The relations in this table are described as they apply to all *non-root* pages.
+
+relation | reflexivity | symmetry | transitivity | connectivity | left-total | surjective | right-unique | injective
+:--------: | ----------- | -------- | ------------ | ------------ | ---------- | ---------- | ------------ | ---------
+**descendant of** | antireflexive | antisymmetric | TRANSITIVE | unconnected | LEFT-TOTAL | not surjective | not right-unique | not injective
+**child of** | antireflexive | antisymmetric | antitransitive | unconnected | LEFT-TOTAL | not surjective | RIGHT-UNIQUE | not injective
+**sibling of** | REFLEXIVE | SYMMETRIC | TRANSITIVE | unconnected | not left-total | not surjective | not right-unique | not injective
+**parent of** | antireflexive | antisymmetric | antitransitive | unconnected | not left-total | SURJECTIVE | not right-unique | INJECTIVE
+**ancestor of** | antireflexive | antisymmetric | TRANSITIVE | unconnected | not left-total | SURJECTIVE | not right-unique | not injective
+
+
+
 # Using the `rel` Attribute
+
 > When an `a` Element links the current document to another document, the `rel` attribute can be used to describe the relationship between the current document and the linked document. This relationship may be hierarchical, as described above, but there are also other types of relationships. This section only discusses hierarchical relationships.
 
-## Hierarchical `rel` values
+## Hierarchical `rel` Values
+
 The following values can be used on an anchor&rsquo;s `rel` attribute to describe the hierarchical relationship between the current page and the linked page. More than one value may be specified (for example, `rel="top ancestor"`).
 
-*Caution: These values are not in [the HTML5 specification](http://www.w3.org/TR/html51/) and are not endorsed by the W3C. Nor are these values in the [Microformats specification](http://microformats.org/wiki/existing-rel-values).*
+*Caution: These values are not in [the HTML5 specification](http://www.w3.org/TR/html51/links.html#linkTypes) and are not endorsed by the W3C. Nor are these values in the [Microformats specification](http://microformats.org/wiki/existing-rel-values).*
 
 <dl>
 <dt><code>rel="top"</code></dt>
@@ -45,6 +60,20 @@ The following values can be used on an anchor&rsquo;s `rel` attribute to describ
   <dd>The anchor links to a logical descendant (which is possibly a child) of the page.</dd>
 </dl>
 
-Anchors on a page whose `href` attribute value begins with `#` link to the current document. If there is no `rel` attribute, or if the `rel` attribute exists but does not have a corresponding value, the said anchor&rsquo;s relationship implies `rel="this"`.
+Anchors on a page whose `href` attribute value begins with `#` link to the current page. If there is no `rel` attribute, or if the `rel` attribute exists but does not have a corresponding value, the said anchor&rsquo;s relationship implies `rel="this"`.
 
 The value of the `rel` attribute may also contain other tokens as well. In the case of conflicting tokens (e.g., `rel="parent child"`), the latter must be considered and the former must be disregarded.
+
+## Other `rel` Values
+The following values are described in [the HTML5 specification](http://www.w3.org/TR/html51/links.html#linkTypes) and are endorsed by the W3C. In addition, there are some `rel` values that are not described in HTML5 but are still valid, as described by the [WHATWG](http://www.whatwg.org/specs/web-apps/current-work/multipage/links.html#linkTypes) and in the [Microformats specification](http://microformats.org/wiki/existing-rel-values).
+
+<dl>
+<dt><code>rel="next"</code></dt>
+  <dd>The current page is part of a sequence, and the anchor links to the next page in the sequence. The next page may be a sibling, in which case use <code>rel="next sibling"</code>.</dd>
+<dt><code>rel="prev"</code></dt>
+  <dd>The current page is part of a sequence, and the anchor links to the previous page in the sequence. The previous page may be a sibling, in which case use <code>rel="prev sibling"</code>.</dd>
+<dt><code>rel="external"</code></dt>
+  <dd>The anchor links to a page that is not part of the same site.</dd>
+</dl>
+
+Anchors on a page whose `href` attribute value begins with `http://` or `https://` *could possibly* link to an external page. If the domain name in the URL is not that of the same page, the link is definitely external. In this case, if there is no `rel` attribute, or if the `rel` attribute exists but does not have a corresponding value, the said anchor&rsquo;s relationship implies `rel="external"`.
