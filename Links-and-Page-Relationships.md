@@ -1,5 +1,5 @@
 # Hierarchical Relationships
-**Pages can be logically related to one another, in that the content on those pages is related. This section describes how pages can be related to one another in a logical hierarchy. This hierarchy is independent of the physical locations of those pages in the file system.**
+> Pages can be logically related to one another, in that the content on those pages is related. This section describes how pages can be related to one another in a logical hierarchy. This hierarchy is independent of the physical locations of those pages in the file system.
 
 A **logical relative** to a page A, is another page B that is related in content to A. The logical relation between A and B has nothing to do with their locations in the file directory, but rather a &ldquo;semantic filetree&rdquo; that describes how the pages are related. For example, the **logical root** is the home page of the site. This file may or may not exist at the root of the filetree.
 
@@ -21,7 +21,7 @@ There are also extended hierarchical relationships between pages:
   - or B is the unique parent of an *ancestor* of A. (This term is recursively defined.)
 
 # Using the `rel` Attribute
-**When an `a` Element links the current document to another document, the `rel` attribute can be used to describe the relationship between the current document and the linked document. This relationship may be hierarchical, as described above, but there are also other types of relationships.**
+> When an `a` Element links the current document to another document, the `rel` attribute can be used to describe the relationship between the current document and the linked document. This relationship may be hierarchical, as described above, but there are also other types of relationships.
 
 ## Hierarchical `rel` values
 The following values can be used on an anchor&rsquo;s `rel` attribute to describe the hierarchical relationship between the current page and the linked page. More than one value may be specified (for example, `rel="top ancestor"`).
