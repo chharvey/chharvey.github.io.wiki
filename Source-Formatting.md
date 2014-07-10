@@ -9,7 +9,7 @@
 
 # CSS
 
-- In Less source files, heading names and Doc Blocks will be block comments, using the notation `/* ... */`. All other comments are inline (`// ...` ).
+- In Less source files, [heading names](#group-headings) and [Doc Blocks](#comments) will be block comments, using the notation `/* ... */`. All other comments are inline (`// ...` ).
 
 ## Property Formatting
 
@@ -52,7 +52,7 @@ The filename is indicated at the top of every Less stylesheet after imports and 
 It is indented with 4 spaces (not 1 tab, even if the tab size is set to 4).
 The lines above and below the filename contain equal signs (`=` [U+003D](http://www.fileformat.info/info/unicode/char/003d/index.htm)), extending 2 to the left and 2 to the right of the filename.
 This comment uses the block comment notation so that it gets compiled into the CSS files.
-The top line ends with a backslash () and the bottom line begins with one, so that all 3 lines are the same comment.
+The top line ends with a backslash (`\` [U+005C](http://www.fileformat.info/info/unicode/char/005c/index.htm)) and the bottom line begins with one, rather than using forward slashes, so that all 3 lines are the same comment.
 
     /*==============*\
         reset.less
@@ -61,9 +61,9 @@ The top line ends with a backslash () and the bottom line begins with one, so th
 ### Table of Contents
 
 After the filename, include a table of contents preceded by a blank line.
-Each line on the table of contents represents a heading and is written as a `ul` in Markdown format (preceded by a hyphen). Each is an inline comment.
-The stylesheet must only have 2 levels of headings: top-level and low-level. (Any deeper levels will make the stylesheet too complex. If this is the case, the author is suggested to break up the Less file into multiple files.)
-The top-level headings must be in all-caps, and the low-level headings must be first cap only.
+Each line on the table of contents represents a heading and is written as an `li` in Markdown format (preceded by a hyphen). Each is an inline comment.
+Stylesheets only have 2 levels of headings: top-level and low-level (or h1 and h2 in terms of HTML). Any deeper levels will make the stylesheet too complex. If this is the case, the author is suggested to break up the Less file into multiple smaller files.
+The top-level headings are in all-caps, and the low-level headings are first cap only.
 
     //Table of Contents
     //- HORIZONTAL GRID
@@ -77,45 +77,46 @@ The top-level headings must be in all-caps, and the low-level headings must be f
     //    - Padding, margin, border
 
 ### Group Headings
+
 Top-level group headings are preceded by 2 blank lines.
 The heading name is in all caps, preceded by the at-sign (`@` [U+0040](http://www.fileformat.info/info/unicode/char/0040/index.htm)), and enclosed in a block comment. The at-sign makes it easy to find(-and-replace) the section headings.
 The lines above and below have a number of plus signs (`+` [U+002B](http://www.fileformat.info/info/unicode/char/002b/index.htm)) that extend out to the end of the heading name, but are inline comments. (The ending slashes are for stylistic purposes.)
-This notation will compile the heading name, but not the surrounding plusses, into the CSS file.
+This notation will compile the heading name, but not the surrounding plusses, into the output CSS file.
 
     //++++++++++++++++//
     /*@HORIZONTAL GRID*/
     //++++++++++++++++//
 
-At the end of the top-level section, include the following:
+At the end of the top-level section, include the following inline comment:
 
     //++++ @end HORIZONTAL GRID ++++//
 		
-The end of the section doesn't need to be a block comment because it is typically followed by the start of the next section. Notice the four plus signs before and after the heading name. Again, the last two slashes are just for looks.
+The end of the section doesn't need to be a block comment because it is typically followed by the start of the next section. Notice the four plus signs before and after the heading name.
 
 Low-level group headings are preceded by 1 blank line.
-The heading name is first-cap only, also preceded by the at-sign, and also enclosed in a block comment.
+The heading name is first cap only, also preceded by the at-sign, and also enclosed in a block comment.
 The lines above and below have a number of hyphens (`-` [U+002D](http://www.fileformat.info/info/unicode/char/002d/index.htm)) that extend out to the end of the heading name.
 
     //-------//
     /*@Widths*/
     //-------//
 
-At the end of the low-level section, include the following. Notice the four minus signs before and after the heading name.
+At the end of the low-level section, include the following comment. Notice the four minus signs before and after the heading name.
 
     //---- @end Widths ----//		
 
 ### Comments
 
-Small comments to and from developers (including yourself) must be inline comments (`// ...`). Besides the filename and headings as discussed above, CSS classes may have documentation comments, comments that describe the class, in a block comment. These comments are dubbed &ldquo;Doc Blocks.&rdquo;
+Small comments to and from developers (including yourself) must be inline comments (`// ...`). Besides the filename and headings as discussed above, CSS classes may have documentation comments, comments that describe the class, in a block comment. These comments are dubbed &ldquo;StyleDoc&rdquo; (a take on &ldquo;JavaDoc&rdquo;).
 
     /**
-      * This is a Doc Block comment. It describes a selector in more detail, its uses, etc.
-      * Notice how the block comment starts with /** instead of simply /*.
-      * Limit blocks to about 80 to 100 chars width.
-      * Precede every line with 2 spaces, 1 asterisk (* U+002A), then another space,
+      * This is a StyleDoc comment. It describes a selector in more detail, its uses, etc.
+      * Notice how the StyleDoc starts with the JavaDoc-style punctuation /** instead of simply /*.
+      * Limit each line to about 80 to 100 chars width (depending on your preference or convention).
+      * Precede every line with 2 spaces, 1 asterisk (* U+002A), and then another space,
     <em>unless inserting code examples as shown here.</em>
       *
-      * The following Kramdown-styled dl is metadata describing the class. There are no asterisks.
+      * The following Kramdown-styled dl is metadata describing the selector. There are no asterisks.
     @extends
     : .Parentclass (indicated by `.Parentclass.Thisclass` in the selector)
     @implements
@@ -123,11 +124,11 @@ Small comments to and from developers (including yourself) must be inline commen
     @mixesin
     : .usedmixin() (indicated by `.usedmixin()` in the style definition)
     @params
-    : @mixinparam1 : description (use only for parametric Mixins)
+    : @mixinparam1 : description of parameter (use only for parametric Mixins)
     @tags
     : #tag1
     : #tag2
-    : #tag3 (notice how each tag starts with #)
+    : #tag3 (notice how each tag starts with # for easy finding-and-replacing)
     @author
     : John Doe
     @updated
