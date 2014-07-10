@@ -9,7 +9,12 @@
 
 # CSS
 
-- In Less source files, [heading names](#group-headings) and [Doc Blocks](#comments) will be block comments, using the notation `/* ... */`. All other comments are inline (`// ...` ).
+## Comments
+
+The following conventions apply to using comments in Less source files.
+
+- Most comments in a Less file will be inline comments (`// ...`). These comments are little notes, reminders, or to-do items, to and from developers (including yourself). They exist only in the Less file and do not get compiled to the output.
+- The [filename](#filename), [heading names](#group-headings), and &ldquo;[StyleDoc](https://github.com/chharvey/chharvey.github.io/wiki/StyleDoc)&rdquo; (documentation for CSS) will be block comments, using the notation `/* ... */`. These comments *can* get compiled to the output CSS, but not if the minify option is activated.
 
 ## Property Formatting
 
@@ -103,36 +108,4 @@ The lines above and below have a number of hyphens (`-` [U+002D](http://www.file
 
 At the end of the low-level section, include the following comment. Notice the four minus signs before and after the heading name.
 
-    //---- @end Widths ----//		
-
-### Comments
-
-Small comments to and from developers (including yourself) must be inline comments (`// ...`). Besides the filename and headings as discussed above, CSS classes may have documentation comments, comments that describe the class, in a block comment. These comments are dubbed &ldquo;StyleDoc&rdquo; (a take on &ldquo;JavaDoc&rdquo;).
-
-    /**
-      * This is a StyleDoc comment. It describes a selector in more detail, its uses, etc.
-      * Notice how the StyleDoc starts with the JavaDoc-style punctuation /** instead of simply /*.
-      * Limit each line to about 80 to 100 chars width (depending on your preference or convention).
-      * Precede every line with 2 spaces, 1 asterisk (* U+002A), and then another space,
-    <em>unless inserting code examples as shown here.</em>
-      *
-      * The following Kramdown-styled dl is metadata describing the selector. There are no asterisks.
-    @extends
-    : .Parentclass (indicated by `.Parentclass.Thisclass` in the selector)
-    @implements
-    : .interface (indicated by `&:extend(.interface);` in the style definition)
-    @mixesin
-    : .usedmixin() (indicated by `.usedmixin()` in the style definition)
-    @params
-    : @mixinparam1 : description of parameter (use only for parametric Mixins)
-    @tags
-    : #tag1
-    : #tag2
-    : #tag3 (notice how each tag starts with # for easy finding-and-replacing)
-    @author
-    : John Doe
-    @updated
-    : 2014-04-07 (just put the most recent update, don't keep track of all of them)
-      */
-    .Parentclass.Thisclass {...}
-
+    //---- @end Widths ----//
