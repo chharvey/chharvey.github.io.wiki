@@ -4,9 +4,9 @@ Stylesheets should be imported in order from most generic to least generic. It i
 -  reset (element selectors only)
 -  layout and containers (grids, etc.)
 -  tools and mixins (css helpers)
--  components (parts that make up Objects, e.g. a type of border)
+-  components (parts that build Objects)
 -  typographical Objects (body copy, headings, paragraphs, text-level Elements, forms, etc.)
--  modules (e.g., lists, labels, breadcrumbs)
+-  modules (non-text-based Objects)
 -  style trumps (states, anomalies, special cases, `!important`, etc.)
 
 Each of these categories are described in further detail below.
@@ -33,13 +33,15 @@ However, it should be the responsibility of the CSS/HTML author to *not* use pre
 
 # Tools
 
-Tools are Mixins and Interfaces that, like functions, encapsulate repetitive tasks. These Interfaces are *not* meant to be added to Elements in the HTML source (that is, *Elements cannot instantiate Interfaces*). Rather, Interfaces are simply helper classes that repeat sets of CSS rules to achieve a function. These are likely to be implemented in higher-level Components or Objects.
+Tools are Mixins and Interfaces that, like functions, encapsulate repetitive tasks. These Interfaces are *not* meant to be added to Elements in the HTML source (that is, *Elements cannot instantiate Interfaces*). Rather, Interfaces are simply helper classes that repeat sets of CSS rules to achieve a function. These are likely to be implemented in higher-level Components and Objects.
 
-The difference between functions (in the [settings](#settings) sheet) and tools is that functions simply return values, whereas tools return styles. For example, [the Less `lighten(@color)` function](http://lesscss.org/functions/#color-operations-lighten) takes a color as an input and returns another color as the output. On the other hand, a tool such as `.fontsize(@ratio)` is a Mixin that will take a ratio as an input and returns a set of CSS rules (e.g. `font-size: (@ratio * 16px); line-height: (1.5 / @ratio);`) as the output. Not all tools are Mixins. Some are regular classes, though they should still not be added to HTML Elements. These are called Interfaces. Think of them as Mixins with zero inputs.
+The difference between functions (in the [settings](#settings) sheet) and tools is that functions simply return values, whereas tools return styles. For example, [the Less `lighten(@color)` function](http://lesscss.org/functions/#color-operations-lighten) takes a color as an input and returns another color as the output. On the other hand, a tool such as `.fontsize(@ratio)` is a Mixin that will take a ratio as an input and returns a set of CSS rules (e.g. `font-size: (@ratio * 16px); line-height: (1.5 / @ratio);`) as the output. Not all tools are Mixins. Some are regular classes, though they should still not be added to HTML Elements. These are called Interfaces. Think of them as Mixins with zero inputs. There is a reason they are not zero-parameter Mixins, which you can read about in *Object-Oriented CSS*.
 
 # Components
 
 Components are pieces of Objects that are used repetitively throughout the site. They utilize reusable and abstract design patterns, but do not describe whole Objects. An example would be a type of border used as a particular theme.
+
+Like [tools](#tools), components should not be instantiated by HTML Elements. If an Element needs to "have" a certain component, it should instantiate an Object that implements that component's Interface. Read more about *Object-Oriented CSS* for details. Tools and components are very similar in that they group a particular set of styles to create design patterns. Technically, there is no real difference, but you can think of tools as **helpers for doing something** and components as **"Legos" for building Objects**. Tools typically have only one function (but may need more than one CSS rule to achieve it), while components typically add many features to an Object.
 
 # Typography
 
@@ -53,7 +55,7 @@ Form Objects are typographical, though slightly less text-based, and are only us
 
 # Modules
 
-Modules are self-containing Objects that may be placed anywhere. They are not necessarily typographical or semantic (they might be instantiated by `div`s and `span`s), but their semantics are derived from their presentation. That is, the meaning of the Object can really only be determined by how it looks. Examples include breadcrumb lists, warning labels, and word tags.
+Modules are self-containing Objects that may be placed anywhere. They are not necessarily typographical or semantic (they might be instantiated by `div`s and `span`s), but their semantics are derived from their presentation. That is, the meaning of the Object can, for the most part, only be determined by how it looks. Examples include breadcrumb lists, warning labels, and word tags. More importantly, though, a module may not be semantic per se: it may have semantic sub-components (such as an image, heading, and paragraph) but the module as a whole is simply a grouping. A good example of this would be *the media object*.
 
 # Trumps
 
