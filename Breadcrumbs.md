@@ -1,4 +1,4 @@
-> It is recommended to read through [Page Relationships](https://github.com/chharvey/chharvey.github.io/wiki/Page-Relationships) before this page.
+*It is recommended you read through [Page Relationships](https://github.com/chharvey/chharvey.github.io/wiki/Page-Relationships) before this page.*
 
 Each page must contain exactly one **breadcrumb tree**. This will take the form of a `nav.Bc` outside the `main` Element. (It must be outside because site-wide navigation is not particular to the current page&rsquo;s content&mdash;which is what `main` is for.) This `nav.Bc` must contain only and exactly three Elements, in the following order:
 
@@ -6,4 +6,30 @@ Each page must contain exactly one **breadcrumb tree**. This will take the form 
 2. one `ul.Sib`, which contains all the *logical siblings* of the page (including the current page itself), in any order (though the order is not relevant, the author may choose to order the siblings in a way that makes sense, such as a sequence of documents if applicable); and
 3. one `ul.Child`, which contains all the *logical children* of the page, in any order (again, in an order that makes sense if applicable). There will be no links to non-child descendants in the breadcrumb tree.
 
-Each of the three lists above must contain only and at least zero list items (`li` Elements), with each item containing only and exactly one link (`a` Element). The links on a page&rsquo;s breadcrumbs list correspond to the logical relatives of that page. As such, each `a` Element must have the `rel` attribute specified, whose value corresponds to the type of hierarchical relationship between the current page and the linked page. See [Page Relationships](https://github.com/chharvey/chharvey.github.io/wiki/Page-Relationships) for more information.
+Each of the three lists above must contain only and at least zero list items (`li` Elements), with each item containing only and exactly one link (represented by an `a.Crumb` Object). The links on a page&rsquo;s breadcrumbs list correspond to the logical relatives of that page. As such, each `a` Element must have the `rel` attribute specified, whose value corresponds to the type of hierarchical relationship between the current page and the linked page. See [Page Relationships](https://github.com/chharvey/chharvey.github.io/wiki/Page-Relationships) for more information.
+
+The code below is an example of a page with a breadcrumb tree.
+
+    <html>
+    <head>...</head>
+    <body>
+    ... site-wide content here (banners, footers, etc.) ...
+    <nav class="Bc">
+        <ol class="Anc">
+            <li><a class="Crumb" rel="top"      href="/">Home</a></li>
+            <li><a class="Crumb" rel="ancestor" href="/iphone/">iPhone</a></li>
+            <li><a class="Crumb" rel="parent"   href="/iphone/5s/">iPhone 5s</a></li>
+        </ol>
+        <ul class="Sib">
+            <li><a class="Crumb" rel="this"    href="/iphone/5s/features/">iPhone 5s Features</a></li>
+            <li><a class="Crumb" rel="sibling" href="/iphone/5s/design/">iPhone 5s Design</a></li>
+            <li><a class="Crumb" rel="sibling" href="/iphone/5s/videos/">iPhone 5s Videos</a></li>
+        </ul>
+        <ul class="Child">
+            <li><a class="Crumb" rel="child" href="/iphone/5s/features/touchid/">iPhone 5s Touch ID</a></li>
+            <li><a class="Crumb" rel="child" href="/iphone/5s/features/isight/">iPhone 5s iSight Camera</a></li>
+        </ul>
+    </nav>
+    <main> ... specific page content here ... </main>
+    </body>
+    </html>
