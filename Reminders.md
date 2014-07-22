@@ -1,6 +1,4 @@
-# Semantics
-
-## Document Outline
+# Document Outline
 - Sectioning Content: (adds to the DO)
   - `section`
   - `aside`
@@ -22,14 +20,14 @@
   - `header` should contain introductory content, data about *the section itself*, such as headings, a table of contents, a list of authors/editors, time written/published/updated, and related tags.
   - `footer` should contain secondary information, data about *the content in the section*, such as copyright information, contact information, related links or references, and footnotes.
 
-## Links
+# Links
 - The text content inside `a` Elements should be more verbose (for SEO). Use the `title` attribute for a description of the linked document.
 - Given an Element, when deciding to add a link to that element, always put the link *inside* the other element. E.g. always do `code > a` or `dfn > a`, not `a > code` or `a > dfn`.
 
-## Other
+# Other
 - Use `h* > span` for subheadings, not `small`.
-- All Latin abbreviations (*e.g.*, *i.e.*, *vs.*, *etc.*) should be wrapped with `i[lang="la"] > abbr[title]` with the `title` attribute being the Latin phrase. No need to include the translation. *Maybe use templates to automate this?*
 - Use `b` explicitly for keywords/technical terms *only*.
 - Use `i` explicitly for proper nouns/common phrases *only*.
 - Don't use `hr` at all. Use `...</section><section>...` instead.
 - `img[alt]` attributes should be descriptive.
+- [Lists](https://github.com/chharvey/chharvey.github.io/wiki/Lists)
