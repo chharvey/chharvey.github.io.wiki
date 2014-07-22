@@ -39,7 +39,7 @@ relation | reflexivity | symmetry | transitivity | connectivity | left-total | s
 
 ## Hierarchical `rel` Values
 
-The following values can be used on an anchor&rsquo;s `rel` attribute to describe the hierarchical relationship between the current page and the linked page. More than one value may be specified (for example, `rel="top ancestor"`).
+The following values can be used on an anchor&rsquo;s `rel` attribute to describe the hierarchical relationship between the current page and the linked page. More than one value may be specified (for example, `rel="top parent"`).
 
 *Caution: These values are not in [the HTML5 specification](http://www.w3.org/TR/html51/links.html#linkTypes) and are not endorsed by the W3C. Nor are these values in the [Microformats specification](http://microformats.org/wiki/existing-rel-values).*
 
@@ -69,11 +69,13 @@ The following values are described in [the HTML5 specification](http://www.w3.or
 
 <dl>
 <dt><code>rel="next"</code></dt>
-  <dd>The current page is part of a sequence, and the anchor links to the next page in the sequence. The next page may be a sibling, in which case use <code>rel="next sibling"</code>.</dd>
+  <dd>The current page is part of a sequence, and the anchor links to <em>the unique</em> next page in the sequence. The next page may also be a sibling, in which case use <code>rel="next sibling"</code>. There must only be one <code>a[rel~="next"]</code> on any given page.</dd>
 <dt><code>rel="prev"</code></dt>
-  <dd>The current page is part of a sequence, and the anchor links to the previous page in the sequence. The previous page may be a sibling, in which case use <code>rel="prev sibling"</code>.</dd>
+  <dd>The current page is part of a sequence, and the anchor links to <em>the unique</em> previous page in the sequence. The previous page may also be a sibling, in which case use <code>rel="prev sibling"</code>. There must only be one <code>a[rel~="prev"]</code> on any given page.</dd>
 <dt><code>rel="external"</code></dt>
   <dd>The anchor links to a page that is not part of the same site.</dd>
+<dt><code>rel="author"</code></dt>
+  <dd>The anchor links to another page that represents the author of the current page.</dd>
 </dl>
 
 Anchors on a page whose `href` attribute value begins with `http://` or `https://` *could possibly* link to an external page. If the domain name in the URL is not that of the same page, the link is definitely external. In this case, if there is no `rel` attribute, or if the `rel` attribute exists but does not have a corresponding value, the said anchor&rsquo;s relationship implies `rel="external"`.
