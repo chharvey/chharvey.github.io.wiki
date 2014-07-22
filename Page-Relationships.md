@@ -1,6 +1,6 @@
 # Hierarchical Relationships
 
-> Pages can be logically related to one another, in that the content on those pages is related. This section describes how pages can be related to one another in a logical hierarchy. This hierarchy is independent of the physical locations of those pages in the file system.
+**Pages can be logically related to one another, in that the content on those pages is related. This section describes how pages can be related to one another in a logical hierarchy. This hierarchy is independent of the physical locations of those pages in the file system.**
 
 A **logical relative** to a page A, is another page B that is related in content to A. The logical relation between A and B has nothing to do with their locations in the file directory, but rather a &ldquo;semantic filetree&rdquo; that describes how the pages are related. For example, the **logical root** is the home page of the site. This file may or may not exist at the root of the filetree.
 
@@ -31,51 +31,39 @@ relation | reflexivity | symmetry | transitivity | connectivity | left-total | s
 **parent of** | antireflexive | antisymmetric | antitransitive | unconnected | not left-total | SURJECTIVE | not right-unique | INJECTIVE
 **ancestor of** | antireflexive | antisymmetric | TRANSITIVE | unconnected | not left-total | SURJECTIVE | not right-unique | not injective
 
-
-
 # Using the `rel` Attribute
 
-> When an `a` Element links the current document to another document, the `rel` attribute can be used to describe the relationship between the current document and the linked document. This relationship may be hierarchical, as described above, but there are also other types of relationships. This section only discusses hierarchical relationships.
+**When an `a` Element links the current document to another document, the `rel` attribute can be used to describe the relationship between the current document and the linked document. This relationship may be hierarchical, as described above, but there are also other types of relationships.**
 
 ## Hierarchical `rel` Values
 
 The following values can be used on an anchor&rsquo;s `rel` attribute to describe the hierarchical relationship between the current page and the linked page. More than one value may be specified (for example, `rel="top parent"`).
 
-*Caution: These values are not in [the HTML5 specification](http://www.w3.org/TR/html51/links.html#linkTypes) and are not endorsed by the W3C. Nor are these values in the [Microformats specification](http://microformats.org/wiki/existing-rel-values).*
+*Caution: These values are not in [the HTML5 specification](http://www.w3.org/TR/html51/links.html#linkTypes) and are not endorsed by the W3C. They do appear in the [Microformats specification](http://microformats.org/wiki/existing-rel-values), however they do not have the same definitions.*
 
-<dl>
-<dt><code>rel="top"</code></dt>
-  <dd>The anchor links to the <em>logical root</em>, that is, the common logical ancestor of all pages in the site. This value implies <code>rel="ancestor"</code> because the root is an ancestor of every page.</dd>
-<dt><code>rel="ancestor"</code></dt>
-  <dd>The anchor links to a logical ancestor (which is possibly the parent) of the page.</dd>
-<dt><code>rel="parent"</code></dt>
-  <dd>The anchor links to the unique logical parent of the page. This value implies <code>rel="ancestor"</code> because a parent is an ancestor.</dd>
-<dt><code>rel="sibling"</code></dt>
-  <dd>The anchor links to a logical sibling of the page.</dd>
-<dt><code>rel="this"</code></dt>
-  <dd>The anchor links to the current page. This value implies <code>rel="sibling"</code>.</dd>
-<dt><code>rel="child"</code></dt>
-  <dd>The anchor links to a logical child of the page. This value implies <code>rel="descendant"</code> because a child is a descendant.</dd>
-<dt><code>rel="descendant"</code></dt>
-  <dd>The anchor links to a logical descendant (which is possibly a child) of the page.</dd>
-</dl>
+value | description
+----- | -----------
+`rel="top"` | The anchor links to the *logical root*, that is, the common logical ancestor of all pages in the site. This value implies `rel="ancestor"` because the root is an ancestor of every page.
+`rel="ancestor"` | The anchor links to a logical ancestor (which is possibly the parent) of the page.
+`rel="parent"` | The anchor links to the unique logical parent of the page. This value implies `rel="ancestor"` because a parent is an ancestor.
+`rel="sibling"` | The anchor links to a logical sibling of the page.
+`rel="this"` | The anchor links to the current page. This value implies `rel="sibling"`.
+`rel="child"` | The anchor links to a logical child of the page. This value implies `rel="descendant"` because a child is a descendant.
+`rel="descendant"` | The anchor links to a logical descendant (which is possibly a child) of the page.
 
 Anchors on a page whose `href` attribute value begins with `#` link to the current page. If there is no `rel` attribute, or if the `rel` attribute exists but does not have a corresponding value, the said anchor&rsquo;s relationship implies `rel="this"`.
 
 The value of the `rel` attribute may also contain other tokens as well. In the case of conflicting tokens (e.g., `rel="parent child"`), the latter must be considered and the former must be disregarded.
 
 ## Other `rel` Values
+
 The following values are described in [the HTML5 specification](http://www.w3.org/TR/html51/links.html#linkTypes) and are endorsed by the W3C. In addition, there are some `rel` values that are not described in HTML5 but are still valid, as described by the [WHATWG](http://www.whatwg.org/specs/web-apps/current-work/multipage/links.html#linkTypes) and in the [Microformats specification](http://microformats.org/wiki/existing-rel-values).
 
-<dl>
-<dt><code>rel="next"</code></dt>
-  <dd>The current page is part of a sequence, and the anchor links to <em>the unique</em> next page in the sequence. The next page may also be a sibling, in which case use <code>rel="next sibling"</code>. There must only be one <code>a[rel~="next"]</code> on any given page.</dd>
-<dt><code>rel="prev"</code></dt>
-  <dd>The current page is part of a sequence, and the anchor links to <em>the unique</em> previous page in the sequence. The previous page may also be a sibling, in which case use <code>rel="prev sibling"</code>. There must only be one <code>a[rel~="prev"]</code> on any given page.</dd>
-<dt><code>rel="external"</code></dt>
-  <dd>The anchor links to a page that is not part of the same site.</dd>
-<dt><code>rel="author"</code></dt>
-  <dd>The anchor links to another page that represents the author of the current page.</dd>
-</dl>
+value | description
+----- | -----------
+`rel="next"` | The current page is part of a sequence, and the anchor links to *the unique* next page in the sequence. The next page may also be a sibling, in which case use `rel="next sibling"`. There must only be one `a[rel~="next"]` on any given page.
+`rel="prev"` | The current page is part of a sequence, and the anchor links to *the unique* previous page in the sequence. The previous page may also be a sibling, in which case use `rel="prev sibling"`. There must only be one `a[rel~="prev"]` on any given page.
+`rel="external"` | The anchor links to a page that is not part of the same site.
+`rel="author"` | The anchor links to another page that represents the author of the current page. An example might be a profile page, blog, RSS feed, or email address. This `a` Element is likely a descendant of an `address` Element.
 
 Anchors on a page whose `href` attribute value begins with `http://` or `https://` *could possibly* link to an external page. If the domain name in the URL is not that of the same page, the link is definitely external. In this case, if there is no `rel` attribute, or if the `rel` attribute exists but does not have a corresponding value, the said anchor&rsquo;s relationship implies `rel="external"`.
