@@ -4,7 +4,7 @@
 
 Properties within a CSS block should be written in order of decreasing structure definition. THe inverted pyramid below illustrates how CSS properties are related.
 
-![An inverted pyramid illustrates how css properties are related. The top contains structural properties, the middle contains content/textual properties, and the bottom contains schematic properties.](https://chharvey.github.io/blog/images/css-pyramid.svg)
+![An inverted pyramid illustrates how css properties are related. The top contains structural properties, the middle contains content/textual properties, and the bottom contains schematic properties.](https://chharvey.github.io/images/css-pyramid.svg)
 
 Authors are encouraged to define properties in order shown from top to bottom in the pyramid. The top base of the pyramid contains properties that set up foundation and structure, such as display and position. The middle contains content, font, and text properties. Notice how container is defined before content. Then we finish with low-level schematic properties, such as color, at the vertex on the bottom.
 
