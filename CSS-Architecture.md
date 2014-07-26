@@ -2,7 +2,7 @@
 
 # Property Order
 
-Properties within a CSS block should be written in order of decreasing structure definition. THe inverted pyramid below illustrates how CSS properties are related.
+Properties within a CSS block should be written in order of decreasing structure definition. The inverted pyramid below illustrates how CSS properties are related.
 
 ![An inverted pyramid illustrates how css properties are related. The top contains structural properties, the middle contains content/textual properties, and the bottom contains schematic properties.](https://chharvey.github.io/images/css-pyramid.svg)
 
