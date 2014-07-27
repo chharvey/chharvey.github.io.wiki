@@ -49,6 +49,8 @@ One exception to these selector rules is for similar selectors in, for example, 
     .cell-1o5 {display: table-cell; width:  20%;}
     .cell-1o6 {display: table-cell; width:  16.667%;}
 
+See also [CSS Naming Convention](https://github.com/chharvey/chharvey.github.io/wiki/Naming-Convention).
+
 ## Stylesheet Anatomy
 
 ### Filename
@@ -95,7 +97,7 @@ This notation will compile the heading name, but not the surrounding plusses, in
 At the end of the top-level section, include the following inline comment:
 
     //++++ @end HORIZONTAL GRID ++++//
-		
+
 The end of the section doesn't need to be a block comment because it is typically followed by the start of the next section. Notice the four plus signs before and after the heading name.
 
 Low-level group headings are preceded by 1 blank line.
