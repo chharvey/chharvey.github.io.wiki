@@ -1,9 +1,10 @@
 **This document describes guidelines for writing good CSS with a true object-oriented programming (OOP) point of view. For more information, read up on [Less CSS](http://lesscss.org), Sass, and [Nicole Sullivan's OOCSS open-source project](https://github.com/stubbornella/oocss).**
 
-
 # The Original Intent of HTML Classes
 
 Classes were [originally] meant to group **semantically similar** elements together. For example, all elements that represent warnings on a page could be instances of the `.warning` class. A side effect of similar elements belonging to one class is that they can all be styled the same way with CSS.
+
+**Content before presentation.** When it comes down to efficient HTML versus efficient CSS, HTML wins. The reason? Semantics always trumps style. You've got a problem when you find yourself having to adjust a huge amount of HTML just to conform to CSS best practices (such as adding 8 different classes to an element to get it to look exactly how you want). It should be the other way around. CSS should conform to how HTML is (or should be) written, even if it means sacrificing a little bit of efficiency.
 
 Now with the development of Object-Oriented CSS, we have learned to take advantage of classes and use them for many different reasons. Such a diverse use of one specific feature of HTML has grown so large it has become an epidemic.
 
