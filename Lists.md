@@ -5,6 +5,24 @@
  <dd>changing the order of the objects would <em>not</em> change the outcome or semantics of the containing object</dd>
 </dl>
 
+# Ordered and Unordered Lists
+
+If the order matters (i.e., changing the order changes the meaning of the list or changes the result), then it should be an ordered list. If not, it should be unordered.
+
+A grocery list should be unordered, *unless* it is written in order of priority. A recipe is my favorite example of an ordered list because changing the order of steps could result in one effed up cake.
+
+## Named list items ##
+
+The order of the list may be irrelevant, yet one may want to refer to a particular list item.
+
+For example, on a grocery list, "see the third bullet" sounds less elegant than "see number 3" (Eggs). Ideally, the items' names should *not* be connected to the order in which they appear, because changing the order of the items changes the name of the third item, for example. So "Eggs" is not necessarily always number 3.
+
+Clearly, in an ordered list, we already have a solution. The order of the items is relevant, and we still have a robust naming system. Yes, changing the order changes the name of number 3, but now we have a "different" list so it's okay. Step 3 is now different, but its' okay since the steps are rearranged.
+
+**But with unordered lists whose items need to be named, we need to come up with a new naming convention...**
+
+Note: Any list *can* be made into an ordered list, as long as a (maybe arbitrary) specification is given. Whether it *should*, is a different story. (Read [the lexicographical ordering of the complex numbers](http://www.cut-the-knot.org/do_you_know/complex_compare.shtml).)
+
 # Association Lists
 
 An association list (`dl`) contains at least 0 term-description groups. A single **term-description group** consists of at least 1 term (`dt`) followed by at least 1 description (`dd`).
