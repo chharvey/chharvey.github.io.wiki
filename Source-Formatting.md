@@ -57,13 +57,13 @@ See also [CSS Naming Convention](https://github.com/chharvey/chharvey.github.io/
 
 The filename is indicated at the top of every Less stylesheet after imports and other such directives.
 It is indented with 4 spaces (not 1 tab, even if the tab size is set to 4).
-The lines above and below the filename contain equal signs (`=` [U+003D](http://www.fileformat.info/info/unicode/char/003d/index.htm)), extending 2 to the left and 2 to the right of the filename.
+The lines above and below the filename contain number signs (`#` [U+0023](http://www.fileformat.info/info/unicode/char/0023/index.htm)), extending 2 to the left and 2 to the right of the filename, and then surrounded by asterisks as part of the block comment notation.
 This comment uses the block comment notation so that it gets compiled into the CSS files.
 The top line ends with a backslash (`\` [U+005C](http://www.fileformat.info/info/unicode/char/005c/index.htm)) and the bottom line begins with one, rather than using forward slashes, so that all 3 lines are the same comment.
 
-    /*==============*\
+    /*##############*\
         reset.less
-    \*==============*/
+    \*##############*/
 
 ### Table of Contents
 
