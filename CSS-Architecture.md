@@ -24,8 +24,8 @@ Use this outline as a guide to ordering CSS properties.
 - textual properties:
   1. content and counter
   -  font
-  -  letter-spacing
   -  line-height
+  -  letter-spacing
   -  text-align
   -  text-indent
   -  text-transform
