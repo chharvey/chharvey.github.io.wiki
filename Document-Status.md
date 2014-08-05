@@ -38,9 +38,9 @@ A **document upgrade** consists of simply an addition of a new document, along w
 
 # Formalism
 
-In addition to the `[data-status]` attribute, the `[data-*]` attribute specifies the level of "formalism" of content in a document. The value of the `[data-*]` attribute is independent of the value of the `[data-status]` attribute.
+Independent from the `[data-status]` attribute, the `[data-*]` attribute specifies the level of "formalism" of content in a document. This indicates how the section or part of the document relates to the "standardization" of the document.
 
 value | semantics
 ----- | ---------
 `data-*="normative"` | The content is essential to the document or specification. If it were changed or removed, the semantics of the document/specification will be changed.
-`data-*="informative"` | The content is nonessential to the document or specification (e.g., extraneous/duplicate information, examples, remarks). If it were changed or removed, the semantics of the document/specification will not be changed.
+`data-*="informative"` | The content is nonessential to the document or specification. If it were changed or removed, the semantics of the document/specification will not be changed. Examples include extraneous/duplicate information, examples, notes, remarks, etc.
