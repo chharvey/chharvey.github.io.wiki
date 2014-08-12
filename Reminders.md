@@ -37,6 +37,21 @@
 
 # CSS
 
+## Position
+
+`static` (default)
+: the element is positioned according to the normal flow of the page
+
+`relative`
+: the element is adjusted from its normal static position. no other elements are affected (a space is left where this element would have been)
+
+`absolute`
+: the element is positioned relative to its **nearest ancestor that has a non-static `position`**
+: usually a hack will involve setting a parent element's `position: relative;` but not making any adjustments to the parent. This way, a child will be positioned relative to its parent rather than the `body`.
+
+`fixed`
+: the element is positioned according to the window. scrolling, etc. does not affect its position
+
 ## Selectors
 
 See the [Selectors Level 3](http://www.w3.org/TR/css3-selectors/#selectors) recommendation for more details.

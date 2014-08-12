@@ -6,11 +6,14 @@ In technical documents and blog posts, the document and its descendants may be g
 
 The allowed values for the `[data-status]` attribute are defined below.
 
-value | semantics
------ | ---------
-`data-status="draft"` | The Element (or document) is still a work in progress. Any edits may be made at any time without warning or indication.
-`data-status="complete"` | The Element (or document) is mostly complete, but not yet ready for release. *Major edits* made to the Element must be indicated with `del[datetime]` and `ins[datetime]`. *Minor edits* may be made without indication.
-`data-status="released"` | The Element (or document) is ready for implementation. Once this is indicated, any *minor edits* made to that Element must be indicated with `del[datetime]` and `ins[datetime]`, and *major edits* must not be made. If a major edit is necessary, the author must *upgrade* the Element or document (see [upgrade](#edits) below).
+`data-status="draft"`
+: The Element (or document) is still a work in progress. Any edits may be made at any time without warning or indication.
+
+`data-status="complete"`
+: The Element (or document) is mostly complete, but not yet ready for release. *Major edits* made to the Element must be indicated with `del[datetime]` and `ins[datetime]`. *Minor edits* may be made without indication.
+
+`data-status="released"`
+: The Element (or document) is ready for implementation. Once this is indicated, any *minor edits* made to that Element must be indicated with `del[datetime]` and `ins[datetime]`, and *major edits* must not be made. If a major edit is necessary, the author must *upgrade* the Element or document (see [upgrade](#edits) below).
 
 ## Inheritance
 
@@ -38,9 +41,24 @@ A **document upgrade** consists of simply an addition of a new document, along w
 
 # Formalism
 
-Independent from the `[data-status]` attribute, the `[data-*]` attribute specifies the level of "formalism" of content in a document. This indicates how the section or part of the document relates to the "standardization" of the document.
+A formal document or specification and its content is deemed **normative** by default. This means that the content in the document is essential. If the content were changed or removed, the semantics of the document would be changed.
 
-value | semantics
------ | ---------
-`data-*="normative"` | The content is essential to the document or specification. If it were changed or removed, the semantics of the document/specification will be changed.
-`data-*="informative"` | The content is nonessential to the document or specification. If it were changed or removed, the semantics of the document/specification will not be changed. Examples include extraneous/duplicate information, examples, notes, remarks, etc.
+However, there may be some content in the document that is nonessential. If the content were changed ore removed, the semantics of the document would remain the same. Examples include extraneous/duplicate information, examples, notes, remarks, etc. This content is deemed **informative** and shall be given the `[data-informative]` boolean attribute. This attribute is inherited, such that all descendants of an Element with the `[data-informative]` attribute shall also be considered as **informative** content.
+
+## Boolean Attributes
+
+In HTML4, the blatant presence of a boolean attribute implied it was true, and the absence of the attribute implied it was false. This blanket rule led to many confusing loopholes, such as setting the attribute's value to a nonstandard string or boolean keyword. With `[checked="false"]` for example, the Element's `[checked]` attribute would be rendered as true. This is because the attribute was present, despite its value being `"false"`.
+
+In HTML5, there are exactly three ways to mark up an Element with a boolean attribute as true: you must include the attribute either as shorthand form (without a value), or with exactly one of two values: the empty string, or a string matching the attribute's name. There is exactly one way to mark up the attribute as false: simply do not include it in the opening tag. The examples below are all valid HTML5 and are semantically equivalent.
+
+	<div data-informative> This is valid HTML but invalid XML! </div>
+	<div data-informative=""> This is valid HTML and also valid XML. </div>
+	<div data=informative="data-informative"> This is also valid HTML and XML, but a bit verbose. </div>
+
+**The following examples are *incorrect and invalid* ways to use a boolean attribute.**
+
+	<div data-informative="true"> This is invalid! </div>
+	<div data-informative="false"> This is invalid and misleading! </div>
+	<div data-informative="1"> This is also invalid! </div>
+	<div data-informative="0"> This is also invalid! </div>
+	<div data-informative="any-other-nonempty-string"> This is also invalid! </div>

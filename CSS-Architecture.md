@@ -17,6 +17,7 @@ Use this outline as a guide to ordering CSS properties.
   -  border
   -  outline
   -  margin
+  -  box-sizing
   -  box-shadow
   -  positioning and float
   -  z-index
