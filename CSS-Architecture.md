@@ -4,7 +4,7 @@
 
 Properties within a CSS block should be written in order of decreasing structure definition. The inverted pyramid below illustrates how CSS properties are related.
 
-![An inverted pyramid illustrates how css properties are related. The top contains structural properties, the middle contains content/textual properties, and the bottom contains schematic properties.](https://chharvey.github.io/images/css-pyramid.svg)
+![An inverted pyramid illustrates how css properties are related. The top contains structural properties, the middle contains content/textual properties, and the bottom contains schematic properties.](https://chharvey.github.io/blog/images/css-pyramid.svg)
 
 Authors are encouraged to define properties in order shown from top to bottom in the pyramid. The top base of the pyramid contains properties that set up foundation and structure, such as display and position. The middle contains content, font, and text properties. Notice how container is defined before content. Then we finish with low-level schematic properties, such as color, at the vertex on the bottom.
 
@@ -98,25 +98,29 @@ However, it should be the responsibility of the CSS/HTML author to *not* use pre
 
 Tools are Mixins and Interfaces that, like functions, encapsulate repetitive tasks. These Interfaces are *not* meant to be added to Elements in the HTML source (that is, *Elements cannot instantiate Interfaces*). Rather, Interfaces are simply helper classes that repeat sets of CSS rules to achieve a function. These are likely to be implemented in higher-level Components and Objects.
 
-The difference between functions (in the [settings](#settings) sheet) and tools is that functions simply return values, whereas tools return styles. For example, [the Less `lighten(@color)` function](http://lesscss.org/functions/#color-operations-lighten) takes a color as an input and returns another color as the output. On the other hand, a tool such as `.fontsize(@ratio)` is a Mixin that will take a ratio as an input and returns a set of CSS rules (e.g. `font-size: (@ratio * 16px); line-height: (1.5 / @ratio);`) as the output. Not all tools are Mixins. Some are regular classes, though they should still not be added to HTML Elements. These are called Interfaces. Think of them as Mixins with zero inputs. There is a reason they are not zero-parameter Mixins, which you can read about in *Object-Oriented CSS*.
+The difference between functions (in the [settings](#settings) sheet) and tools is that functions simply return values, whereas tools return styles. For example, [the Less `lighten(@color)` function](http://lesscss.org/functions/#color-operations-lighten) takes a color as an input and returns another color as the output. On the other hand, a tool such as `.fontsize(@ratio)` is a Mixin that will take a ratio as an input and returns a set of CSS rules (e.g. `font-size: (@ratio * 16px); line-height: (1.5 / @ratio);`) as the output. Not all tools are Mixins. Some are regular classes, though they should still not be added to HTML Elements. These are called Interfaces. Think of them as Mixins with zero inputs. There is a reason they are not zero-parameter Mixins, which you can read about in [Object-Oriented CSS](https://github.com/chharvey/chharvey.github.io/wiki/Object-Oriented-CSS).
 
 ## Components
 
 Components are pieces of Objects that are used repetitively throughout the site. They utilize reusable and abstract design patterns, but do not describe whole Objects. An example would be a type of border used as a particular theme.
 
-Like [tools](#tools), components should not be instantiated by HTML Elements. If an Element needs to "have" a certain component, it should instantiate an Object that implements that component's Interface. Read more about *Object-Oriented CSS* for details. Tools and components are very similar in that they group a particular set of styles to create design patterns. Technically, there is no real difference, but you can think of tools as **helpers for doing something** and components as **"Legos" for building Objects**. Tools typically have only one function (but may need more than one CSS rule to achieve it), while components typically add many features to an Object.
+Like [tools](#tools), components should not be instantiated by HTML Elements. If an Element needs to "have" a certain component, it should instantiate an Object that implements that component's Interface. Read more about [Object-Oriented CSS](https://github.com/chharvey/chharvey.github.io/wiki/Object-Oriented-CSS) for details. Tools and components are very similar in that they group a particular set of styles to create design patterns. Technically, there is no real difference, but you can think of tools as **helpers for doing something** and components as **"Legos" for building Objects**. Tools typically have only one function (but may need more than one CSS rule to achieve it), while components typically add many features to an Object.
 
 ## Typography
 
-Here we reach our first stylesheet that allows classes to be added to HTML Elements. In OOP-speak, Objects are classes that Elements can instantiate. Read more about this in *Object-Oriented CSS*.
+Here we reach our first stylesheet that allows classes to be added to HTML Elements. In OOP-speak, Objects are classes that Elements can instantiate. Read more about this in [Object-Oriented CSS](https://github.com/chharvey/chharvey.github.io/wiki/Object-Oriented-CSS).
 
-Typographical Objects are mostly text-based and are used mainly in document prose. These include headings, paragraphs, block quotes, lists, figures, tables, and text-level semantics (highlighting, etc.). Some authors choose to split even these categories into separate sub-stylesheets.
+Typographical Objects are mostly text-based and are used mainly in document prose. These include body copy, articles, headings, paragraphs, block quotes, lists, figures, tables, and text-level semantics (highlighting, etc.). Some authors choose to split even these categories into separate sub-stylesheets.
 
 This stylesheet does not use Element selectors as you would expect, but rather Objects that correspond to features of a document. For example, the Heading Object in this stylesheet will not have the selector `h1 {}`, but rather a class selector such as `.H {}`. *HTML elements on a page must instantiate the CSS Objects* for proper styling. Elements that do not instantiate an Object will be styled via [reset](#reset) or browser-default.
 
-All of the stylesheets in the Typography category describe grouping content except for `_text.less`, which includes CSS for text-level content (phrasing content). The exception is `_code.less`, which, in addition to block-level code, contains CSS for the HTML `code` Element and also for inline-level spans of mathematical expressions.
+There are three layers of typographical Objects: document-level, block-level, and text-level. Document-level Objects include styles that apply to the entire body copy or an entire article and subcomponents thereof, such as breadcrumbs and tables of content. It may be noted that some of these subcomponents actually contain other Objects that are to be defined later down in our inverted pyramid. For example, a breadcrumb link may contain a type of module defined in the [Modules](#modules) stylesheet.
 
-Form Objects are typographical, though slightly less text-based, and are only used in forms. Examples include buttons, text boxes, drop-down lists, and check boxes.
+The second layer is block-level, which includes styles for elements in a document or article that group text together. For example, headings, paragraphs, lists, tables, etc. Again, although eachg of these things corresponds to an HTML Element, it is best to make an class (such as `.Fig` for figure-looking Objects) and then *instantiate* that class with the Element. This way the Objects remain Element-agnostic, meaning any Element can instantiate it. This makes it possible to do something like `<p class="Fig">`, in which you want a paragraph to *look* like a figure, but not actually have the semantics of the HTML `figure` Element (namely, that it may be taken out of context).
+
+Lastly the third layer is text-level, which styles only phrasing content. These Elements are used so frequently that it would actually be more inefficient to assign a class for each of them. For instance it would be impractical to make an `.Emph` Object and have to write `<em class="Emph">` in your code. Thus for this last layer, the "Objects" will be defined with their normal Element selectors.
+
+There is one more category of Objects that belong to the "Typographical" group: Form Objects. Though slightly less text-based, Form Objects are only used in `form` Elements. Examples include buttons, text boxes, drop-down lists, and check boxes.
 
 ## Modules
 
