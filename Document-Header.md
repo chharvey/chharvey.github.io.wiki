@@ -5,17 +5,34 @@ The generic term **document** or **aricle** refers to one of two Elements:
 
 The top-level `header` Element of the article should contain the article title and any introductory information about the article. This includes document metadata.
 
-The `dl.Docmeta` Object is an association list that describes this information in a specific way. In this association list, the following **terms** (`dt` Elements) are required:
+# Marking Up Document Metadata
+
+The `dl.Docmeta` Object is an association list that describes this information in a specific way. In this association list, the following **terms** (`dt` Elements) may be used:
 
 - *Author*
 - *Description* / *Summary*
-- *Submitted* / *Published*
+- *Submitted*
+- *Released*
 - *Updated*
 - *Tags* / *Keywords*
 
-The *Author* should be a duplicate of the `meta[name="author"]` Element's `[content]` attribute, and the *Description* or *Summary* should be a duplicate of the `meta[name="description"]` Element's `[content]` attribute.
+The *Author* should be a duplicate of the `meta[name="author"]` Element's `[content]` attribute.
 
-In the *Submitted* and *Updated* categories, each **description** (`dd` Element) contains exactly 1 `time[datetime]` Element. The value of the `[datetime]` attribute must be in the format <var>YYYY</var>-<var>MM</var>-<var>DD</var> <var>HH</var>:<var>MM</var>. The *Submitted* category must have exactly 1 description: a `dd.submit > time[datetime]`. In the *Updated* category, the *unique, most recent update* should be in the description represented by `dd.recent > time[datetime]`.
+The *Description* or *Summary* should be a duplicate of the `meta[name="description"]` Element's `[content]` attribute.
+
+*Submitted* should indicate the time at which the document's [status](https://github.com/chharvey/chharvey.github.io/wiki/Document-Status) was made **complete**.
+
+*Released* should indicate the time at which the document's [status](https://github.com/chharvey/chharvey.github.io/wiki/Document-Status) was made **released**.
+
+*Updated* should indicate any time any edits, major and minor, were made to the *content* of the document. Edits to HTML source do not count as "content".
+
+*Tags* / *Keywords* may be used to organize similar documents.
+
+## `time` Elements
+
+In the *Submitted*, *Released*, and *Updated* categories, each **description** (`dd` Element) contains exactly 1 `time[datetime]` Element. The value of the `[datetime]` attribute must be in the format <var>YYYY</var>-<var>MM</var>-<var>DD</var> <var>HH</var>:<var>MM</var>.
+
+The *Submitted* category must have exactly 1 description: a `dd.submit > time[datetime]`. The *Released* category must have exactly 1 description: a `dd.release > time[datetime]`. In the *Updated* category, the *unique, most recent update* should be in the description represented by `dd.recent > time[datetime]`.
 
 Each `time[datetime]` represents the time of update (or submission) and must contain HTML of the form `MMM D, YYYY <span class="hm">HH:MM</span>`. Alternatively, the contents of the timestamp (`span.hm`) may be in a more human-readable format such as `2:45 PM`. JS will (eventually) take care of automatically displaying or hiding the timestamp based on the time the page is loaded.
 
@@ -40,7 +57,7 @@ The following flowchart describes when to "show" or "hide" updates. Updates are 
 					Yes: show
 					No: hide
 
-The following DocMeta list is an example.
+## Example
 
 	<dl class="Docmeta">
 		<dt>Author</dt>
