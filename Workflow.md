@@ -76,6 +76,8 @@ fast-forwarding is enabled, then a fast-forward to master will introduce more co
 However, we want the *possibility of fast-forwarding every commit*,
 so there are no merge conflicts when we commit to `master`. Since `master` represents the most
 stable release, we don't want any unexpected surprises when merging.
+Thus every time a commit is made on `master`, `master` should be merged into any active release branch
+so that final touches can be made before the next release.
 
 ## `develop`
 
