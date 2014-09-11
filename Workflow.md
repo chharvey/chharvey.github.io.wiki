@@ -1,4 +1,3 @@
-
 # Semantic Versioning
 
 This section describes my modifications to
@@ -99,7 +98,7 @@ its corresponding GitHub Milestone is closed.
 ## Feature
 
 A feature branch begins with the prefix `feat-` and usually contains an issue number (if there is
-an issue on GitHub) and then some short descriptor. Example: `feat#17-footnotes`.
+an issue on GitHub) and then some short descriptor. Example: `feat-17footnotes`.
 
 Feature branches are for works in progress of major or minor features for the next major or minor
 version. They are not for bug fixes or patches.
@@ -111,7 +110,7 @@ at which point the feature branch is deleted.
 ## Hotfix
 
 The hotfix branches begin with prefix `fix-` and usually contain an issue number (if there is an
-issue on GitHub) and then some short descriptor. Example: `fix#13-sprites`.
+issue on GitHub) and then some short descriptor. Example: `fix-13sprites`.
 
 Hotfix branches are analogous to [feature branches](#feature) for `develop`, except hotfix branches
 are used for fixing small bugs and errors instead of introducing new features.
@@ -174,11 +173,11 @@ A developer or user notices a bug in the current version (latest release on `mas
 This could be a syntactic error, run-time error, or semantic error. They submit a new GitHub Issue,
 say *#5: background image missing*. This issue would be given the label `feature-hotfix` and
 assigned to a GitHub Milestone with a patch version number.
-Then a developer creates the branch a new branch `fix#5-bgimg` off of `hotfix` (which is already
+Then a developer creates the branch a new branch `fix-5bgimg` off of `hotfix` (which is already
 branched off `master`).
 Developers do work on this branch, and when it is fixed, close the issue or submit a pull request.
-When the project manager sees the closed issue/pull request, `fix#5-bgimg` is merged back into
-`hotfix` and then `fix#5-bgimg` is deleted.
+When the project manager sees the closed issue/pull request, `fix-5bgimg` is merged back into
+`hotfix` and then `fix-5bgimg` is deleted.
 
 ### Minor Feature Example
 
@@ -188,10 +187,10 @@ Then either a developer or user requests a new minor feature, say a new color sc
 GitHub Issue called *#13: new color scheme*.
 Because a new color scheme is a new feature that wouldn't require any changing of previous functionality,
 it will be given the label `feature-minor`. It would also be assigned to a GitHub Milestone with a minor version number.
-A developer creates a new branch called `feat#13-colorscheme` off `develop`.
+A developer creates a new branch called `feat-13colorscheme` off `develop`.
 Developers do work on the branch, and when they decide it is complete, they close the GitHub Issue
 or submit a pull request. The branch is not merged until the project manager sees the
-closed issue/pull request and decides to merge it back into `develop`. When `feat#13-colorscheme`
+closed issue/pull request and decides to merge it back into `develop`. When `feat-13colorscheme`
 is merged back into `develop`, the feature branch is deleted.
 
 ### Major Feature Example
@@ -259,7 +258,7 @@ the Milestone itself is closed.
 
 At this point, regardless of whether there are any active hotfix or release branches,
 `dev-v4` is merged into `develop`, `dev-v4` is deleted, and a new branch `rel-v4.0.0` is branched
-off of `develop`.
+off of `develop`. (Remember, the development branch `dev-v4` is where major work can be done and features can be added. In contrast, the release branch `rel-v4.0.0` is only for bugfixes. Once `rel-v4.0.0` is branched off `develop`, work can be done on `develop` for the next Minor release, namely, v4.1.0.)
 
 The work on any existing hotfix branches and release branches continues as normal, merging into
 `master` when appropriate. Then any changes to `master` are merged into `develop` and `rel-v4.0.0`
