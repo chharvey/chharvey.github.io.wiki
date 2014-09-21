@@ -198,7 +198,7 @@ is merged back into `develop`, the feature branch is deleted.
 Major features are difficult because they are long-term features and typically take more time to
 complete than minor features do. In addition, major features aren't as frequently released, and
 they aren't typically released one at a time. It is usually the case that a bunch of major features
-are released all together, so that the number of non-backwards-compatible changes is minimized.
+are released all together, so that the number of non-backward-compatible changes is minimized.
 Thus it takes careful consideration of how and when to release major versions of an app.
 This section describes a model example of a major feature.
 
