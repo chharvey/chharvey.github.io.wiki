@@ -38,14 +38,15 @@ incorporate new features that change the app in a backward-compatible way. This 
 implementation of Minor features would not require any change in previous functionality.
 - Anything added to the site that does not require changing a previously-defined aspect of the site.
 - These are where most "bells and whistles" would be categorized.
+- Also, any cleaning up or organizing code or source files (e.g, to improve efficiency/performance) would be considered a Minor feature, even though this does not add new functionality.
 
 ## Patches
 
 incorporate bug fixes only. These are fixes to errors, either compile-time (syntactic), run-time,
-or semantic, and must be backward-compatible. Do not release any new features in a Patch.
+or semantic, and must be backward-compatible. Do not release any new features in a Patch. Typically, a bugfix only *adds* code to fix a problem; rarely does it require deletion of code. Think of it as the *quickest* way to fix something. Do not concentrate on efficiency/performance unless the time it takes to do so is marginal.
 - Typo corrections
-- Improvements to code: efficiency/performance
 - Changes in formatting code (indents, newlines, etc.)
+- Minor changes to CSS styles / HTML Elements
 
 # Branching Model
 
