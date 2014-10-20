@@ -106,3 +106,18 @@ selector | element(s) selected | specificity
 `‹foo› ~ ‹bar› {}` | any `‹bar›` sibling, if it exists, following `‹foo›` (including adjacent sibling if it exists) | add each component
 `‹foo› > ‹bar› {}` | any `‹bar›` child of `‹foo›` | add each component
 `‹foo› ‹bar› {}` | any `‹bar›` descendant of `‹foo›` (including child if it exists) | add each component
+
+### Negation Selectors
+
+selector | element(s) selected | logical operator | e.g. what will get selected
+-------- | ------------------- | ---------------- | ---------------------------
+`a {}`                 | `a` elements | | `a` only
+`.B {}`                | elements classed `.B` | | `div.B`
+`a, .B {}`             | `a` elements, along with elements classed `.B` | "OR" | `a`, `div.B`, `a.B`
+`a.B {}`               | `a` elements classed `.B` | "AND" | `a.B` only
+`:not(a) {}`           | elements that are not `a` elements | "NOT" | `div.B`
+`:not(.B) {}`          | elements that are not classed `.B` | "NOT" | `a.C`
+`:not(a), :not(.B) {}` | elements that are not `a` elements, along with elements that are not classed `.B` | "NAND" | `a.C`, `div.B`
+`:not(a.B) {}`         | elements that are not `a` elements classed `.B` (same as `:not(a), :not(.B) {}`, but is more concise, but has a higher specificity) | "NAND" | `a.C`, `div.B`
+`:not(a):not(.B) {}`   | elements that are not `a` elements and that are not classed `.B` | "NOR" | `div.C`
+`:not(a, .B) {}`       | the complement of the set of elements consisting of `a` elements along with elements classed `.B` (logically the same as `:not(a):not(.B) {}` but [may not be syntactically valid CSS](www.google.com/)) | "NOR" | `div.C`
