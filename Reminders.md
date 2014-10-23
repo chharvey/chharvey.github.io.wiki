@@ -41,25 +41,25 @@ In HTML4, the blatant presence of a boolean attribute implied it was true, and t
 
 In HTML5, there are exactly three ways to mark up an Element with a boolean attribute as true: you must include the attribute either as shorthand form (without a value), or with exactly one of two values: the empty string, or a string matching the attribute's name. There is exactly one way to mark up the attribute as false: simply do not include it in the opening tag. The examples below are all valid HTML5 and are semantically equivalent.
 
-	<div data-informative> This is valid HTML but invalid XML! </div>
-	<div data-informative=""> This is valid HTML and also valid XML. </div>
-	<div data=informative="data-informative"> This is also valid HTML and XML, but a bit verbose. </div>
+	<div itemscope> This is valid HTML but invalid XML! </div>
+	<div itemscope=""> This is valid HTML and also valid XML. </div>
+	<div itemscope="itemscope"> This is also valid HTML and XML, but a bit verbose. </div>
 
 **The following examples are *incorrect and invalid* ways to use a boolean attribute.**
 
-	<div data-informative="true"> This is invalid! </div>
-	<div data-informative="false"> This is invalid and misleading! </div>
-	<div data-informative="1"> This is also invalid! </div>
-	<div data-informative="0"> This is also invalid! </div>
-	<div data-informative="any-other-nonempty-string"> This is also invalid! </div>
+	<div itemscope="true"> This is invalid! </div>
+	<div itemscope="false"> This is invalid and misleading! </div>
+	<div itemscope="1"> This is also invalid! </div>
+	<div itemscope="0"> This is also invalid! </div>
+	<div itemscope="any-other-nonempty-string"> This is also invalid! </div>
 
 ## Enumerated Attributes
 
 Enumerated attributes are attributes whose values must be chosen from a pre-defined set. An example would be `[data-status]`: its value must be exactly one of `"draft"`, `"complete"`, or `"released"`.
 
-It is important to differentiate between Boolean attributes and Enumerated attributes. While the mere *existence* of a boolean attribute implies its value, an Enumerated attribute must have a value (it cannot be the empty string), and its value is predefined (and is most likely not the same name as the attribute itself).
+It is important to differentiate between Boolean attributes and Enumerated attributes. While the mere *existence* of a boolean attribute implies its value (which is true), an Enumerated attribute must have a value set, and this value must be from a set of pre-determined values (most likely not the empty string or the same name as the attribute itself).
 
-An example of such a confusing case is the `[contenteditable]` attribute. When `[contenteditable="false"]`, the element does not allow editing even when the attribute is present. If this were a boolean attribute, the element *would* allow editing.
+An example of such a confusing case is the `[contenteditable]` attribute. When `[contenteditable="true"]`, the meaning is clear: the element is editable by the user. And when `[contenteditable="false"]`, the element does not allow editing even when the attribute is present. If this were a boolean attribute, the element *would* allow editing either way. When `[contenteditable]` is missing, the editable behavior is inherited by its parent element, so it may still be editable even with the attribute missing.
 
 # CSS
 
