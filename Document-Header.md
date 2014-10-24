@@ -30,7 +30,7 @@ There need not be an indication of when the document was **drafted**.
 
 *Updated* should indicate any time any edits, major and minor, were made to the *content* of the document, regardless of the document's status. Edits to HTML source do not count as "content".
 
-*Tags* or *Keywords* may be used to organize similar documents. "Tags" are more common for blog posts; "Keywords" are more common for scholarly articles.
+*Tags* or *Keywords* may be used to organize similar documents. "Tags" are more common for blog posts; "Keywords" are more common for scholarly articles. In either case, these words should be present in the `<meta name="keywords" content="..."/>` tag.
 
 ## Descriptions
 
