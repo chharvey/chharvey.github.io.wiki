@@ -12,37 +12,35 @@ The top-level `header` Element of the article should contain the article title a
 The `dl.Docmeta` Object is an association list that describes this information in a specific way. In this association list, the following **terms** may be used:
 
 - `<dt>Author</dt>`
-- `<dt>Description</dt>` (or `<dt>Summary</dt>`)
-- `<dt>Completed</dt>`
-- `<dt>Released</dt>`
-- `<dt>Updated</dt>`
-- `<dt>Tags</dt>` (or `<dt>Keywords</dt>`)
+- `<dt>Description</dt>`
+- `<dt>Keywords</dt>`
+- `<dt>Version History</dt>`
 
-The *Author* should be a duplicate of the `meta[name="author"]` Element's `[content]` attribute.
+The **Author** should be a duplicate of the `meta[name="author"]` Element's `[content]` attribute.
 
-The *Description* should be a duplicate of the `meta[name="description"]` Element's `[content]` attribute. The term *Summary* may be used in the case of a special document, such as an academic article.
+The **Description** should be a duplicate of the `meta[name="description"]` Element's `[content]` attribute. The term **Summary** may be used in the case of a special document, such as an academic article.
 
-There need not be an indication of when the document was **drafted**.
+**Keywords** may be used to organize similar documents. They should be a duplicate of the `meta[name="keywords"]` Element's `[content]` attribute, if that Element is present. The term **Tags** may be more commonly used for blog posts; **Keywords** for scholarly articles.
 
-*Completed* should indicate the time at which the document's [status](https://github.com/chharvey/chharvey.github.io/wiki/Document-Status) was made **complete**.
-
-*Released* should indicate the time at which the document's [status](https://github.com/chharvey/chharvey.github.io/wiki/Document-Status) was made **released**.
-
-*Updated* should indicate any time any edits, major and minor, were made to the *content* of the document, regardless of the document's status. Edits to HTML source do not count as "content".
-
-*Tags* or *Keywords* may be used to organize similar documents. "Tags" are more common for blog posts; "Keywords" are more common for scholarly articles. In either case, these words should be present in the `<meta name="keywords" content="..."/>` tag.
+**Version History** indicates any major or minor edits made to the *content* of the document, including when its [status](https://github.com/chharvey/chharvey.github.io/wiki/Document-Status) was made *complete* and/or *released*. There need not be an indication of when the document was *drafted*. Edits to HTML source do not count as "content".
 
 ## Descriptions
 
-The *Completed*, *Released*, and *Updated* groups each have **descriptions** (`dd` Elements) that correspond to the appropriate time.
+The **Version History** group has **descriptions** (`dd` Elements) that correspond to times the document has been changed. The descriptions must appear in chronological order. No version numbers are given, only `time` Elements.
 
-The *Completed* group must have exactly 1 description: a `dd.submit`. The *Released* group must have exactly 1 description: a `dd.release`. The *Updated* group may have many `dd.update` descriptions, but the *unique, most recent update* should be exactly 1 description represented by `dd.update.recent`.
+There must be at most 1 description corresponding to a document's time of *completion*, if applicable: a `dd.complete`.
 
-Note: if the most recent submission is not an *Update* but rather when the article was *Completed* or *Released*, then the unique `dd.recent` may be in that respective group. (Thus it would be a `dd.complete.recent` or a `dd.release.recent`.)
+There must be at most 1 description corresponding to a document's time of *release*, if applicable: a `dd.release`.
+
+There may be any number of descriptions corresponding to document updates: `dd.update`. Note that `dd.complete` and `dd.release` each imply an update; there is no need to include the `.update` class on these special cases.
+
+The *unique, most recent update*, whether a `dd.complete`, `dd.release`, or, in general, a `dd.update`, must also have the class `.recent` to indicate the most recent change. This most recent change should be the last `dd` in the **Version Hisotory** group.
 
 ## `time` Elements
 
-Each `dd` in the *Completed*, *Released*, and *Updated* groups contains exactly 1 `time[datetime]` Element. The value of the `[datetime]` attribute must be in the format <var>YYYY</var>-<var>MM</var>-<var>DD</var> <var>HH</var>:<var>MM</var>.
+Each `dd` in the *Version History* group contains exactly 1 `time[datetime]` Element. The value of the `[datetime]` attribute must be in the format
+
+    YYYY-MM-DD HH:MM
 
 Each `time[datetime]` represents the respective time the document was changed (either completed, released, or updated). It must contain HTML of the form
 
@@ -52,13 +50,13 @@ Alternatively, the contents of the `span.hm` timestamp may be in a more human-re
 
 ## Non-essential Elements
 
-Since the document's status is marked `complete` or `released` only once, there is only one `dd.complete` and one `dd.released`. These updates are essential to readers and/or collaborators. However, the document may be updated many times before or after either of these events, thus there may be many `dd.update`s. Some of these updates are non-essential. Likewise, the time-of-day shown in some (if not most) updates are non-essential.
+Since the document's status is marked `complete` or `released` only once, there is only one `dd.complete` and one `dd.released`. These updates are *essential* to readers and/or collaborators. However, the document may be updated many times before or after either of these events, thus there may be many `dd.update`s. Some of these updates are non-essential. Likewise, the time-of-day shown in some (if not most) updates are non-essential.
 
-To reduce clutter, `dd.update`s or `span.hm`s considered "non-essential" shall be given the boolean attribute `[hidden]`. This will retain semantics while reducing displayed content on the page (assuming, of course, that `[hidden] {display: none;}` is part of any implemented stylesheet).
+To reduce clutter, `dd.update` Elements or `span.hm` Elements that are considered "non-essential" shall be given the boolean attribute `[hidden]`. This will retain semantics while reducing displayed content on the page (assuming, of course, that `[hidden] {display: none;}` is part of any implemented stylesheet).
 
 The algorithms below are prescribed to determine whether a `dd.update` or `span.hm` should be hidden.
 
-### Algorithm for hiding `dd.update`s
+### Algorithm for hiding `dd.update` Elements
 
     Does the `dd.update` have class `.recent`?
     Yes: DO NOTHING
@@ -78,7 +76,7 @@ The algorithms below are prescribed to determine whether a `dd.update` or `span.
 
 Note that whether or not a `dd.update` is hidden is determined by its corresponding timestamp, thus the program carrying out this algorithm would have to read the contents of the `span.hm` inside. Whether or not a `span.hm` is hidden is determined precisely by its contents (see section below).
 
-### Algorithm for hiding `span.hm`s
+### Algorithm for hiding `span.hm` Elements
 
     Is the `span.hm` a descendant of a `dd.complete`, `dd.release`, or `dd.recent`?
     Yes: DO NOTHING
@@ -92,24 +90,26 @@ Note that the hiding of timestamps is independent of the hiding of the containin
 
     <dl class="Docmeta">
         <dt>Author</dt>
-            <dd>Chris Harvey</dd>
+        <dd>Chris Harvey</dd>
+
         <dt>Description</dt>
-            <dd>A summary of ordered and unordered lists.</dd>
-        <dt>Completed</dt>
-            <dd class="complete"><time datetime="2013-07-16 15:18">Jul 16, 2013 <span class="hm">3:18 PM</span></time></dd>
-        <dt>Updated</dt>
-            <dd hidden=""><time datetime="2013-08-01">Aug 1, 2013</time></dd>
-            <dd hidden=""><time datetime="2013-09-01">Sep 1, 2013</time></dd>
-            <dd><time datetime="2013-12-10 12:00">Dec 10, 2013 <span class="hm">12 Noon</span></time></dd>
-            <dd><time datetime="2014-01-20 12:00">Jan 20, 2013 <span class="hm">12 Noon</span></time></dd>
-            <dd><time datetime="2014-02-02 12:00">Feb 2, 2014 <span class="hm">12 Noon</span></time></dd>
-            <dd><time datetime="2014-03-01 12:00">Mar 1, 2014 <span class="hm">12 Noon</span></time></dd>
-            <dd><time datetime="2014-03-05 12:00">Mar 5, 2014 <span class="hm">12 Noon</span></time></dd>
-            <dd><time datetime="2014-03-07 11:45">Mar 7, 2013 <span class="hm">11:45 AM</span></time></dd>
-            <dd><time datetime="2014-03-08 01:47">Mar 8, 2013 <span class="hm">1:47 AM</span></time></dd>
-            <dd class="recent"><time datetime="2014-03-08 14:53">Mar 8, 2013 <span class="hm">2:53 PM</span></time></dd>
+        <dd>A summary of ordered and unordered lists.</dd>
+
         <dt>Tags</dt>
-            <dd>HTML</dd>
-            <dd>semantic</dd>
-            <dd>lists</dd>
+        <dd>HTML</dd>
+        <dd>semantic</dd>
+        <dd>lists</dd>
+
+        <dt>Version History</dt> <!-- note that some of these will be hidden via JavaScript algorithm -->
+        <dd class="complete"><time datetime="2013-07-16 15:18">Jul 16, 2013 <span class="hm">3:18 PM</span></time></dd>
+        <dd class="update"><time datetime="2013-08-01">Aug 1, 2013</time></dd>
+        <dd class="update"><time datetime="2013-09-01">Sep 1, 2013</time></dd>
+        <dd class="update"><time datetime="2013-12-10 12:00">Dec 10, 2013 <span class="hm">12 Noon</span></time></dd>
+        <dd class="update"><time datetime="2014-01-20 12:00">Jan 20, 2013 <span class="hm">12 Noon</span></time></dd>
+        <dd class="release"><time datetime="2014-02-02 12:00">Feb 2, 2014 <span class="hm">12 Noon</span></time></dd>
+        <dd class="update"><time datetime="2014-03-01 12:00">Mar 1, 2014 <span class="hm">12 Noon</span></time></dd>
+        <dd class="update"><time datetime="2014-03-05 12:00">Mar 5, 2014 <span class="hm">12 Noon</span></time></dd>
+        <dd class="update"><time datetime="2014-03-07 11:45">Mar 7, 2013 <span class="hm">11:45 AM</span></time></dd>
+        <dd class="update"><time datetime="2014-03-08 01:47">Mar 8, 2013 <span class="hm">1:47 AM</span></time></dd>
+        <dd class="update recent"><time datetime="2014-03-08 14:53">Mar 8, 2013 <span class="hm">2:53 PM</span></time></dd>
     </dl>
