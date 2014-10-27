@@ -34,7 +34,7 @@ There must be at most 1 description corresponding to a document's time of *relea
 
 There may be any number of descriptions corresponding to document updates: `dd.update`. Note that `dd.complete` and `dd.release` each imply an update; there is no need to include the `.update` class on these special cases.
 
-The *unique, most recent update*, whether a `dd.complete`, `dd.release`, or, in general, a `dd.update`, must also have the class `.recent` to indicate the most recent change. This most recent change should be the last `dd` in the **Version Hisotory** group.
+The *unique, most recent update*, whether a `dd.complete`, `dd.release`, or, in general, a `dd.update`, must also have the class `.latest` to indicate the most recent change. This most recent change should be the last `dd` in the **Version Hisotory** group.
 
 ## `time` Elements
 
@@ -58,7 +58,7 @@ The algorithms below are prescribed to determine whether a `dd.update` or `span.
 
 ### Algorithm for hiding `dd.update` Elements
 
-    Does the `dd.update` have class `.recent`?
+    Does the `dd.update` have class `.latest`?
     Yes: DO NOTHING
     No:  Is the update within the past 24 hours?
         Yes: DO NOTHING
@@ -78,7 +78,7 @@ Note that whether or not a `dd.update` is hidden is determined by its correspond
 
 ### Algorithm for hiding `span.hm` Elements
 
-    Is the `span.hm` a descendant of a `dd.complete`, `dd.release`, or `dd.recent`?
+    Is the `span.hm` a descendant of a `dd.complete`, `dd.release`, or `dd.latest`?
     Yes: DO NOTHING
     No:  Is the timestamp within the past 24 hours?
         Yes: DO NOTHING
@@ -111,5 +111,5 @@ Note that the hiding of timestamps is independent of the hiding of the containin
         <dd class="update"><time datetime="2014-03-05 12:00">Mar 5, 2014 <span class="hm">12 Noon</span></time></dd>
         <dd class="update"><time datetime="2014-03-07 11:45">Mar 7, 2013 <span class="hm">11:45 AM</span></time></dd>
         <dd class="update"><time datetime="2014-03-08 01:47">Mar 8, 2013 <span class="hm">1:47 AM</span></time></dd>
-        <dd class="update recent"><time datetime="2014-03-08 14:53">Mar 8, 2013 <span class="hm">2:53 PM</span></time></dd>
+        <dd class="update latest"><time datetime="2014-03-08 14:53">Mar 8, 2013 <span class="hm">2:53 PM</span></time></dd>
     </dl>
