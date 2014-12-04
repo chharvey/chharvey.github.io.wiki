@@ -1,3 +1,10 @@
+# Basics
+
+- line breaks violations:
+  - right after a preposition (to, for, with, over, by, etc.)
+  - after a 2- or 3-letter word
+  - in the middle of a highlighted phrase (`em`, `strong`, etc.) 3 words or fewer
+
 # HTML
 
 ## Document Outline
