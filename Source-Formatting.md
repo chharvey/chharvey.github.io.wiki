@@ -2,7 +2,7 @@
 
 - Spaces refer to the character [U+0020](http://www.fileformat.info/info/unicode/char/0020/index.htm)
 - Use 2 spaces (*not a tab* [U+0009](http://www.fileformat.info/info/unicode/char/0009/index.htm)) for each level of indent. If using tabs in your text editor, use soft tabs that expand to 2 spaces.
-- In writing prose, line break violations:
+- When writing prose, line break violations:
   - right after a preposition (to, for, with, over, by, etc.)
   - after a 2- or 3-letter word
   - in the middle of a highlighted phrase (`em`, `strong`, etc.) 3 words or fewer
@@ -17,6 +17,10 @@
   - Always close self-closing tags with a slash, but no space before slash. E.g.: `<br/>`, `<hr/>`, `<img/>`, `<input/>`.
   - Always surround attribute values with double-quotes ([U+0022](http://www.fileformat.info/info/unicode/char/0022/index.htm)): `class="my-class"`
   - Always use empty string for value of [boolean attributes](https://github.com/chharvey/chharvey.github.io/wiki/Reminders#boolean-attributes): `checked=""`.
+
+## Optimization
+
+- In a `<table>`, insert the `<caption>`, `<thead>`, and `<tfoot>` *before* the main table content.
 
 # CSS
 
