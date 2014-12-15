@@ -26,7 +26,7 @@
 - Omit space before, but insert space(s) after `:` in each property declaration.
 - End each property declaration (including last) with `;`.
 
-
+.
 
     .selector {
       padding: 0;
@@ -46,6 +46,7 @@
   - many rule declarations with similar or parallel property declarations
   - when entire rule declaration is on one line, *do not* insert spaces immediately inside the `{` and `}` (like you would do in JS)
 
+.
 
     section, article, aside, nav,
     main, header, footer,
@@ -93,6 +94,7 @@ If you don't want the filename compiled into the output CSS, use inline comments
 - TOP-LEVEL HEADINGS ARE IN ALL CAPS
 - Low-level headings are First cap only (Sentence case), indented by 2 spaces
 
+.
 
     //Table Of Contents
     //- HORIZONTAL GRID
@@ -118,6 +120,7 @@ Group headings are titles of sections within a stylesheet.
 - ALL CAPS
 - lines before and after contain `+` signs, extending out to heading name
 
+.
 
     //++++++++++++++++//
     /*@HORIZONTAL GRID*/
@@ -142,6 +145,7 @@ At the end of the top-level section, include the following inline comment:
 - First cap only (Sentence case)
 - lines before and after contain `-` signs, extending out to heading name
 
+.
 
     //----------------//
     /*@Lines and units*/
