@@ -1,10 +1,3 @@
-# Basics
-
-- line breaks violations:
-  - right after a preposition (to, for, with, over, by, etc.)
-  - after a 2- or 3-letter word
-  - in the middle of a highlighted phrase (`em`, `strong`, etc.) 3 words or fewer
-
 # HTML
 
 ## Document Outline
@@ -46,7 +39,7 @@
 
 In HTML4, the blatant presence of a boolean attribute implied it was true, and the absence of the attribute implied it was false. This blanket rule led to many confusing loopholes, such as setting the attribute's value to a nonstandard string or boolean keyword. With `[checked="false"]` for example, the Element's `[checked]` attribute would be rendered as true. This is because the attribute was present, despite its value being `"false"`.
 
-In HTML5, there are exactly three ways to mark up an Element with a boolean attribute as true: you must include the attribute either as shorthand form (without a value), or with exactly one of two values: the empty string, or a string matching the attribute's name. There is exactly one way to mark up the attribute as false: simply do not include it in the opening tag. The examples below are all valid HTML5 and are semantically equivalent.
+In HTML5, there are exactly three valid ways to mark up an Element with a boolean attribute as true: you must include the attribute either as shorthand form (without a value), or with exactly one of two values: the empty string, or a string matching the attribute's name. There is exactly one valid way to mark up the attribute as false: simply do not include it in the opening tag. The examples below are all valid HTML5 and are semantically equivalent. In addition, the last two examples are valid XML.
 
 	<div itemscope> This is valid HTML but invalid XML! </div>
 	<div itemscope=""> This is valid HTML and also valid XML. </div>
