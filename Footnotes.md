@@ -24,7 +24,7 @@ Note that this footnote may begin with other links, if and only if there are oth
 
 *As of currently (2015-02-17), the author must be responsible for manually entering the numbers that appear in the reference anchor and the corresponding footnote anchor. CSS or JavaScript will be implemented soon to automate this task.*
 
-# Multiple References and Footnotes
+## Multiple References and Footnotes
 
 It is possible for a span of text in the document prose to have multiple footnote references, in the case that the span of text needs more than one note. Likewise, it is possible for a particular footnote to have multiple references in the document text, in the case that those parts of the document use the same footnote (for example, if the footnote cites a reference or work cited).
 
