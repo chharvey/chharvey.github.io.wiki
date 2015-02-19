@@ -58,10 +58,12 @@ The converse is true as well. If one reference contains multiple citations, requ
 > Multiple studies show that the effects of prolonged exposure to the Heavy Duty Super-Colliding Super Button are not part of this test.<sup>1 2 3</sup>
 
 > <small><sup>1</sup> Test Chamber 1</small>
+
 > <small><sup>2</sup> Test Chamber 2</small>
+
 > <small><sup>3</sup> Test Chamber 3</small>
 
-In either case, multiple `a.Rf` Objects, separated by spaces, should be in the same `sup` Element.
+In either case, multiple `a.Rf` or `a.Fn` Objects, separated by spaces, should be in the same `sup` Element.
 
 # Placement of Footnotes and References
 
@@ -79,4 +81,50 @@ Numbered superscripts should follow *after* almost any punctuation mark, includi
 > We implanted a tiny microchip&mdash;about the size of a postcard<sup>2</sup>&mdash;into your skull.
 
 > <small><sup>1</sup> this is not blue paint</small>
+
 > <small><sup>2</sup> how small were postcards in 1958?</small>
+
+# Code Example
+
+    <section>
+      <p>
+        <q>You will be entirely on your own. Good luck.</q>
+        <sup><a class="Rf" id="rf-goodluck" href="#fn-goodluck">1</a></sup>
+      </p>
+      <p>
+        <q>I’m not angry.</q>
+        <sup><a class="Rf" id="rf-angry" href="#fn-angry">2</a></sup>
+      </p>
+      <footer>
+        <ul class="Footnotes">
+          <li>
+            <sup>
+              <a class="Fn" id="fn-goodluck" href="rf-goodluck">1</a>
+              <a class="Fn" id="fn-angry" href="rf-angry">2</a>
+            </sup>
+            GLaDOS is known to have—enhanced the truth—on multiple occasions.
+          </li>
+        </ul>
+      </footer>
+    </section>
+    <section>
+      <p>
+        Multiple studies show that the effects of prolonged exposure to the Heavy Duty Super-Colliding Super Button are not part of this test.
+        <sup>
+          <a class="Rf" id="rf-study1" href="#fn-study1">1</a>
+          <a class="Rf" id="rf-study2" href="#fn-study2">2</a>
+        </sup>
+      </p>
+      <footer>
+        <ul class="Footnotes">
+          <li>
+            <sup><a class="Fn" id="fn-study1" href="rf-study1">1</a></sup>
+            Test Chamber 1
+          </li>
+          <li>
+            <sup><a class="Fn" id="fn-study2" href="rf-study2">2</a></sup>
+            Test Chamber 2
+          </li>
+        </ul>
+      </footer>
+    </section>
