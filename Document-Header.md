@@ -80,17 +80,15 @@ We will now clarify some vocabulary terms to minimize ambiguity. The term **edit
 
 ## Descriptions
 
-The *Version History* group began with the last `dt` shown in the code block above. Each of its **descriptions** (`dd` Elements) is an update and it corresponds to its aforementioned edits. This section specifies how the descriptions should appear. The next section discusses the content of these descriptions.
+The *Version History* group began with the last `dt` shown in the code block above. Each of its **descriptions** (`dd` Elements) is an update and it corresponds to its aforementioned edits. Each must be a  `dd.update`. This distinguishes the `dd` Elements after `<dt>Version History</dt>` from other `dd` Elements present in `dl.Docmeta`. This section specifies how the descriptions should appear. The next section discusses the content of these descriptions.
 
-- The `dd` Elements after `<dt>Version History</dt>` must appear in chronological order. Currently, no version numbers are given, only timestamps. *[2015-02-21] Check back later; I may include a specification for how to include version numbers.*
+- There may be any number of `dd.update`s, and they must appear in chronological order. Currently, no version numbers are given, only timestamps. *[2015-02-21] Check back later; I may include a specification for how to include version numbers.*
 
-- There may be any number of descriptions corresponding to document updates. Each must be a  `dd.update`. This distinguishes the `dd` Elements after `<dt>Version History</dt>` from other `dd` Elements present in `dl.Docmeta`.
-
-- If applicable, there must be at most 1 description corresponding to a document's time of *completion*. Since this is also considered an update, it must be a `dd.update.complete`.
+- If applicable, there must be at most 1 description corresponding to a document's time of *completion*. It must be a `dd.update?dateCreated`.
 
 - If applicable, there must be at most 1 description corresponding to a document's time of *release*. Since this is also considered an update, it must be a `dd.update.release`.
 
-- The *unique, most recent update*, whether a `dd.update.complete`, `dd.update.release`, or, in general, a `dd.update`, must also have the class `.latest` to indicate the most recent change. This should be the last `dd` in the *Version Hisotory* group. Note that this might or might not be the `dl.Docmeta > dd:last-child`, because there may be subsequent term-description groups in the association list.
+- The *unique, most recent update*, whether a `dd.update?dateCreated`, `dd.update.release`, or, in general, a `dd.update`, must also have the class `.latest` to indicate the most recent change. This should be the last `dd` in the *Version Hisotory* group. Note that this might or might not be the `dl.Docmeta > dd:last-child`, because there may be subsequent term-description groups in the association list.
 
 ## Timestamps
 
@@ -120,7 +118,7 @@ The `span.tod` marker may alternatively contain a more human-readable format suc
 
       <dt>Version History</dt>
       <!-- note that some of these will be hidden via the JavaScript algorithms prescribed below -->
-      <dd class="update complete"><time datetime="2013-07-16 15:18">Jul 16, 2013 <span class="tod">3:18 PM</span></time></dd>
+      <dd class="update" itemprop="dateCreated"><time datetime="2013-07-16 15:18">Jul 16, 2013 <span class="tod">3:18 PM</span></time></dd>
       <dd class="update"><time datetime="2013-08-01">Aug 1, 2013</time></dd>
       <dd class="update"><time datetime="2013-09-01">Sep 1, 2013</time></dd>
       <dd class="update"><time datetime="2013-12-10 12:00">Dec 10, 2013 <span class="tod">12 Noon</span></time></dd>
@@ -135,7 +133,7 @@ The `span.tod` marker may alternatively contain a more human-readable format suc
 
 ## Non-essential Updates
 
-Since the document's status is marked `complete` or `released` only once, there is only one `dd.update.complete` and one `dd.update.released`. These updates are **essential** to readers and/or collaborators. However, the document may be updated many times before or after either of these events, thus there may be many `dd.update`s. Some of these updates are non-essential, especially if there are multiple updates in a day, for example. Likewise, the TOD marker shown in some (if not most) updates are non-essential.
+Since the document's status is marked `complete` or `released` only once, there is only one `dd?dateCreated` and one `dd.update.released`. These updates are **essential** to readers and/or collaborators. However, the document may be updated many times before or after either of these events, thus there may be many `dd.update`s. Some of these updates are non-essential, especially if there are multiple updates in a day, for example. Likewise, the TOD marker shown in some (if not most) updates are non-essential.
 
 To reduce clutter, `dd.update` Elements or `span.tod` Elements that are considered **non-essential** shall be given the boolean attribute `[hidden]`. This will retain semantics while reducing displayed content on the page (assuming, of course, that `[hidden] {display: none;}` is part of any implemented stylesheet).
 
@@ -143,7 +141,7 @@ The algorithms below are prescribed to determine whether a `dd.update` or `span.
 
 ### Algorithm for hiding `dd.update` Elements
 
-    Does the `dd.update` have class `.complete`, `.release`, or `.latest`?
+    Does the `dd.update` have an `[itemprop]` of `"dateCreated"`, `.release`, or `.latest`?
     Yes: DO NOTHING
     No:  Is the update within the past 24 hours?
         Yes: DO NOTHING
@@ -160,6 +158,7 @@ The algorithms below are prescribed to determine whether a `dd.update` or `span.
                     No:  ADD ATTRIBUTE `[hidden]`
 
 **<abbr title="too long, didn't read">tl;dr</abbr>:** Essentially, the only updates shown are the following:
+- completion, released, and latest updates
 - any updates within the past 24 hours
 - the first update of any day within the past week
 - the first update of any month within the past 6 months
@@ -167,7 +166,7 @@ The algorithms below are prescribed to determine whether a `dd.update` or `span.
 
 ### Algorithm for hiding `span.tod` Elements
 
-    Is the `span.tod` a descendant of a `dd.complete`, `dd.release`, or `dd.latest`?
+    Is the `span.tod` a descendant of a `dd?dateCreated`, `dd.release`, or `dd.latest`?
     Yes: DO NOTHING
     No:  Is the timestamp within the past 24 hours?
         Yes: DO NOTHING
