@@ -1,5 +1,7 @@
 On an HTML page, it is common for there to be one or more written works. This document discusses how to mark up document metadata, or information about the document, for each type of written work.
 
+**IMPORTANT NOTE: for the sake of conciseness, this document uses the notation `div?name` as a shorthand for `div[itemprop="name"]` in the microdata syntax.**
+
 # Documents
 
 The term **document** refers to the single written work present in an HTML file. File features this document, as opposed to being a syndicate of many articles. The document should be marked up with the following:
@@ -53,10 +55,10 @@ The difference between `html > head` and `.Article > header` is that the data in
       ...
     </main>
 
-1. This is the most flexible rule. The `h1[itemprop="name headline"]` should contain the top-level title of the document. This may or may not duplicate the `head > title` Element, especially if the latter is very long. [html5doctor suggests methods of marking up document titles and subtitles.](http://html5doctor.com/howto-subheadings/) The reason we use both `"name"` and `"headline"` for `[itemprop]` values is that this Element serves as both: the name of the Article *is* its headline.
-- The `dd[itemprop="author"]` should be a duplicate of the author in the `head`.
-- The `dd[itemprop="description"]` should be a duplicate of the description in the `head`. Alternatively, authors may use the term *Summary* instead of *Description* in the corresponding `dt` (but the `[itemprop]` should still be `"description"`).
-- Each `dd[itemprop="keywords"]` should be one token in the list of keywords in the `head`. Alternatively, authors may use the term *Tags* instead of *Keywords* in the corresponding `dt` (but the `[itemprop]`s should still be `"keywords"`).
+1. This is the most flexible rule. The `h1?name?headline`, that is, `h1[itemprop="name headline"]`, should contain the top-level title of the document. This may or may not duplicate the `head > title` Element, especially if the latter is very long. [html5doctor suggests methods of marking up document titles and subtitles.](http://html5doctor.com/howto-subheadings/) The reason we use both `"name"` and `"headline"` for `[itemprop]` values is that this Element serves as both: the name of the Article *is* its headline.
+- The `dd?author` should be a duplicate of the author in the `head`.
+- The `dd?description` should be a duplicate of the description in the `head`. Alternatively, authors may use the term *Summary* instead of *Description* in the corresponding `dt` (but the `[itemprop]` should still be `"description"`).
+- Each `dd?keywords` should be one token in the list of keywords in the `head`. Alternatively, authors may use the term *Tags* instead of *Keywords* in the corresponding `dt` (but the `[itemprop]`s should still be `"keywords"`).
 - [Version History](#version-history) is discussed below.
 
 # Articles
@@ -74,7 +76,7 @@ Now, since the HTML document features many works, the entire document metadata, 
 
 Let's talk about version history. This refers to any major or minor edits made to the *content* of a document or article, including when its [status](https://github.com/chharvey/chharvey.github.io/wiki/Document-Status) was made *complete* and/or *released*. There need not be an indication of when the document was *drafted*. Edits to HTML source or CSS styling do not count as "content".
 
-We will now clarify some vocabulary terms to minimize ambiguity. The term **edit** refers to [an actual change to a document or Element therein](https://github.com/chharvey/chharvey.github.io/wiki/Document-Status#edits), where **update** refers to the metadata markup displayed to the reader indicating the time of edit. An update has a **timestamp**, the date and time of the edit, and a **time-of-day (tod) marker**, a string indicating the time of day the update was made.
+We will now clarify some vocabulary terms to minimize ambiguity. The term **edit** refers to [an actual change to a document or Element therein](https://github.com/chharvey/chharvey.github.io/wiki/Document-Status#edits), where **update** refers to the metadata markup displayed to the reader indicating the time of edit. An update has a **timestamp**, the date and time of the edit, and a **time-of-day (TOD) marker**, a string indicating the time of day the update was made.
 
 ## Descriptions
 
@@ -133,7 +135,7 @@ The `span.tod` marker may alternatively contain a more human-readable format suc
 
 ## Non-essential Updates
 
-Since the document's status is marked `complete` or `released` only once, there is only one `dd.update.complete` and one `dd.update.released`. These updates are **essential** to readers and/or collaborators. However, the document may be updated many times before or after either of these events, thus there may be many `dd.update`s. Some of these updates are non-essential, especially if there are multiple updates in a day, for example. Likewise, the tod marker shown in some (if not most) updates are non-essential.
+Since the document's status is marked `complete` or `released` only once, there is only one `dd.update.complete` and one `dd.update.released`. These updates are **essential** to readers and/or collaborators. However, the document may be updated many times before or after either of these events, thus there may be many `dd.update`s. Some of these updates are non-essential, especially if there are multiple updates in a day, for example. Likewise, the TOD marker shown in some (if not most) updates are non-essential.
 
 To reduce clutter, `dd.update` Elements or `span.tod` Elements that are considered **non-essential** shall be given the boolean attribute `[hidden]`. This will retain semantics while reducing displayed content on the page (assuming, of course, that `[hidden] {display: none;}` is part of any implemented stylesheet).
 
@@ -175,7 +177,7 @@ The algorithms below are prescribed to determine whether a `dd.update` or `span.
 
 Whether or not a `dd.update` is hidden is determined by its corresponding timestamp, thus the program carrying out this algorithm would simply have to read the contents of the child `time[datetime]`. As well, whether or not a `span.tod` is hidden is determined precisely by its parent `time[datetime]`, but this is considerably more difficult to carry out.
 
-The hiding of tod markers is independent of the hiding of the containing updates. Specifically,
+The hiding of TOD markers is independent of the hiding of the containing updates. Specifically,
 
 - every `dd.update[hidden]` contains a `span.tod[hidden]`, but
 - not every `span.tod[hidden]` is contained within a `dd.update[hidden]`.
