@@ -28,29 +28,30 @@ contains all the *logical siblings* of the page (excluding the current page itse
 sense, such as a sequence of documents if applicable).
 
 The code below is an example of a page with a breadcrumb tree.
-
-    <html>
-    <head>...</head>
-    <body>
-    <main> ... specific page content here ... </main>
-    ... site-wide content here (banners, footers, etc.) ...
-    <nav class="Bc">
-        <ol class="Anc">
-            <li><a class="Crumb" rel="top"      href="/">Home</a></li>
-            <li><a class="Crumb" rel="ancestor" href="/iphone/">iPhone</a></li>
-            <li><a class="Crumb" rel="parent"   href="/iphone/5s/">iPhone 5s</a></li>
-            <li>
-              <a class="Crumb" rel="this" href="/iphone/5s/features/">iPhone 5s Features</a>
-              <ul class="Sib">
-                  <li><a class="Crumb" rel="sibling" href="/iphone/5s/design/">iPhone 5s Design</a></li>
-                  <li><a class="Crumb" rel="sibling" href="/iphone/5s/videos/">iPhone 5s Videos</a></li>
-              </ul>
-            </li>
-        </ol>
-        <ul class="Child">
-            <li><a class="Crumb" rel="child" href="/iphone/5s/features/touchid/">iPhone 5s Touch ID</a></li>
-            <li><a class="Crumb" rel="child" href="/iphone/5s/features/isight/">iPhone 5s iSight Camera</a></li>
-        </ul>
-    </nav>
-    </body>
-    </html>
+```html
+<html>
+<head>...</head>
+<body>
+<main> ... specific page content here ... </main>
+... site-wide content here (banners, footers, etc.) ...
+<nav class="Bc">
+    <ol class="Anc">
+        <li><a class="Crumb" rel="top"      href="/">Home</a></li>
+        <li><a class="Crumb" rel="ancestor" href="/iphone/">iPhone</a></li>
+        <li><a class="Crumb" rel="parent"   href="/iphone/5s/">iPhone 5s</a></li>
+        <li>
+          <a class="Crumb" rel="this" href="/iphone/5s/features/">iPhone 5s Features</a>
+          <ul class="Sib">
+              <li><a class="Crumb" rel="sibling" href="/iphone/5s/design/">iPhone 5s Design</a></li>
+              <li><a class="Crumb" rel="sibling" href="/iphone/5s/videos/">iPhone 5s Videos</a></li>
+          </ul>
+        </li>
+    </ol>
+    <ul class="Child">
+        <li><a class="Crumb" rel="child" href="/iphone/5s/features/touchid/">iPhone 5s Touch ID</a></li>
+        <li><a class="Crumb" rel="child" href="/iphone/5s/features/isight/">iPhone 5s iSight Camera</a></li>
+    </ul>
+</nav>
+</body>
+</html>
+```
