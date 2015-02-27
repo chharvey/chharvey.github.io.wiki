@@ -1,4 +1,4 @@
-*It is recommended you read through [Page Relationships](https://github.com/chharvey/chharvey.github.io/wiki/Page-Relationships) before this page.*
+*It is recommended you read through [Page Relationships](https://chharvey.github.io/chharvey/blog/Page-Relationships.md) before this page.*
 
 Each page must contain exactly one **breadcrumb tree**. This will take the form of a `nav.Bc`
 *after* the `main` Element. (It must be outside because site-wide navigation is not particular
@@ -19,7 +19,7 @@ with one exception described below.
 The links on a page&rsquo;s breadcrumbs list correspond to the logical relatives of that page.
 As such, each `a` Element must have the `rel` attribute specified, whose value corresponds to
 the type of
-[hierarchical relationship](https://github.com/chharvey/chharvey.github.io/wiki/Page-Relationships)
+[hierarchical relationship](https://chharvey.github.io/blog/Page-Relationships.md)
 between the current page and the linked page.
 
 Furthermore, the `ol.Anc > li` containing `a[rel="this"]` will also contain one `ul.Sib`, which

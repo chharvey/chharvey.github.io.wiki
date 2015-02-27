@@ -44,7 +44,6 @@ The following examples illustrate how the placement of the <code>em</code> Eleme
 - Use `i` explicitly for proper nouns/common phrases *only*.
 - Don't use `<hr/>` at all. Use `...</section><section>...` instead.
 - `img[alt]` attributes should be descriptive.
-- [Lists](https://github.com/chharvey/chharvey.github.io/wiki/Lists)
 - Every `dfn` Element must have an `[id]` attribute. Thus there must only be one `dfn` per page that contains a given term in question. Furthermore, other hyperlinks can point to the defining instance of the term.
 
 ## Boolean Attributes
