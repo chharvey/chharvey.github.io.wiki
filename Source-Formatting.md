@@ -122,10 +122,11 @@ Group headings are titles of sections within a stylesheet.
 - ALL CAPS
 - lines before and after contain `+` signs, extending out to heading name
 
-
-    //++++++++++++++++//
-    /*@HORIZONTAL GRID*/
-    //++++++++++++++++//
+```
+//++++++++++++++++//
+/*@HORIZONTAL GRID*/
+//++++++++++++++++//
+```
 
 If you don't want the top-level heading compiled into the output CSS, use inline comments:
 
@@ -146,10 +147,11 @@ At the end of the top-level section, include the following inline comment:
 - First cap only (Sentence case)
 - lines before and after contain `-` signs, extending out to heading name
 
-
-    //----------------//
-    /*@Lines and units*/
-    //----------------//
+```
+//----------------//
+/*@Lines and units*/
+//----------------//
+```
 
 If you don't want the low-level heading compiled into the output CSS, use inline comments:
 
