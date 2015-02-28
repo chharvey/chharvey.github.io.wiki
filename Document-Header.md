@@ -14,12 +14,14 @@ Here, the document is present in the (unique) `body > main` element, because it 
 
 In the case that the sole feature of the HTML page is one document, the document metadata, i.e., data about the document itself, should be contained in the `html > head` Element. In addition, other information such as character encoding, linked stylesheets, scripts, etc., may be present.
 
-    <head>
-      <title>‹title of document›</title>
-      <meta name="author"      content="‹author(s) of the document›"/>
-      <meta name="description" content="‹short summary of the document (not an abstract)›"/>
-      <meta name="keywords"    content="‹comma-separated keywords or tags for the document›"/>
-    </head>
+```html
+<head>
+  <title>‹title of document›</title>
+  <meta name="author"      content="‹author(s) of the document›"/>
+  <meta name="description" content="‹short summary of the document (not an abstract)›"/>
+  <meta name="keywords"    content="‹comma-separated keywords or tags for the document›"/>
+</head>
+```
 
 1. The `title` should contain the most accurate version of the document's title.
 - The `[content]` of `meta[name="author"]` should be should be a list of author(s) of the document.
@@ -32,28 +34,27 @@ Because the HTML document features only one written work, it is acceptable, and 
 
 The difference between `html > head` and `.Article > header` is that the data in the former is used mainly for machines such as search engines and user agents, while the latter contains information presented to the user. Currently, there is no way to sync this information (*well, there is, but I'll get to that later*), so we must duplicate it. This section discusses the precise way in which this should be done.
 
-    <main class="Article" itemscope itemtype="http://schema.org/Article">
-      <header>
-        <h1 itemprop="name headline">‹Document Title›</h1>
-        ...
-        <dl class="Docmeta">
-          <dt>Author</dt>
-          <dd itemprop="author">‹duplicate of `[content]` of `head > meta[name="author"]`›</dd>
-
-          <dt>Description</dt>
-          <dd itemprop="description">‹duplicate of `[content]` of `head > meta[name="description"]`›</dd>
-
-          <dt>Keywords</dt>
-          <dd itemprop="keywords">‹token 1 in `[content]` of `head > meta[name="keywords"]`›</dd>
-          <dd itemprop="keywords">‹token 2 in `[content]` of `head > meta[name="keywords"]`›</dd>
-          <dd itemprop="keywords">‹token 3 in `[content]` of `head > meta[name="keywords"]`›</dd>
-
-          <dt>Version History</dd>
-          ...
-        </dl>
-      </header>
+```html
+<main class="Article" itemscope itemtype="http://schema.org/Article">
+  <header>
+    <h1 itemprop="name headline">‹Document Title›</h1>
+    ...
+    <dl class="Docmeta">
+      <dt>Author</dt>
+      <dd itemprop="author">‹duplicate of `[content]` of `head > meta[name="author"]`›</dd>
+      <dt>Description</dt>
+      <dd itemprop="description">‹duplicate of `[content]` of `head > meta[name="description"]`›</dd>
+      <dt>Keywords</dt>
+      <dd itemprop="keywords">‹token 1 in `[content]` of `head > meta[name="keywords"]`›</dd>
+      <dd itemprop="keywords">‹token 2 in `[content]` of `head > meta[name="keywords"]`›</dd>
+      <dd itemprop="keywords">‹token 3 in `[content]` of `head > meta[name="keywords"]`›</dd>
+      <dt>Version History</dd>
       ...
-    </main>
+    </dl>
+  </header>
+  ...
+</main>
+```
 
 1. This is the most flexible rule. The `h1?name?headline`, that is, `h1[itemprop="name headline"]`, should contain the top-level title of the document. This may or may not duplicate the `head > title` Element, especially if the latter is very long. [html5doctor suggests methods of marking up document titles and subtitles.](http://html5doctor.com/howto-subheadings/) The reason we use both `"name"` and `"headline"` for `[itemprop]` values is that this Element serves as both: the name of the Article *is* its headline.
 - The `dd?author` should be a duplicate of the author in the `head`.
@@ -106,30 +107,29 @@ The `span.tod` marker may alternatively contain a more human-readable format suc
 
 ## Example
 
-    <dl class="Docmeta">
-      <dt>Author</dt>
-      ...
-
-      <dt>Description</dt>
-      ...
-
-      <dt>Keywords</dt>
-      ...
-
-      <dt>Version History</dt>
-      <!-- note that some of these will be hidden via the JavaScript algorithms prescribed below -->
-      <dd class="update" itemprop="dateCreated"><time datetime="2013-07-16 15:18">Jul 16, 2013 <span class="tod">3:18 PM</span></time></dd>
-      <dd class="update"><time datetime="2013-08-01">Aug 1, 2013</time></dd>
-      <dd class="update"><time datetime="2013-09-01">Sep 1, 2013</time></dd>
-      <dd class="update"><time datetime="2013-12-10 12:00">Dec 10, 2013 <span class="tod">12 Noon</span></time></dd>
-      <dd class="update"><time datetime="2014-01-20 12:00">Jan 20, 2013 <span class="tod">12 Noon</span></time></dd>
-      <dd class="update" itemprop="datePublished"><time datetime="2014-02-02 12:00">Feb 2, 2014 <span class="tod">12 Noon</span></time></dd>
-      <dd class="update"><time datetime="2014-03-01 12:00">Mar 1, 2014 <span class="tod">12 Noon</span></time></dd>
-      <dd class="update"><time datetime="2014-03-05 12:00">Mar 5, 2014 <span class="tod">12 Noon</span></time></dd>
-      <dd class="update"><time datetime="2014-03-07 11:45">Mar 7, 2013 <span class="tod">11:45 AM</span></time></dd>
-      <dd class="update"><time datetime="2014-03-08 01:47">Mar 8, 2013 <span class="tod">1:47 AM</span></time></dd>
-      <dd class="update" itemprop="dateModified"><time datetime="2014-03-08 14:53">Mar 8, 2013 <span class="tod">2:53 PM</span></time></dd>
-    </dl>
+```html
+<dl class="Docmeta">
+  <dt>Author</dt>
+  ...
+  <dt>Description</dt>
+  ...
+  <dt>Keywords</dt>
+  ...
+  <dt>Version History</dt>
+  <!-- note that some of these will be hidden via the JavaScript algorithms prescribed below -->
+  <dd class="update" itemprop="dateCreated"><time datetime="2013-07-16 15:18">Jul 16, 2013 <span class="tod">3:18 PM</span></time></dd>
+  <dd class="update"><time datetime="2013-08-01">Aug 1, 2013</time></dd>
+  <dd class="update"><time datetime="2013-09-01">Sep 1, 2013</time></dd>
+  <dd class="update"><time datetime="2013-12-10 12:00">Dec 10, 2013 <span class="tod">12 Noon</span></time></dd>
+  <dd class="update"><time datetime="2014-01-20 12:00">Jan 20, 2013 <span class="tod">12 Noon</span></time></dd>
+  <dd class="update" itemprop="datePublished"><time datetime="2014-02-02 12:00">Feb 2, 2014 <span class="tod">12 Noon</span></time></dd>
+  <dd class="update"><time datetime="2014-03-01 12:00">Mar 1, 2014 <span class="tod">12 Noon</span></time></dd>
+  <dd class="update"><time datetime="2014-03-05 12:00">Mar 5, 2014 <span class="tod">12 Noon</span></time></dd>
+  <dd class="update"><time datetime="2014-03-07 11:45">Mar 7, 2013 <span class="tod">11:45 AM</span></time></dd>
+  <dd class="update"><time datetime="2014-03-08 01:47">Mar 8, 2013 <span class="tod">1:47 AM</span></time></dd>
+  <dd class="update" itemprop="dateModified"><time datetime="2014-03-08 14:53">Mar 8, 2013 <span class="tod">2:53 PM</span></time></dd>
+</dl>
+```
 
 ## Non-essential Updates
 

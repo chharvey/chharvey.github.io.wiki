@@ -30,15 +30,15 @@
 - Omit space before, but insert space(s) after `:` in each property declaration.
 - End each property declaration (including last) with `;`.
 
-.
-
-    .selector {
-      padding: 0;
-      margin:  0;
-      -webkit-transform: translate(100px) rotate(20deg);
-         -moz-transform: translate(100px) rotate(20deg);
-              transform: translate(100px) rotate(20deg);
-    }
+```css
+.selector {
+  padding: 0;
+  margin:  0;
+  -webkit-transform: translate(100px) rotate(20deg);
+     -moz-transform: translate(100px) rotate(20deg);
+          transform: translate(100px) rotate(20deg);
+}
+```
 
 ## Selector Formatting
 
@@ -50,20 +50,20 @@
   - many rule declarations with similar or parallel property declarations
   - when entire rule declaration is on one line, *do not* insert spaces immediately inside the `{` and `}` (like you would do in JS)
 
-.
-
-    section, article, aside, nav,
-    main, header, footer,
-    h1, h2, h3, h4, h5, h6 {
-        padding: 0;
-        margin:  0;
-    }
-    .cell-1o1 {display: table-cell; width: 100%;}
-    .cell-1o2 {display: table-cell; width:  50%;}
-    .cell-1o3 {display: table-cell; width:  33.333%;}
-    .cell-1o4 {display: table-cell; width:  25%;}
-    .cell-1o5 {display: table-cell; width:  20%;}
-    .cell-1o6 {display: table-cell; width:  16.667%;}
+```css
+section, article, aside, nav,
+main, header, footer,
+h1, h2, h3, h4, h5, h6 {
+    padding: 0;
+    margin:  0;
+}
+.cell-1o1 {display: table-cell; width: 100%;}
+.cell-1o2 {display: table-cell; width:  50%;}
+.cell-1o3 {display: table-cell; width:  33.333%;}
+.cell-1o4 {display: table-cell; width:  25%;}
+.cell-1o5 {display: table-cell; width:  20%;}
+.cell-1o6 {display: table-cell; width:  16.667%;}
+```
 
 ## Stylesheet Anatomy
 
@@ -76,7 +76,6 @@
 - Surround line below with `\*` and `*/`
 
 Notice the line above ends with, and bottom line begins with, a *backslash* (`\`, not forward slash `/`). Thus all 3 lines are the same comment and the filename gets included in the comment. Use block comment notation so that it gets compiled into the CSS files (if you wish).
-
 
     /*#############*\
         grid.less
@@ -98,7 +97,6 @@ If you don't want the filename compiled into the output CSS, use inline comments
 - TOP-LEVEL HEADINGS ARE IN ALL CAPS
 - Low-level headings are First cap only (Sentence case), indented by 2 spaces
 
-.
 
     //Table Of Contents
     //- HORIZONTAL GRID
@@ -124,7 +122,6 @@ Group headings are titles of sections within a stylesheet.
 - ALL CAPS
 - lines before and after contain `+` signs, extending out to heading name
 
-.
 
     //++++++++++++++++//
     /*@HORIZONTAL GRID*/
@@ -149,7 +146,6 @@ At the end of the top-level section, include the following inline comment:
 - First cap only (Sentence case)
 - lines before and after contain `-` signs, extending out to heading name
 
-.
 
     //----------------//
     /*@Lines and units*/
