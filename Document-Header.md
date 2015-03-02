@@ -6,9 +6,9 @@ On an HTML page, it is common for there to be one or more written works. This do
 
 The term **document** refers to the single written work present in an HTML file. File features this document, as opposed to being a syndicate of many articles. The document should be marked up with the following:
 
-    html > body > main.Article[itemscope][itemtype="http://schema.org/Article"]
+    html > body > main.Article[itemscope][itemtype="https://schema.org/Article"]
 
-Here, the document is present in the (unique) `body > main` element, because it is the single feature on the page. (Other non-featured, non-page-specific Elements should be present in `body` outside of `main`.) We use the class `.Article` for styling purposes, and the [Schema.org itemtype Article](http://schema.org/Article) for microdata. It is important to note that these mechanisms use the word "Article" even though we are referring to **documents**. **Articles**, which also use these mechanisms, are discussed in the next section.
+Here, the document is present in the (unique) `body > main` element, because it is the single feature on the page. (Other non-featured, non-page-specific Elements should be present in `body` outside of `main`.) We use the class `.Article` for styling purposes, and the [Schema.org itemtype Article](https://schema.org/Article) for microdata. It is important to note that these mechanisms use the word "Article" even though we are referring to **documents**. **Articles**, which also use these mechanisms, are discussed in the next section.
 
 ## `html > head`
 
@@ -35,7 +35,7 @@ Because the HTML document features only one written work, it is acceptable, and 
 The difference between `html > head` and `.Article > header` is that the data in the former is used mainly for machines such as search engines and user agents, while the latter contains information presented to the user. Currently, there is no way to sync this information (*well, there is, but I'll get to that later*), so we must duplicate it. This section discusses the precise way in which this should be done.
 
 ```html
-<main class="Article" itemscope itemtype="http://schema.org/Article">
+<main class="Article" itemscope itemtype="https://schema.org/Article">
   <header>
     <h1 itemprop="name headline">‹Document Title›</h1>
     ...
@@ -66,7 +66,7 @@ The difference between `html > head` and `.Article > header` is that the data in
 
 In an HTML file that contains a syndicate of multiple written works, we use the term **aricle** to refer to one of those works. The most common example would be a blog page that syndicates all articles on the blog related to a certain keyword. An **article** should be marked up with the following:
 
-    html > body >> article.Article[itemscope][itemtype="http://schema.org/Article"]
+    html > body >> article.Article[itemscope][itemtype="https://schema.org/Article"]
 
 *Here we use the [CSS4 Editor's Draft descendant selector](http://dev.w3.org/csswg/selectors-4/#descendant-combinators) `>>` (that is, `a >> b {}` is equivalent to `a b {}`) to show that an `article` need not be a direct child of `body`: it may be contained in a `section`, for example.*
 
