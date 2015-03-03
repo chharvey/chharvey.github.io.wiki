@@ -1,20 +1,6 @@
 # HTML
 
 ## Document Outline
-- Sectioning Content: (adds to the DO)
-  - `section`
-  - `aside`
-  - `nav`
-  - `article`
-- Sectioning Roots: (outlines are encapsulated, hidden from the DO)
-  - `body`
-  - `figure`
-  - `blockquote`
-  - `td`
-  - `fieldset`
-  - `details`
-  - `dialog`
-- The `li` Element seems like it should be a Sectioning Root but it is not! Do not contain sectioning content inside an `li` unless you want to change the DO!
 - Two guidelines for using `aside`:
   - The normal flow of the document must not be disturbed if the aside were removed, so the reader should be able to completely skip it without missing a beat.
   - The aside itself must make sense isolated and out of context, so reading the aside all by itself should make sense.
