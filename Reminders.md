@@ -85,8 +85,8 @@ selector | element(s) selected | specificity
 -------- | ------------------- | -----------
 `foo {}` | element(s) whose tag name is exactly `foo` | 1
 `#foo {}` | element whose `id` attribute is exactly `foo`. This selects the same as `[id="foo"] {}` but it is higher in specificity | 1-0-0
-`.foo {}` | element(s) whose `class` attribute is exactly `foo`. This is equivalent to `[class="foo"] {}` | 1-0
-`[bar] {}` | element(s) that have a `title` attribute | 1-0
+`.foo {}` | element(s) whose `class` attribute contains a `foo` token. This is equivalent to `[class~="foo"] {}` | 1-0
+`[bar] {}` | element(s) that have a `bar` attribute | 1-0
 `[bar="foo"] {}` | element(s) whose `bar` attribute is exactly `foo` | 1-0
 `[bar*="foo"] {}` | element(s) whose `bar` attribute contains the substring `foo` | 1-0
 `[bar^="foo"] {}` | element(s) whose `bar` attribute begins with the substring `foo` | 1-0
