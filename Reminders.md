@@ -1,20 +1,6 @@
 # HTML
 
 ## Document Outline
-- Sectioning Content: (adds to the DO)
-  - `section`
-  - `aside`
-  - `nav`
-  - `article`
-- Sectioning Roots: (outlines are encapsulated, hidden from the DO)
-  - `body`
-  - `figure`
-  - `blockquote`
-  - `td`
-  - `fieldset`
-  - `details`
-  - `dialog`
-- The `li` Element seems like it should be a Sectioning Root but it is not! Do not contain sectioning content inside an `li` unless you want to change the DO!
 - Two guidelines for using `aside`:
   - The normal flow of the document must not be disturbed if the aside were removed, so the reader should be able to completely skip it without missing a beat.
   - The aside itself must make sense isolated and out of context, so reading the aside all by itself should make sense.
@@ -99,8 +85,8 @@ selector | element(s) selected | specificity
 -------- | ------------------- | -----------
 `foo {}` | element(s) whose tag name is exactly `foo` | 1
 `#foo {}` | element whose `id` attribute is exactly `foo`. This selects the same as `[id="foo"] {}` but it is higher in specificity | 1-0-0
-`.foo {}` | element(s) whose `class` attribute is exactly `foo`. This is equivalent to `[class="foo"] {}` | 1-0
-`[bar] {}` | element(s) that have a `title` attribute | 1-0
+`.foo {}` | element(s) whose `class` attribute contains a `foo` token. This is equivalent to `[class~="foo"] {}` | 1-0
+`[bar] {}` | element(s) that have a `bar` attribute | 1-0
 `[bar="foo"] {}` | element(s) whose `bar` attribute is exactly `foo` | 1-0
 `[bar*="foo"] {}` | element(s) whose `bar` attribute contains the substring `foo` | 1-0
 `[bar^="foo"] {}` | element(s) whose `bar` attribute begins with the substring `foo` | 1-0
