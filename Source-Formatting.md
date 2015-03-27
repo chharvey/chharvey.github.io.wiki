@@ -77,15 +77,19 @@ h1, h2, h3, h4, h5, h6 {
 
 Notice the line above ends with, and bottom line begins with, a *backslash* (`\`, not forward slash `/`). Thus all 3 lines are the same comment and the filename gets included in the comment. Use block comment notation so that it gets compiled into the CSS files (if you wish).
 
-    /*#############*\
-        grid.less
-    \*#############*/
+```js
+/*#############*\
+    grid.less
+\*#############*/
+```
 
 If you don't want the filename compiled into the output CSS, use inline comments:
 
-    //#############//
-    //  grid.less  //
-    //#############//
+```js
+//#############//
+//  grid.less  //
+//#############//
+```
 
 ### Table of Contents
 
@@ -97,16 +101,17 @@ If you don't want the filename compiled into the output CSS, use inline comments
 - TOP-LEVEL HEADINGS ARE IN ALL CAPS
 - Low-level headings are First cap only (Sentence case), indented by 2 spaces
 
-
-    //Table Of Contents
-    //- HORIZONTAL GRID
-    //  - Widths
-    //  - Lines and units
-    //  - Automated box widths
-    //  - Undo golden widths and margins
-    //- VERTICAL GRID
-    //  - Font size and line height
-    //  - Padding, margin, border
+```js
+//Table Of Contents
+//- HORIZONTAL GRID
+//  - Widths
+//  - Lines and units
+//  - Automated box widths
+//  - Undo golden widths and margins
+//- VERTICAL GRID
+//  - Font size and line height
+//  - Padding, margin, border
+```
 
 ### Group Headings
 
@@ -122,7 +127,7 @@ Group headings are titles of sections within a stylesheet.
 - ALL CAPS
 - lines before and after contain `+` signs, extending out to heading name
 
-```
+```js
 //++++++++++++++++//
 /*@HORIZONTAL GRID*/
 //++++++++++++++++//
@@ -130,13 +135,17 @@ Group headings are titles of sections within a stylesheet.
 
 If you don't want the top-level heading compiled into the output CSS, use inline comments:
 
-    //++++++++++++++++//
-    //@HORIZONTAL GRID//
-    //++++++++++++++++//
+```js
+//++++++++++++++++//
+//@HORIZONTAL GRID//
+//++++++++++++++++//
+```
 
 At the end of the top-level section, include the following inline comment:
 
-    //++++ @end HORIZONTAL GRID ++++//
+```js
+//++++ @end HORIZONTAL GRID ++++//
+```
 
 - ALL CAPS
 - four surrounding `+` signs
@@ -147,7 +156,7 @@ At the end of the top-level section, include the following inline comment:
 - First cap only (Sentence case)
 - lines before and after contain `-` signs, extending out to heading name
 
-```
+```js
 //----------------//
 /*@Lines and units*/
 //----------------//
@@ -155,13 +164,17 @@ At the end of the top-level section, include the following inline comment:
 
 If you don't want the low-level heading compiled into the output CSS, use inline comments:
 
-    //----------------//
-    //@Lines and units//
-    //----------------//
+```js
+//----------------//
+//@Lines and units//
+//----------------//
+```
 
 At the end of the low-level section, include the following inline comment:
 
-    //---- @end Lines and units ----//
+```js
+//---- @end Lines and units ----//
+```
 
 - First cap only (Sentence case)
 - four surrounding `-` signs

@@ -118,3 +118,20 @@ selector | element(s) selected | logical operator | e.g. what will get selected
 `:not(a.B) {}`         | elements that are not `a` elements classed `.B` (same as `:not(a), :not(.B) {}`, but is more concise, but has a higher specificity) | "NAND" | `a.C`, `div.B`
 `:not(a):not(.B) {}`   | elements that are not `a` elements and that are not classed `.B` | "NOR" | `div.C`
 `:not(a, .B) {}`       | the complement of the set of elements consisting of `a` elements along with elements classed `.B` (logically the same as `:not(a):not(.B) {}` but [may not be syntactically valid CSS](www.google.com/)) | "NOR" | `div.C`
+
+### Selector Order
+
+Within a stylesheet, the order of selectors is not that crucial (assuming, of course, that your stylesheets are organized properly). Stylesheets should be modular, containing similar classes for similar functions. Thus the problem of organizing your selectors really becomes organizing your stylesheets. However, even within similar selectors, there are some cases in which ordering is important. Consider the example below.
+
+```html
+<style>
+.foo + .bar {color: red;}  /* if .bar immediately follows .foo, it is colored red */
+.foo ~ .bar {color: blue;} /* all .bar following .foo are colored blue */
+</style>
+<div class="foo"> Exercise: </div>
+<div class="bar"> What color is this? Hint: it's not red. </div>
+```
+
+The adjacent sibling of an element *is* a general sibling, but it is a &ldquo;specific&rdquo; type of sibling, namely, an adjacent one. Therefore it's a common misconception that the selector `.foo + .bar {}` has a higher **specificity** than `.foo ~ .bar {}`, and thus the former will override the latter (regardless of the order in which they are defined). After all, wouldn't you think that a `.foo + .bar {}` is a special case of `.foo ~ .bar {}`? Actually, these two selectors actually have equivalent **specificity**, so whichever one is written last in the stylesheet will take precedence. The `div.bar` in the exercise above is blue.
+
+The bottom line is that authors must define `.foo ~ .bar {}` *before* `.foo + .bar {}` in the stylesheet in order to get the results they expect. The same method applies to `.baz .qux {}` and `.baz > .qux {}`: the former must be defined before the latter because the latter is a special case of the former, even though they have the same specificity.
