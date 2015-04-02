@@ -117,9 +117,7 @@ If you don't want the filename compiled into the output CSS, use inline comments
 
 Group headings are titles of sections within a stylesheet.
 - all headings preceded by `#` sign (for easy search-and-replace)
-- all headings are block comments enclosed in `/*` and `*/` (if you wish, otherwise use inline)
-- all headings are also enclosed in 2 spaces on each side
-- lines before and after headings are inline comments (*not* block comments), enclosed in `//` and `//`
+- all other rules are same as filename (see above), except the characters above and below: instead of `#`, top-level uses `+` and low-level uses `-`.
 - footing at end of section is inline comment starting with `#end` (for easy find-and-replace)
 
 #### Top-Level Headings
@@ -129,9 +127,9 @@ Group headings are titles of sections within a stylesheet.
 - lines before and after contain `+` signs, extending 2 in and 2 out to heading name
 
 ```js
-//++++++++++++++++++++//
-/*  #HORIZONTAL GRID  */
-//++++++++++++++++++++//
+/*++++++++++++++++++++*\
+    #HORIZONTAL GRID
+\*++++++++++++++++++++*/
 ```
 
 If you don't want the top-level heading compiled into the output CSS, use inline comments:
@@ -155,12 +153,12 @@ At the end of the top-level section, include the following inline comment:
 
 - preceded by 1 blank line
 - First cap only (Sentence case)
-- lines before and after contain `-` signs, extending out to heading name
+- lines before and after contain `-` signs, extending 2 in and 2 out to heading name
 
 ```js
-//--------------------//
-/*  #Lines and units  */
-//--------------------//
+/*--------------------*\
+    #Lines and units
+\*--------------------*/
 ```
 
 If you don't want the low-level heading compiled into the output CSS, use inline comments:
