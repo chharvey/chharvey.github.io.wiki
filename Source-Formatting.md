@@ -116,35 +116,36 @@ If you don't want the filename compiled into the output CSS, use inline comments
 ### Group Headings
 
 Group headings are titles of sections within a stylesheet.
-- all headings preceded by `@` sign (for easy search-and-replace)
+- all headings preceded by `#` sign (for easy search-and-replace)
 - all headings are block comments enclosed in `/*` and `*/` (if you wish, otherwise use inline)
+- all headings are also enclosed in 2 spaces on each side
 - lines before and after headings are inline comments (*not* block comments), enclosed in `//` and `//`
-- footing at end of section is inline comment starting with `@end` (for easy find-and-replace)
+- footing at end of section is inline comment starting with `#end` (for easy find-and-replace)
 
 #### Top-Level Headings
 
 - preceded by 2 blank lines
 - ALL CAPS
-- lines before and after contain `+` signs, extending out to heading name
+- lines before and after contain `+` signs, extending 2 in and 2 out to heading name
 
 ```js
-//++++++++++++++++//
-/*@HORIZONTAL GRID*/
-//++++++++++++++++//
+//++++++++++++++++++++//
+/*  #HORIZONTAL GRID  */
+//++++++++++++++++++++//
 ```
 
 If you don't want the top-level heading compiled into the output CSS, use inline comments:
 
 ```js
-//++++++++++++++++//
-//@HORIZONTAL GRID//
-//++++++++++++++++//
+//++++++++++++++++++++//
+//  #HORIZONTAL GRID  //
+//++++++++++++++++++++//
 ```
 
 At the end of the top-level section, include the following inline comment:
 
 ```js
-//++++ @end HORIZONTAL GRID ++++//
+//++++ #end HORIZONTAL GRID ++++//
 ```
 
 - ALL CAPS
@@ -157,23 +158,23 @@ At the end of the top-level section, include the following inline comment:
 - lines before and after contain `-` signs, extending out to heading name
 
 ```js
-//----------------//
-/*@Lines and units*/
-//----------------//
+//--------------------//
+/*  #Lines and units  */
+//--------------------//
 ```
 
 If you don't want the low-level heading compiled into the output CSS, use inline comments:
 
 ```js
-//----------------//
-//@Lines and units//
-//----------------//
+//--------------------//
+//  #Lines and units  //
+//--------------------//
 ```
 
 At the end of the low-level section, include the following inline comment:
 
 ```js
-//---- @end Lines and units ----//
+//---- #end Lines and units ----//
 ```
 
 - First cap only (Sentence case)
