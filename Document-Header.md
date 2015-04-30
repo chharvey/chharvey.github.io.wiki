@@ -4,11 +4,11 @@ On an HTML page, it is common for there to be one or more written works. This do
 
 # Documents
 
-The term **document** refers to the single written work present in an HTML file. File features this document, as opposed to being a syndicate of many articles. The document should be marked up with the following:
+The term **document** refers to the single written work present in an HTML file. The file features this document, as opposed to being a syndicate of many documents. The document should be marked up with the following:
 
-    html > body > main.Article[itemscope][itemtype="https://schema.org/Article"]
+    html > body > main.c-Document[itemscope][itemtype="https://schema.org/Article"]
 
-Here, the document is present in the (unique) `body > main` element, because it is the single feature on the page. (Other non-featured, non-page-specific Elements should be present in `body` outside of `main`.) We use the class `.Article` for styling purposes, and the [Schema.org itemtype Article](https://schema.org/Article) for microdata. It is important to note that these mechanisms use the word "Article" even though we are referring to **documents**. **Articles**, which also use these mechanisms, are discussed in the next section.
+Here, the document is present in the (unique) `body > main` element, because it is the single feature on the page. (Other non-featured, non-page-specific Elements should be present in `body` outside of `main`.) We use the `.c-Document` Component for styling purposes, and the [Schema.org itemtype Article](https://schema.org/Article) for microdata.
 
 ## `html > head`
 
@@ -28,18 +28,18 @@ In the case that the sole feature of the HTML page is one document, the document
 - The `[content]` of `meta[name="description"]` should be a short description or summary of the document. This should not be the document's abstract, if it has one. It should be a short preview of the document's content, which could show up in a search results page, for example.
 - The `[content]` of `meta[name="keywords"]` should be a list of comma-separated tokens representing tags (for a blog post) or keywords (for an academic article) that can be used to organize similar documents.
 
-## `.Article > header` Object
+## `.c-Document > header` Object
 
-Because the HTML document features only one written work, it is acceptable, and even semantically correct, to mark up the document metadata using `meta` Element children of the `head` Element. However, since this information is not a descendant of the `main.Article[itemscope]` Element, it must present in the `main.Article[itemscope] > header`, and marked up with microdata. *But why do we need both?*
+Because the HTML document features only one written work, it is acceptable, and even semantically correct, to mark up the document metadata using `meta` Element children of the `head` Element. However, since this information is not a descendant of the `main.c-Document[itemscope]` Element, it must present in the `main.c-Document[itemscope] > header`, and marked up with microdata. *But why do we need both?*
 
-The difference between `html > head` and `.Article > header` is that the data in the former is used mainly for machines such as search engines and user agents, while the latter contains information presented to the user. Currently, there is no way to sync this information (*well, there is, but I'll get to that later*), so we must duplicate it. This section discusses the precise way in which this should be done.
+The difference between `html > head` and `.c-Document > header` is that the data in the former is used mainly for machines such as search engines and user agents, while the latter contains information presented to the user. Currently, there is no way to sync this information (*well, there is, but I'll get to that later*), so we must duplicate it. This section discusses the precise way in which this should be done.
 
 ```html
-<main class="Article" itemscope itemtype="https://schema.org/Article">
+<main class="c-Document" itemscope itemtype="https://schema.org/Article">
   <header>
     <h1 itemprop="name headline">‹Document Title›</h1>
     ...
-    <dl class="Docmeta">
+    <dl class="c-Document__Meta">
       <dt>Author</dt>
       <dd itemprop="author">‹duplicate of `[content]` of `head > meta[name="author"]`›</dd>
       <dt>Description</dt>
@@ -64,13 +64,13 @@ The difference between `html > head` and `.Article > header` is that the data in
 
 # Articles
 
-In an HTML file that contains a syndicate of multiple written works, we use the term **aricle** to refer to one of those works. The most common example would be a blog page that syndicates all articles on the blog related to a certain keyword. An **article** should be marked up with the following:
+In an HTML file that contains a syndicate of multiple written works, we use the term **article** to refer to one of those works. The most common example would be a blog page that syndicates all articles on the blog related to a certain keyword. An **article** should be marked up with the following:
 
-    html > body >> article.Article[itemscope][itemtype="https://schema.org/Article"]
+    html > body >> article.c-Document[itemscope][itemtype="https://schema.org/Article"]
 
 *Here we use the [CSS4 Editor's Draft descendant selector](http://dev.w3.org/csswg/selectors-4/#descendant-combinators) `>>` (that is, `a >> b {}` is equivalent to `a b {}`) to show that an `article` need not be a direct child of `body`: it may be contained in a `section`, for example.*
 
-Now, since the HTML document features many works, the entire document metadata, that is, data describing the entire HTML file, is not specific to any one article. Thus we cannot mark up specific article metadata in the `html > head`. We can, however, still use the `dl.Docmeta` Element described above. This Element should be nested inside the `article.Article[itemscope] > header`, along with the title and other microdata. The rules for these remain the same as before.
+Now, since the HTML document features many works, the entire document metadata, that is, data describing the entire HTML file, is not specific to any one article. Thus we cannot mark up specific article metadata in the `html > head`. We can, however, still use the `dl.c-Document__Meta` Element described above. This Element should be nested inside the `article.c-Document[itemscope] > header`, along with the title and other microdata. The rules for these remain the same as before.
 
 
 # Version History
@@ -81,21 +81,23 @@ We will now clarify some vocabulary terms to minimize ambiguity. The term **edit
 
 ## Descriptions
 
-The *Version History* group began with the last `dt` shown in the code block above. Each of its **descriptions** (`dd` Elements) is an update and it corresponds to its aforementioned edits. Each must be a  `dd.update`. This distinguishes the `dd` Elements after `<dt>Version History</dt>` from other `dd` Elements present in `dl.Docmeta`. This section specifies how the descriptions should appear. The next section discusses the content of these descriptions.
+The *Version History* group began with the last `dt` shown in the code block above. Each of its **descriptions** (`dd` Elements) is an update and it corresponds to its aforementioned edits. Each must be a  `dd.update`. This distinguishes the `dd` Elements after `<dt>Version History</dt>` from other `dd` Elements present in `dl.c-Document__Meta`. This section specifies how the descriptions should appear. The next section discusses the content of these descriptions.
 
-- There may be any number of `dd.update`s, and they must appear in increasing chronological order. Currently, no version numbers are given, only timestamps. *[2015-03-02] Check back later; I may include a specification for how to include version numbers.*
+- There may be any number of `dd.update`s, and they must appear in increasing chronological order. Currently, no version numbers are given, only timestamps. *[2015-04-30] Check back later; I might include a specification for how to include version numbers.*
 
 - If applicable, there must be at most 1 description corresponding to a document's time of *completion*. It must be a `dd.update?dateCreated`.
 
 - If applicable, there must be at most 1 description corresponding to a document's time of *release*. It must be a `dd.update?datePublished`.
 
-- The *unique, most recent update*, whether a `dd.update?dateCreated`, `dd.update?datePublished`, or, in general, a `dd.update`, must also have `[itemprop="dateModified"]` to indicate the most recent change. This should be the last `dd` in the *Version Hisotory* group since they are ordered chronologically, but note that this might not be the `dl.Docmeta > dd:last-child`, because there may be subsequent term-description groups in the association list.
+- The *unique, most recent update*, whether a `dd.update?dateCreated`, `dd.update?datePublished`, or, in general, a `dd.update`, must also have `[itemprop="dateModified"]` to indicate the most recent change. This should be the last `dd` in the *Version Hisotory* group since they are ordered chronologically, but note that this might not be the `dd:last-child`, because there may be subsequent term-description groups in the association list.
 
 ## Timestamps
 
 This section discusses the contents of each `dd.update` in the *Version History* group.
 
-- Each `dd.update` contains exactly 1 `time[datetime]` Element and no other Elements. The [value of the `[datetime]` attribute](http://www.w3.org/TR/html5/text-level-semantics.html#attr-time-datetime) must be in a format specified by HTML5, typically `YYYY-MM-DD HH:MM`.
+- Each `dd.update` contains exactly 1 `time[datetime]` Element (and possibly other Elements). The [value of the `[datetime]` attribute](http://www.w3.org/TR/html5/text-level-semantics.html#attr-time-datetime) must be in a format specified by HTML5, typically `YYYY-MM-DD HH:MM`.
+
+- Optionally, the `dd.update` may contain a label indicating whether the update is **Complete** or **Released** (`?dateCreated` or `?datePublished`, respectively), or whether the update is the **Latest** (`?dateModified`). These labels may be `span.c-Label` Components.
 
 - Each `time[datetime]` represents the respective time the document was updated. It must contain a human-readable datetime corresponding with the `[datetime]` attribute, and the time of day must be contained in a `span.tod`. Typical formats:
  - `Feb 29, 2012 <span class="tod">2:29 PM</span>` (absolute time)
@@ -105,7 +107,7 @@ This section discusses the contents of each `dd.update` in the *Version History*
 ## Example
 
 ```html
-<dl class="Docmeta">
+<dl class="c-Document__Meta">
   <dt>Author</dt>
   ...
   <dt>Description</dt>
@@ -114,17 +116,26 @@ This section discusses the contents of each `dd.update` in the *Version History*
   ...
   <dt>Version History</dt>
   <!-- note that some of these will be hidden via the JavaScript algorithms prescribed below -->
-  <dd class="update" itemprop="dateCreated"><time datetime="2013-07-16 15:18">Jul 16, 2013 <span class="tod">3:18 PM</span></time></dd>
+  <dd class="update" itemprop="dateCreated">
+    <time datetime="2013-07-16 15:18">Jul 16, 2013 <span class="tod">3:18 PM</span></time>
+    <span>Completed</span>
+  </dd>
   <dd class="update"><time datetime="2013-08-01">Aug 1, 2013</time></dd>
   <dd class="update"><time datetime="2013-09-01">Sep 1, 2013</time></dd>
   <dd class="update"><time datetime="2013-12-10 12:00">Dec 10, 2013 <span class="tod">12 Noon</span></time></dd>
   <dd class="update"><time datetime="2014-01-20 12:00">Jan 20, 2013 <span class="tod">12 Noon</span></time></dd>
-  <dd class="update" itemprop="datePublished"><time datetime="2014-02-02 12:00">Feb 2, 2014 <span class="tod">12 Noon</span></time></dd>
+  <dd class="update" itemprop="datePublished">
+    <time datetime="2014-02-02 12:00">Feb 2, 2014 <span class="tod">12 Noon</span></time>
+    <span>Released</span>
+  </dd>
   <dd class="update"><time datetime="2014-03-01 12:00">Mar 1, 2014 <span class="tod">12 Noon</span></time></dd>
   <dd class="update"><time datetime="2014-03-05 12:00">Mar 5, 2014 <span class="tod">12 Noon</span></time></dd>
   <dd class="update"><time datetime="2014-03-07 11:45">Mar 7, 2013 <span class="tod">11:45 AM</span></time></dd>
   <dd class="update"><time datetime="2014-03-08 13:47">Mar 8, 2013 <span class="tod">1:47 PM</span></time></dd>
-  <dd class="update" itemprop="dateModified"><time datetime="2014-03-08 14:53">Mar 8, 2013 <span class="tod">2:53 PM</span></time></dd>
+  <dd class="update" itemprop="dateModified">
+    <time datetime="2014-03-08 14:53">Mar 8, 2013 <span class="tod">2:53 PM</span></time>
+    <span>Latest</span>
+  </dd>
 </dl>
 ```
 
