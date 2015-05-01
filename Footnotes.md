@@ -1,6 +1,6 @@
 # Introduction
 
-Footnotes are annotations that can be taken out of context. A common way to insert some out-of-context annotations would be in parenthetical remarks (such as this one, using only punctuation and no HTML markup), or using the `small` Element <small>such as this one</small>, or a combination of both.
+Footnotes are annotations that can be taken out of context. A common way to insert some out-of-context annotations would be in parenthetical remarks (such as this one, using [only punctuation and no HTML markup](file:///Users/Chris/Repositories/chharvey.github.io/blog/semantic-punctuation.html)), or using the `small` Element <small>such as this one</small>, or a combination of both.
 
 Footnotes, on the other hand, are meant to interrupt the prose as minimal as possible, so they must be taken out of the prose and inserted into another section. Since footnotes are too short to be considered "content," they are not suitable in an `aside` Element. Rather, they belong in a section&rsquo;s `footer`.
 
@@ -40,7 +40,7 @@ As in the example above, the first footnote would begin with (at least):
 
 Note that this footnote may begin with other links, if and only if there are other links in prose that also point to this footnote. The content of these footnote links, as well as the reference links in prose, should be numbers as well, with increasing indices.
 
-*As of currently (2015-02-19), the author must be responsible for manually entering the numbers that appear in the reference anchor and the corresponding footnote anchor. CSS or JavaScript may be implemented soon to automate this task.*
+*As of currently (2015-04-30), the author must be responsible for manually entering the numbers that appear in the reference anchor and the corresponding footnote anchor. CSS or JavaScript may be implemented soon to automate this task.*
 
 ## Multiple References and Footnotes
 
@@ -73,7 +73,7 @@ In either case, multiple `a.Rf` or `a.Fn` Objects, separated by spaces, should b
 
 A footnote list must be **scoped** within the closest ancestor sectioning content Element (a `section`, `article`, `aside`, `nav`, or `body`) that contains its corresponding references. If multiple sections contain references, separate footnote lists must be scoped within each of those sections. The indices of references and footnotes should *restart* at the beginning of each scope. In the case that authors want to consolidate all footnotes into one **endnote list**, this list can be scoped within the entire written work (whether that be an `article`, `main`, or `body` Element) and all other footnote lists can be removed.
 
-A footnote (or endnote) list must be a `ul.Footnotes` Object. This list must contain at least zero `li` Elements, with each one containing one footnote as described above. The footnote(/endnote) list should be placed in a `footer` at the bottom of its **scope**, along with any other possible `footer` Elements.
+A footnote (or endnote) list must be a `.c-ListFootnotes` Component, best instantiated as a `ul` Element. This list must contain at least zero `li` Elements, with each one containing one footnote as described above. The footnote(/endnote) list should be placed in a `footer` at the bottom of its **scope**, along with any other possible `footer` Elements.
 
 
 
@@ -101,7 +101,7 @@ Numbered superscripts should follow *after* almost any punctuation mark, includi
     <sup><a class="Rf" id="rf-angry" href="#fn-angry">2</a></sup>
   </p>
   <footer>
-    <ul class="Footnotes">
+    <ul class="c-ListFootnotes">
       <li>
         <sup>
           <a class="Fn" id="fn-goodluck" href="rf-goodluck">1</a>
@@ -121,7 +121,7 @@ Numbered superscripts should follow *after* almost any punctuation mark, includi
     </sup>
   </p>
   <footer>
-    <ul class="Footnotes">
+    <ul class="c-ListFootnotes">
       <li>
         <sup><a class="Fn" id="fn-study1" href="rf-study1">1</a></sup>
         Test Chamber 1
