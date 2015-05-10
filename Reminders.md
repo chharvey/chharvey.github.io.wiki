@@ -75,6 +75,15 @@ An example of such a confusing case is the `[contenteditable]` attribute. When `
 `fixed`
 : the element is positioned according to the window. scrolling, etc. does not affect its position
 
+## Font Properties
+```
+font: [ ‹font-style› ]? [ ‹font-variant› ]? [ ‹font-weight› ]? ‹font-size› [ /‹line-height› ]? ‹font-family›
+```
+OR:
+```
+font: caption | icon | menu | message-box | small-caption | status-bar
+```
+
 ## Selectors
 
 See the [Selectors Level 3](http://www.w3.org/TR/css3-selectors/#selectors) recommendation for more details.
