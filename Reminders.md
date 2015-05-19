@@ -88,7 +88,7 @@ font: caption | icon | menu | message-box | small-caption | status-bar
 
 See the [Selectors Level 3](http://www.w3.org/TR/css3-selectors/#selectors) recommendation for more details.
 
-### Individual Selectors
+### Simple Selectors
 
 selector | element(s) selected | specificity
 -------- | ------------------- | -----------
@@ -102,16 +102,25 @@ selector | element(s) selected | specificity
 `[bar$="foo"] {}` | element(s) whose `bar` attribute ends with the substring `foo` | 1-0
 `[bar~="foo"] {}` | element(s) whose `bar` attribute contains a space-separated list of values, one of which is exactly `foo`. This is equivalent to `[bar="foo"], [bar^="foo "], [bar*=" foo "], [bar$=" foo"] {}` | 1-0
 
+### Sequences of Simple Selectors
+selector | element(s) selected | specificity
+-------- | ------------------- | -----------
+`‹foo›‹bar› {}` | element(s) that match `‹foo›` *and* `‹bar›`. Examples: `#foo.bar {}`, `.foo.bar {}`, `.foo[baz="bar"] {}` | add each component (e.g. 1-0 + 1-0 = 2-0)
+
 ### Combinators
 
 selector | element(s) selected | specificity
 -------- | ------------------- | -----------
-`‹foo›‹bar› {}` | element(s) that match `‹foo›` *and* `‹bar›`. Examples: `#foo.bar {}`, `.foo.bar {}`, `.foo[baz="bar"] {}` | add each component (e.g. 1-0 + 1-0 = 2-0)
-`‹foo›, ‹bar› {}` | element(s) that match either selector (or both) | specificity of either selector (whichever applies). If both apply, take the higher one
 `‹foo› + ‹bar› {}` | any `‹bar›` sibling immediately following `‹foo›` (This is *not* "the first `‹bar›` sibling following `‹foo›`". For that, you would have to use `‹foo› ~ ‹bar›:first-of-type {}`) | add each component
 `‹foo› ~ ‹bar› {}` | any `‹bar›` sibling, if it exists, following `‹foo›` (including adjacent sibling if it exists) | add each component
 `‹foo› > ‹bar› {}` | any `‹bar›` child of `‹foo›` | add each component
 `‹foo› ‹bar› {}` | any `‹bar›` descendant of `‹foo›` (including child if it exists) | add each component
+
+### Groups of Selectors
+selector | element(s) selected | specificity
+-------- | ------------------- | -----------
+`‹foo›, ‹bar› {}` | element(s) that match either selector (or both) | specificity of either selector (whichever applies). If both apply, take the higher one
+
 
 ### Negation Selectors
 
@@ -124,9 +133,9 @@ selector | element(s) selected | logical operator | e.g. what will get selected
 `:not(a) {}`           | elements that are not `a` elements | "NOT" | `div.B`
 `:not(.B) {}`          | elements that are not classed `.B` | "NOT" | `a.C`
 `:not(a), :not(.B) {}` | elements that are not `a` elements, along with elements that are not classed `.B` | "NAND" | `a.C`, `div.B`
-`:not(a.B) {}`         | elements that are not `a` elements classed `.B` (same as `:not(a), :not(.B) {}`, but is more concise, but has a higher specificity) | "NAND" | `a.C`, `div.B`
+`:not(a.B) {}`         | elements that are not `a` elements classed `.B` (logically the same as `:not(a), :not(.B) {}`, but **is not syntactically valid CSS**) | "NAND" | `a.C`, `div.B`
 `:not(a):not(.B) {}`   | elements that are not `a` elements and that are not classed `.B` | "NOR" | `div.C`
-`:not(a, .B) {}`       | the complement of the set of elements consisting of `a` elements along with elements classed `.B` (logically the same as `:not(a):not(.B) {}` but [may not be syntactically valid CSS](www.google.com/)) | "NOR" | `div.C`
+`:not(a, .B) {}`       | the complement of the set of elements consisting of `a` elements along with elements classed `.B` (logically the same as `:not(a):not(.B) {}`, but **is not syntactically valid CSS**) | "NOR" | `div.C`
 
 ### Selector Order
 
