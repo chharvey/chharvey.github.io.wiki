@@ -60,6 +60,30 @@ An example of such a confusing case is the `[contenteditable]` attribute. When `
 
 # CSS
 
+## Table of Special Characters in CSS
+
+character | official use | official use in attribute selector | unofficial use
+--------- | ------------ | ---------------------------------- | --------------
+`~` | sibling combinator | space-separated value | ---
+`!` | `!important` | none | *may be reserved for force selector (CSS4)*
+`@` | media queries, **Less** variables | none | ---
+`#` | id selector | none | ---
+`$` | **Sass** variables | ends with | ---
+`%` | **Sass** silent class | none | *proposal for `itemtype` selector*
+`^` | none | starts with | ---
+`&` | **Less** "ditto" | none | ---
+`*` | universal selector | contains | ---
+`-` | browser vendor prefix | none | ---
+`_` | none | none | class prefix for hacks
+`+` | next sibling combinator | none | ---
+`.` | class selector | none | ---
+`>` | child selector | none | ---
+`<` | none | none | *may be reserved for parent selector (CSS4)*
+`:` | pseudo-class | none | ---
+`::` | pseudo-element | none | ---
+`?` | none | none | *proposal for `itemprop` selector*
+`/` | divide operation in **Less**/**Sass** | none | ---
+
 ## Position
 
 `static` (default)
