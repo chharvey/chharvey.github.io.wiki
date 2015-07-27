@@ -24,13 +24,8 @@ The following examples illustrate how the placement of the <code>em</code> Eleme
     Are <em>you</em> really going to buy these jeans?
         (or am I going to have to buy them for you?)
 
-## Other
-- Use `h* > span` for subheadings, not `small`.
-- Use `b` explicitly for keywords/technical terms *only*.
-- Use `i` explicitly for proper nouns/common phrases *only*.
-- Don't use `<hr/>` at all. Use `...</section><section>...` instead.
-- `img[alt]` attributes should be descriptive.
-- Every `dfn` Element must have an `[id]` attribute. Thus there must only be one `dfn` per page that contains a given term in question. Furthermore, other hyperlinks can point to the defining instance of the term.
+## Forms
+- Radio buttons with the same `[name]` attribute value are in the same **radio button group**&mdash;only one radio button in a radio button group may be selected.
 
 ## Boolean Attributes
 
@@ -56,7 +51,7 @@ Enumerated attributes are attributes whose values must be chosen from a pre-defi
 
 It is important to differentiate between Boolean attributes and Enumerated attributes. While the mere *existence* of a boolean attribute implies its value (which is true), an Enumerated attribute must have a value set, and this value must be from a set of pre-determined values (most likely not the empty string or the same name as the attribute itself).
 
-An example of such a confusing case is the `[contenteditable]` attribute. When `[contenteditable="true"]`, the meaning is clear: the element is editable by the user. And when `[contenteditable="false"]`, the element does not allow editing even when the attribute is present. If this were a boolean attribute, the element *would* allow editing either way. When `[contenteditable]` is missing, the editable behavior is inherited by its parent element, so it may still be editable even with the attribute missing.
+An example of such a confusing case is the `[contenteditable]` enumerated attribute. When `[contenteditable="true"]`, the meaning is clear: the element is editable by the user. And when `[contenteditable="false"]`, the element does not allow editing even though the attribute is present. If this were a boolean attribute, the element *would* allow editing either way. When `[contenteditable]` is missing, the editable behavior is inherited by its parent element, so it may still be editable even with the attribute missing.
 
 # CSS
 
