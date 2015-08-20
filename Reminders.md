@@ -172,3 +172,7 @@ Within a stylesheet, the order of selectors is not that crucial (assuming, of co
 The adjacent sibling of an element *is* a general sibling, but it is a &ldquo;specific&rdquo; type of sibling, namely, an adjacent one. Therefore it's a common misconception that the selector `.foo + .bar {}` has a higher **specificity** than `.foo ~ .bar {}`, and thus the former will override the latter (regardless of the order in which they are defined). After all, wouldn't you think that a `.foo + .bar {}` is a special case of `.foo ~ .bar {}`? Actually, these two selectors actually have equivalent **specificity**, so whichever one is written last in the stylesheet will take precedence. The `div.bar` in the exercise above is blue.
 
 The bottom line is that authors must define `.foo ~ .bar {}` *before* `.foo + .bar {}` in the stylesheet in order to get the results they expect. The same method applies to `.baz .qux {}` and `.baz > .qux {}`: the former must be defined before the latter because the latter is a special case of the former, even though they have the same specificity.
+
+# Miscellaneous Tidbits
+
+Browsers will automatically change the glyphs for the css `quotes` property of the `q` element depending on the `html[lang]` attribute. If `html[lang="en"]` then it will set `q { quotes: '“' '”'; }`, but if for example `html[lang="fr"]` then it will set `q { quotes: '«' '»'; }`. The more you know!
