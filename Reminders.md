@@ -24,13 +24,8 @@ The following examples illustrate how the placement of the <code>em</code> Eleme
     Are <em>you</em> really going to buy these jeans?
         (or am I going to have to buy them for you?)
 
-## Other
-- Use `h* > span` for subheadings, not `small`.
-- Use `b` explicitly for keywords/technical terms *only*.
-- Use `i` explicitly for proper nouns/common phrases *only*.
-- Don't use `<hr/>` at all. Use `...</section><section>...` instead.
-- `img[alt]` attributes should be descriptive.
-- Every `dfn` Element must have an `[id]` attribute. Thus there must only be one `dfn` per page that contains a given term in question. Furthermore, other hyperlinks can point to the defining instance of the term.
+## Forms
+- Radio buttons with the same `[name]` attribute value are in the same **radio button group**&mdash;only one radio button in a radio button group may be selected.
 
 ## Boolean Attributes
 
@@ -56,9 +51,33 @@ Enumerated attributes are attributes whose values must be chosen from a pre-defi
 
 It is important to differentiate between Boolean attributes and Enumerated attributes. While the mere *existence* of a boolean attribute implies its value (which is true), an Enumerated attribute must have a value set, and this value must be from a set of pre-determined values (most likely not the empty string or the same name as the attribute itself).
 
-An example of such a confusing case is the `[contenteditable]` attribute. When `[contenteditable="true"]`, the meaning is clear: the element is editable by the user. And when `[contenteditable="false"]`, the element does not allow editing even when the attribute is present. If this were a boolean attribute, the element *would* allow editing either way. When `[contenteditable]` is missing, the editable behavior is inherited by its parent element, so it may still be editable even with the attribute missing.
+An example of such a confusing case is the `[contenteditable]` enumerated attribute. When `[contenteditable="true"]`, the meaning is clear: the element is editable by the user. And when `[contenteditable="false"]`, the element does not allow editing even though the attribute is present. If this were a boolean attribute, the element *would* allow editing either way. When `[contenteditable]` is missing, the editable behavior is inherited by its parent element, so it may still be editable even with the attribute missing.
 
 # CSS
+
+## Table of Special Characters in CSS
+
+character | official use | official use in attribute selector | unofficial use
+--------- | ------------ | ---------------------------------- | --------------
+`~` | sibling combinator | space-separated value | ---
+`!` | `!important` | none | *may be reserved for force selector (CSS4)*
+`@` | media queries, **Less** variables | none | ---
+`#` | id selector | none | ---
+`$` | **Sass** variables | ends with | ---
+`%` | **Sass** silent class | none | *proposal for `itemtype` selector*
+`^` | none | starts with | ---
+`&` | **Less** "ditto" | none | ---
+`*` | universal selector | contains | ---
+`-` | browser vendor prefix | none | ---
+`_` | none | none | class prefix for hacks
+`+` | next sibling combinator | none | ---
+`.` | class selector | none | ---
+`>` | child selector | none | ---
+`<` | none | none | *may be reserved for parent selector (CSS4)*
+`:` | pseudo-class | none | ---
+`::` | pseudo-element | none | ---
+`?` | none | none | *proposal for `itemprop` selector*
+`/` | divide operation in **Less**/**Sass** | none | ---
 
 ## Position
 
@@ -75,11 +94,20 @@ An example of such a confusing case is the `[contenteditable]` attribute. When `
 `fixed`
 : the element is positioned according to the window. scrolling, etc. does not affect its position
 
+## Font Properties
+```
+font: [ ‹font-style› ]? [ ‹font-variant› ]? [ ‹font-weight› ]? ‹font-size› [ /‹line-height› ]? ‹font-family›
+```
+OR:
+```
+font: caption | icon | menu | message-box | small-caption | status-bar
+```
+
 ## Selectors
 
 See the [Selectors Level 3](http://www.w3.org/TR/css3-selectors/#selectors) recommendation for more details.
 
-### Individual Selectors
+### Simple Selectors
 
 selector | element(s) selected | specificity
 -------- | ------------------- | -----------
@@ -93,16 +121,25 @@ selector | element(s) selected | specificity
 `[bar$="foo"] {}` | element(s) whose `bar` attribute ends with the substring `foo` | 1-0
 `[bar~="foo"] {}` | element(s) whose `bar` attribute contains a space-separated list of values, one of which is exactly `foo`. This is equivalent to `[bar="foo"], [bar^="foo "], [bar*=" foo "], [bar$=" foo"] {}` | 1-0
 
+### Sequences of Simple Selectors
+selector | element(s) selected | specificity
+-------- | ------------------- | -----------
+`‹foo›‹bar› {}` | element(s) that match `‹foo›` *and* `‹bar›`. Examples: `#foo.bar {}`, `.foo.bar {}`, `.foo[baz="bar"] {}` | add each component (e.g. 1-0 + 1-0 = 2-0)
+
 ### Combinators
 
 selector | element(s) selected | specificity
 -------- | ------------------- | -----------
-`‹foo›‹bar› {}` | element(s) that match `‹foo›` *and* `‹bar›`. Examples: `#foo.bar {}`, `.foo.bar {}`, `.foo[baz="bar"] {}` | add each component (e.g. 1-0 + 1-0 = 2-0)
-`‹foo›, ‹bar› {}` | element(s) that match either selector (or both) | specificity of either selector (whichever applies). If both apply, take the higher one
 `‹foo› + ‹bar› {}` | any `‹bar›` sibling immediately following `‹foo›` (This is *not* "the first `‹bar›` sibling following `‹foo›`". For that, you would have to use `‹foo› ~ ‹bar›:first-of-type {}`) | add each component
 `‹foo› ~ ‹bar› {}` | any `‹bar›` sibling, if it exists, following `‹foo›` (including adjacent sibling if it exists) | add each component
 `‹foo› > ‹bar› {}` | any `‹bar›` child of `‹foo›` | add each component
 `‹foo› ‹bar› {}` | any `‹bar›` descendant of `‹foo›` (including child if it exists) | add each component
+
+### Groups of Selectors
+selector | element(s) selected | specificity
+-------- | ------------------- | -----------
+`‹foo›, ‹bar› {}` | element(s) that match either selector (or both) | specificity of either selector (whichever applies). If both apply, take the higher one
+
 
 ### Negation Selectors
 
@@ -115,9 +152,9 @@ selector | element(s) selected | logical operator | e.g. what will get selected
 `:not(a) {}`           | elements that are not `a` elements | "NOT" | `div.B`
 `:not(.B) {}`          | elements that are not classed `.B` | "NOT" | `a.C`
 `:not(a), :not(.B) {}` | elements that are not `a` elements, along with elements that are not classed `.B` | "NAND" | `a.C`, `div.B`
-`:not(a.B) {}`         | elements that are not `a` elements classed `.B` (same as `:not(a), :not(.B) {}`, but is more concise, but has a higher specificity) | "NAND" | `a.C`, `div.B`
+`:not(a.B) {}`         | elements that are not `a` elements classed `.B` (logically the same as `:not(a), :not(.B) {}`, but **is not syntactically valid CSS**) | "NAND" | `a.C`, `div.B`
 `:not(a):not(.B) {}`   | elements that are not `a` elements and that are not classed `.B` | "NOR" | `div.C`
-`:not(a, .B) {}`       | the complement of the set of elements consisting of `a` elements along with elements classed `.B` (logically the same as `:not(a):not(.B) {}` but [may not be syntactically valid CSS](www.google.com/)) | "NOR" | `div.C`
+`:not(a, .B) {}`       | the complement of the set of elements consisting of `a` elements along with elements classed `.B` (logically the same as `:not(a):not(.B) {}`, but **is not syntactically valid CSS**) | "NOR" | `div.C`
 
 ### Selector Order
 
@@ -135,3 +172,7 @@ Within a stylesheet, the order of selectors is not that crucial (assuming, of co
 The adjacent sibling of an element *is* a general sibling, but it is a &ldquo;specific&rdquo; type of sibling, namely, an adjacent one. Therefore it's a common misconception that the selector `.foo + .bar {}` has a higher **specificity** than `.foo ~ .bar {}`, and thus the former will override the latter (regardless of the order in which they are defined). After all, wouldn't you think that a `.foo + .bar {}` is a special case of `.foo ~ .bar {}`? Actually, these two selectors actually have equivalent **specificity**, so whichever one is written last in the stylesheet will take precedence. The `div.bar` in the exercise above is blue.
 
 The bottom line is that authors must define `.foo ~ .bar {}` *before* `.foo + .bar {}` in the stylesheet in order to get the results they expect. The same method applies to `.baz .qux {}` and `.baz > .qux {}`: the former must be defined before the latter because the latter is a special case of the former, even though they have the same specificity.
+
+# Miscellaneous Tidbits
+
+Browsers will automatically change the glyphs for the css `quotes` property of the `q` element depending on the `html[lang]` attribute. If `html[lang="en"]` then it will set `q { quotes: '“' '”'; }`, but if for example `html[lang="fr"]` then it will set `q { quotes: '«' '»'; }`. The more you know!

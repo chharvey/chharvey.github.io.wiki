@@ -1,7 +1,5 @@
 # General
 
-- Spaces refer to the character [U+0020](http://www.fileformat.info/info/unicode/char/0020/index.htm)
-- Use 2 spaces (*not a tab* [U+0009](http://www.fileformat.info/info/unicode/char/0009/index.htm)) for each level of indent. If using tabs in your text editor, use soft tabs that expand to 2 spaces.
 - When writing prose, line break violations:
   - right after a preposition (to, for, with, over, by, etc.)
   - after a 2- or 3-letter word
@@ -9,18 +7,6 @@
 - When writing prose on important/formal pages such as landing pages, technical documents, blog posts, etc., (*On informal pages, don't worry about it. The typographical precision is not worth the effort.*):
   - Use right&rsquo; single&rsquo; quote&rsquo; (`&rsquo;` [U+2019](http://www.fileformat.info/info/unicode/char/2019/index.htm)) instead of apostrophe' ([U+0027](http://www.fileformat.info/info/unicode/char/0027/index.htm)) for contractions.
   - Use &ldquo;left/right double quotation marks&rdquo; (`&ldquo; &rdquo;` [U+201C](http://www.fileformat.info/info/unicode/char/201c/index.htm) [U+201D](http://www.fileformat.info/info/unicode/char/201d/index.htm)) instead of "normal quotation marks" (`&quot;` [U+0022](http://www.fileformat.info/info/unicode/char/0022/index.htm))
-
-# HTML
-
-- Use valid XML:
-  - Always close tags. `<p></p>`, `<li></li>`
-  - Always close self-closing tags with a slash, but no space before slash. E.g.: `<br/>`, `<hr/>`, `<img/>`, `<input/>`.
-  - Always surround attribute values with double-quotes ([U+0022](http://www.fileformat.info/info/unicode/char/0022/index.htm)): `class="my-class"`
-  - Always use empty string for value of [boolean attributes](https://github.com/chharvey/chharvey.github.io/wiki/Reminders#boolean-attributes): `checked=""`.
-
-## Optimization
-
-- In a `<table>`, insert the `<caption>`, `<thead>`, and `<tfoot>` *before* the main table content.
 
 # CSS
 
