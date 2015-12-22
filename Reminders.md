@@ -51,7 +51,7 @@ Enumerated attributes are attributes whose values must be chosen from a pre-defi
 
 It is important to differentiate between Boolean attributes and Enumerated attributes. While the mere *existence* of a boolean attribute implies its value (which is true), an Enumerated attribute must have a value set, and this value must be from a set of pre-determined values (most likely not the empty string or the same name as the attribute itself).
 
-An example of such a confusing case is the `[contenteditable]` enumerated attribute. When `[contenteditable="true"]`, the meaning is clear: the element is editable by the user. And when `[contenteditable="false"]`, the element does not allow editing even though the attribute is present. If this were a boolean attribute, the element *would* allow editing either way. When `[contenteditable]` is missing, the editable behavior is inherited by its parent element, so it may still be editable even with the attribute missing.
+An example of such a confusing case is the `[contenteditable]` enumerated attribute. Two allowed values of this attribute are `"true"` and `"false"`. When `[contenteditable="true"]`, the meaning is clear: the element is editable by the user. And when `[contenteditable="false"]`, the element does not allow editing even though the attribute is present. If this were a boolean attribute, the element *would* allow editing either way. When `[contenteditable]` is missing, the editable behavior is inherited by its parent element, so it may still be editable even with the attribute missing.
 
 # CSS
 
@@ -115,16 +115,16 @@ selector | element(s) selected | specificity
 `#foo {}` | element whose `id` attribute is exactly `foo`. This selects the same as `[id="foo"] {}` but it is higher in specificity | 1-0-0
 `.foo {}` | element(s) whose `class` attribute contains a `foo` token. This is equivalent to `[class~="foo"] {}` | 1-0
 `[bar] {}` | element(s) that have a `bar` attribute | 1-0
-`[bar="foo"] {}` | element(s) whose `bar` attribute is exactly `foo` | 1-0
-`[bar*="foo"] {}` | element(s) whose `bar` attribute contains the substring `foo` | 1-0
-`[bar^="foo"] {}` | element(s) whose `bar` attribute begins with the substring `foo` | 1-0
-`[bar$="foo"] {}` | element(s) whose `bar` attribute ends with the substring `foo` | 1-0
-`[bar~="foo"] {}` | element(s) whose `bar` attribute contains a space-separated list of values, one of which is exactly `foo`. This is equivalent to `[bar="foo"], [bar^="foo "], [bar*=" foo "], [bar$=" foo"] {}` | 1-0
+`[bar="foo"] {}` | element(s) whose `bar` attribute value is exactly `foo` | 1-0
+`[bar*="foo"] {}` | element(s) whose `bar` attribute value contains the substring `foo` | 1-0
+`[bar^="foo"] {}` | element(s) whose `bar` attribute value begins with the substring `foo` | 1-0
+`[bar$="foo"] {}` | element(s) whose `bar` attribute value ends with the substring `foo` | 1-0
+`[bar~="foo"] {}` | element(s) whose `bar` attribute value contains a space-separated list of values, one of which is exactly `foo`. This is equivalent to `[bar="foo"], [bar^="foo "], [bar*=" foo "], [bar$=" foo"] {}` | 1-0
 
 ### Sequences of Simple Selectors
 selector | element(s) selected | specificity
 -------- | ------------------- | -----------
-`‹foo›‹bar› {}` | element(s) that match `‹foo›` *and* `‹bar›`. Examples: `#foo.bar {}`, `.foo.bar {}`, `.foo[baz="bar"] {}` | add each component (e.g. 1-0 + 1-0 = 2-0)
+`‹foo›‹bar› {}` | element(s) that match both simple selectors `‹foo›` *and* `‹bar›`. Examples: `#foo.bar {}`, `.foo.bar {}`, `.foo[baz="bar"] {}` | add each component (e.g. 1-0 + 1-0 = 2-0)
 
 ### Combinators
 
