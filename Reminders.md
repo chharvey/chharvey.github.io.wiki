@@ -78,6 +78,7 @@ character | official use | official use in attribute selector | unofficial use
 `::` | pseudo-element | none | ---
 `?` | none | none | *proposal for `itemprop` selector*
 `/` | divide operation in **Less**/**Sass** | none | ---
+`|` | none? | starts with or contains, followed by hyphen | ---
 
 ## Position
 
@@ -120,6 +121,7 @@ selector | element(s) selected | specificity
 `[bar^="foo"] {}` | element(s) whose `bar` attribute value begins with the substring `foo` | 1-0
 `[bar$="foo"] {}` | element(s) whose `bar` attribute value ends with the substring `foo` | 1-0
 `[bar~="foo"] {}` | element(s) whose `bar` attribute value contains a space-separated list of values, one of which is exactly `foo`. This is equivalent to `[bar="foo"], [bar^="foo "], [bar*=" foo "], [bar$=" foo"] {}` | 1-0
+`[bar|="foo"] {}` | element(s) whose `bar` attribute value is exactly `foo` or begins with the substring `foo-`. This is equivalent to `[bar="foo"], [bar^="foo-"] {}` | 1-0
 
 ### Compound (Qualified) Selectors
 selector | element(s) selected | specificity
