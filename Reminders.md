@@ -51,6 +51,7 @@ character | official use | official use in attribute selector | unofficial use
 `::` | pseudo-element | none | ---
 `?` | none | none | *proposal for `itemprop` selector*
 `/` | divide operation in **Less**/**Sass** | none | ---
+`|` | none? | starts with or contains, followed by hyphen | ---
 
 ## Position
 
@@ -78,7 +79,7 @@ font: caption | icon | menu | message-box | small-caption | status-bar
 
 ## Selectors
 
-See the [Selectors Level 3](http://www.w3.org/TR/css3-selectors/#selectors) recommendation for more details.
+See the [Selectors Level 3](http://www.w3.org/TR/css3-selectors/#selectors) and [Selectors Level 4](https://www.w3.org/TR/selectors4/#structure) recommendations for more details.
 
 ### Simple Selectors
 
@@ -93,13 +94,14 @@ selector | element(s) selected | specificity
 `[bar^="foo"] {}` | element(s) whose `bar` attribute value begins with the substring `foo` | 1-0
 `[bar$="foo"] {}` | element(s) whose `bar` attribute value ends with the substring `foo` | 1-0
 `[bar~="foo"] {}` | element(s) whose `bar` attribute value contains a space-separated list of values, one of which is exactly `foo`. This is equivalent to `[bar="foo"], [bar^="foo "], [bar*=" foo "], [bar$=" foo"] {}` | 1-0
+`[bar|="foo"] {}` | element(s) whose `bar` attribute value is exactly `foo` or begins with the substring `foo-`. This is equivalent to `[bar="foo"], [bar^="foo-"] {}` | 1-0
 
-### Sequences of Simple Selectors
+### Compound (Qualified) Selectors
 selector | element(s) selected | specificity
 -------- | ------------------- | -----------
 `‹foo›‹bar› {}` | element(s) that match both simple selectors `‹foo›` *and* `‹bar›`. Examples: `#foo.bar {}`, `.foo.bar {}`, `.foo[baz="bar"] {}` | add each component (e.g. 1-0 + 1-0 = 2-0)
 
-### Combinators
+### Complex Selectors (Selectors with Combinators)
 
 selector | element(s) selected | specificity
 -------- | ------------------- | -----------
@@ -108,7 +110,7 @@ selector | element(s) selected | specificity
 `‹foo› > ‹bar› {}` | any `‹bar›` child of `‹foo›` | add each component
 `‹foo› ‹bar› {}` | any `‹bar›` descendant of `‹foo›` (including child if it exists) | add each component
 
-### Groups of Selectors
+### Selector Lists
 selector | element(s) selected | specificity
 -------- | ------------------- | -----------
 `‹foo›, ‹bar› {}` | element(s) that match either selector (or both) | specificity of either selector (whichever applies). If both apply, take the higher one
