@@ -1,32 +1,5 @@
 # HTML
 
-## Document Outline
-- Two guidelines for using `aside`:
-  - The normal flow of the document must not be disturbed if the aside were removed, so the reader should be able to completely skip it without missing a beat.
-  - The aside itself must make sense isolated and out of context, so reading the aside all by itself should make sense.
-- `header` vs. `footer`: a fine line
-  - `header` should contain introductory content, data about *the section itself*, such as headings, a table of contents, a list of authors/editors, time written/published/updated, and related tags.
-  - `footer` should contain secondary information, data about *the content in the section*, such as copyright information, contact information, related links or references, and footnotes.
-
-## Links
-- The text content inside `a` Elements should be more verbose (for SEO). Use the `title` attribute for a description of the linked document.
-- Given an Element, when deciding to add a link to that element, always put the link *inside* the other element. E.g. always do `code > a` or `dfn > a`, not `a > code` or `a > dfn`.
-
-## Stressed Text
-The following examples illustrate how the placement of the <code>em</code> Element changes the meaning of the statement.
-
-    Are you <em>really</em> going to buy these jeans?
-        (or are you just saying you will?)
-    Are you really going to buy <em>these</em> jeans?
-        (or wouldn’t you like those jeans better?)
-    Are you really going to <em>buy</em> these jeans?
-        (or are you going to steal them?)
-    Are <em>you</em> really going to buy these jeans?
-        (or am I going to have to buy them for you?)
-
-## Forms
-- Radio buttons with the same `[name]` attribute value are in the same **radio button group**&mdash;only one radio button in a radio button group may be selected.
-
 ## Boolean Attributes
 
 In HTML4, the blatant presence of a boolean attribute implied it was true, and the absence of the attribute implied it was false. This blanket rule led to many confusing loopholes, such as setting the attribute's value to a nonstandard string or boolean keyword. With `[checked="false"]` for example, the Element's `[checked]` attribute would be rendered as true. This is because the attribute was present, despite its value being `"false"`.
