@@ -1,0 +1,41 @@
+method | clickable | tab&shy;able | screen reader | layout | SEO | animatable | notes
+------ | --------- | -------- | ------------- | ------ | --- | ---------- | -----
+`position: absolute; opacity: 0;` | :white_check_mark: | :white_check_mark: | :no_entry_sign: | collapsed | ? | opacity as a ‹number› |
+`position: absolute; left: -999999px;` | :no_entry_sign: | :white_check_mark: | :white_check_mark: | collapsed | ? | as a ‹length-percentage› |
+`display: block; text-indent: -999999px;` | :white_check_mark: | :white_check_mark: | :white_check_mark: | intact | ? | as a ‹length-percentage› |
+`display: block; width: 0; height: 0; overflow: hidden;` | :no_entry_sign: | :white_check_mark: | :white_check_mark: | collapsed | ? | width, height, as ‹length›s | breaks lines if inline; preserves margins if block
+`transform: scale(0);` | :no_entry_sign: | :white_check_mark: | :white_check_mark: | intact | ? | :white_check_mark: | browser support
+`color: transparent;` | :white_check_mark: | :white_check_mark: | :white_check_mark: | intact | ? | as a ‹color› |
+`font-size: 0;` | :no_entry_sign: | :white_check_mark: | :white_check_mark: | collapsed | ? | as a ‹length› | only works if dimensions aren’t set
+`position: absolute; visibility: hidden;` | :no_entry_sign: | :no_entry_sign: | :no_entry_sign: | collapsed | ? | :no_entry_sign: |
+`display: none;` | :no_entry_sign: | :no_entry_sign: | :no_entry_sign: | collapsed | ? | :no_entry_sign: |
+`[aria-hidden="true"]` | :white_check_mark: | :white_check_mark: | :no_entry_sign: | intact | ? | :white_check_mark: | visual media is not affected
+`[role="none"]` | ? | ? | ? | ? | ? | ? | ?
+`[hidden]` | :no_entry_sign: | :no_entry_sign: | :no_entry_sign: | collapsed | ? | :no_entry_sign: | not revealed when CSS is disabled
+`[title]` | :no_entry_sign: | :no_entry_sign: | :no_entry_sign: | collapsed | ? | :no_entry_sign: | not revealed when CSS is disabled
+
+# Types of Hidden-ness
+
+## Visually Hidden
+Use positioning or sizing (most of the CSS methods above) to hide an element visually while still leaving it accessible to screen readers. This method is best for exposing elements to visually-impaired users who are not able to perceive visual cues on the page.
+
+## Accessibly Hidden
+Use `[aria-hidden="true"]` to hide an element from assistive technology and the accessibility tree. Depending on your stylesheet, these elements may still be exposed visually, and it is best practice to leave them as such. This method is best for elements that add visual flair to a page but are not semantically important and cannot be done solely through CSS (such as the use of background images).
+
+*`[role="none"]`… coming soon…*
+
+## Semantically Hidden
+Use the HTML `[hidden]` attribute to hide the element completely, effectively removing it from the DOM and from semantic parsers such as document outliners. Elements with the `[hidden]` attribute are not visible in any presentation. Use this method on elements that are no longer, or not yet, relevant to the current browsing context, but that could possibly be exposed to the user at a later time. For example, content that has already loaded but that is only available after login should be semantically hidden from users before they’ve logged in. Another example is exposing a text field to a user only after a checkbox has been ticked. Since the text field is only relevant to the user once the checkbox is ticked, it should have the `[hidden]` attribute until the user ticks the box (the attribute can then be removed with Javascript).
+
+Most browsers by default style `[hidden]` elements such that they are not visually exposed, and screen readers are supposed to do so as well. Thus it is not necessary to visually hide `[hidden]` elements or add `[aria-hidden="true"]` yourself. And unlike visually hidden elements, `[hidden]` elements are not shown even when CSS is turned off.
+
+## Not Displayed
+The CSS properties `display: none;` or `visibility: hidden;` are tricky because they do not easily fit into any of the 3 categories above. While CSS `display` and `visibility` typically affect only visual media, some screen readers (driven by a rendering engine) have learnt to ignore these elements as well. However, they are still exposed to the DOM and other semantic parsers, so other screen readers driven by these engines would still expose these elements to users. Therefore I would consider `display: none;` and `visibility: hidden;` to be dynamic states that could change at any time during user interaction, and that wouldn’t require any semantic HTML attributes.
+
+For example, use `display: none;` to hide the mobile menu button on large screens. Now instead, we could have written a JS function to add `[class="visually-hidden"]`, `[aria-hidden="true"]`, and `[hidden]` to the `button` element when the screen is larger than, say, 45em. But not only is this the semantically improper solution, it’s also not the easiest. With a simple media query,
+```css
+@media screen and (min-width: 45em) {
+  button.menu-button { display: none; }
+}
+```
+we can visually hide the button and also hide it from *some* screen readers. Since the button doesn’t semantically affect the document in any serious way (like a `section` or `h1` would do), it’s frankly okay if the other screen readers and DOM parsers still render it. Not to mention, this solution is JS-free. (The same applies to `visibility`, with the difference being that `visibility` doesn’t collapse layout.)
