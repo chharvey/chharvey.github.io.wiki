@@ -1,4 +1,4 @@
-Method overloading refers to a feature in polymorphism that allows functions, methods, and/or constructors to act differently based on their parameters.
+Method overloading refers to a feature in [polymorphism](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) that allows functions, methods, and/or constructors to act differently based on their parameters.
 
 ```js
 function hue(h) {
@@ -9,7 +9,7 @@ function hue() {
 }
 ```
 
-In the example above, the function `hue` can take one or zero arguments. If one argument is passed, the function will set the hue to that argument. If zero arguments are passed, the function will return the hue. In other words, the function changes its behavior based on the number and type(s) given.
+In the example above, the function `hue` can take one or zero arguments. If one argument is passed, the function will set the hue to that argument. If zero arguments are passed, the function will return the hue. In other words, **the function changes its behavior based on the number and type(s) given**.
 
 In Javascript, it is not possible to declare a named function more than once. This is because the function is identified by only its name, as opposed to, for example, its name and number of parameters, as in Java. But even in Java, methods aren’t identified by their parameter types, so you cannot define two functions `hue(int h)` and `hue(double h)`, where the parameter may be an integer or double. Thus it is sometimes advantageous to check for type and number of arguments within the function definition.
 
@@ -23,7 +23,7 @@ function hue(h) {
 }
 ```
 
-In method overloading, we should assume that the correct number of parameter(s) are given and that they are of the right type. Using `arguments.length`, `typeof`, `instanceof`, and other similar techniques makes this assumption clear. However, checking falsy values, such as in the example above, is not so clear. Even though the example above works just fine, I think the examples below have much clearer intentions.
+In method overloading, **we should assume that the correct number of parameter(s) are given and that they are of the right type**. Using `arguments.length`, `typeof`, `instanceof`, and other similar techniques makes this assumption clear. However, checking falsy values, such as in the example above, is not so clear. Even though the example above works just fine, I think the examples below have much clearer intentions.
 
 ```js
 function hue(h) {
@@ -40,7 +40,7 @@ function hue(h) {
 }
 ```
 
-We are not assuming someone or something is passing incorrect parameters to the function—that would be the job of [parameter validation](https://github.com/chharvey/chharvey.github.io/wiki/Parameter-Validation). Method overloading is similar, but instead of forcing the parameters to have a certain form, we are merely testing to see if they do.
+We are not assuming someone or something is passing incorrect parameters to the function—that would be the job of [parameter validation](https://github.com/chharvey/chharvey.github.io/wiki/Parameter-Validation). Method overloading is similar, but instead of *forcing* the parameters to have a certain form, we are merely *testing* to see if they do.
 
 # Default Parameters
 Sometimes methods are overloaded not because they behave differently, but because they behave the same but with *default parameters*. For example, let’s say that hue has a default parameter of `128`. So when `hue()` is called with zero parameters, rather than exhibiting a different behavior (by returning the hue), it keeps the same behavior by setting the hue, but this time with the default value of `128`.
