@@ -31,7 +31,7 @@ class Person {
    * Displays: // [#1]
    * - `Person#view()` - default display
    * - `Person#view.cap()` - display the name with a capitalization option
-   * @return {string} HTML output
+   * @returns {function(?):string} a function returning HTML output
    */
   get view() {
     let self = this // [#2]
@@ -39,7 +39,7 @@ class Person {
      * Default display. Takes no arguments.
      * Return a <span> element with this name.
      * Call `Person#view()` to render this display.
-     * @return {string} HTML output
+     * @returns {string} HTML output
      */
     function returned() {
       return (function () {
@@ -50,13 +50,13 @@ class Person {
      * Return an <h1> element with this person’s name, optionally capitalized.
      * Call `Person#view.cap()` to render this display.
      * @param {boolean} capitalize `true` if you want the output capitalized
-     * @return {string} HTML output
+     * @returns {string} HTML output
      */
     returned.cap = function (capitalize) {
       return (function () {
         return `<h1>${(capitalized) ? this.name.toUpperCase() : this.name}</h1>`
         // better:
-        return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${this.name}</h1>`
+        // return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${this.name}</h1>`
       }).call(self) // [#4]
     }
     return returned // [#5]
@@ -75,7 +75,7 @@ chris.view.cap(false) // '<h1>Chris</h1>'
 ### Discussion
 `Person#view()` is a getter, meaning that to “call” it you’ll type `chris.view` in your code. ([Read more about getter functions on MDN.](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)) However, even though it is a getter, it still returns a function: the function named `returned`. So `chris.view` won’t do anything but return an uncalled function; thus you should call `chris.view()`, which calls the `returned` function, which is the default display. By convention, all default displays should have zero parameters.
 
-Now here’s where it gets a little hacky. In Javascript, everything, even functions, are objects. This means you can define your own properties on it, and access them via accessor notation (`obj['prop']`) or via dot notation (`obj.prop`). We take advantage of this feature on functions, which makes the following code possible:
+Now here’s where it gets a little hacky. In Javascript, all things, even functions, are objects. This means you can define your own properties on it, and access them via accessor notation (`obj['prop']`) or via dot notation (`obj.prop`). We take advantage of this feature on functions, which makes the following code possible:
 
 ```js
 function foo() { return `you called a function` }
@@ -121,14 +121,15 @@ class Util {
    * - `Util.view()` - returns an ERROR! (no default display)
    * - `Util.view(data).cap()` - display a person’s name with a capitalization option
    * @param {*} data any data to render
-   * @return {string} HTML output
+   * @returns {function(?):string} a function returning HTML output
+   * @throws {Error} if no display has been chosen
    */
   static view(data) { // [#1]
-    function returned(data) { throw new Error('Please select a display: `Util.view[display](data)`.') } // [#2]
+    function returned() { throw new Error('Please select a display: `Util.view(data)[display](...args)`.') } // [#2]
     /**
      * Return a <span> element with a person’s name.
      * Call `Util.view(data).person()` to render this display.
-     * @return {string} HTML output
+     * @returns {string} HTML output
      */
     returned.person = function () {
       return `<span>${data.name}</span>` // [#3]
@@ -137,12 +138,12 @@ class Util {
      * Return an <h1> element with this person’s name, optionally capitalized.
      * Call `my_person.view(data).cap()` to render this display.
      * @param {boolean} capitalize `true` if you want the output capitalized
-     * @return {string} HTML output
+     * @returns {string} HTML output
      */
     returned.cap = function (capitalize) {
       return `<h1>${(capitalized) ? data.name.toUpperCase() : data.name}</h1>`
       // better:
-      return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${data.name}</h1>`
+      // return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${data.name}</h1>`
     }
     return returned
   }
@@ -152,7 +153,8 @@ class Util {
 ### Test
 ```js
 let chris = { name: 'Chris' }
-Util.view(chris) // ERROR!
+Util.view(chris) // returns an uncalled function
+Util.view(chris)() // throws an error!
 Util.view(chris).person() // '<span>Chris</span>'
 Util.view(chris).cap(true) // '<h1>CHRIS</h1>'
 Util.view(chris).cap(false) // '<h1>Chris</h1>'
