@@ -67,6 +67,7 @@ class Person {
 ### Test
 ```js
 let chris = new Person('Chris')
+chris.view // returns an uncalled function
 chris.view() // '<span>Chris</span>'
 chris.view.cap(true) // '<h1>CHRIS</h1>'
 chris.view.cap(false) // '<h1>Chris</h1>'
