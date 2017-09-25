@@ -68,9 +68,9 @@ class Person {
 ```js
 let chris = new Person('Chris')
 chris.view // returns an uncalled function
-chris.view() // '<span>Chris</span>'
-chris.view.cap(true) // '<h1>CHRIS</h1>'
-chris.view.cap(false) // '<h1>Chris</h1>'
+chris.view() // returns '<span>Chris</span>'
+chris.view.cap(true) // returns '<h1>CHRIS</h1>'
+chris.view.cap(false) // returns '<h1>Chris</h1>'
 ```
 
 ### Discussion
@@ -123,9 +123,11 @@ class Util {
    * - `Util.view(data).cap()` - display a person’s name with a capitalization option
    * @param {*} data any data to render
    * @returns {function(?):string} a function returning HTML output
-   * @throws {Error} if no display has been chosen
    */
   static view(data) { // [#1]
+    /**
+     * @throws {Error} if no display has been chosen
+     */
     function returned() { throw new Error('Please select a display: `Util.view(data)[display](...args)`.') } // [#2]
     /**
      * Return a <span> element with a person’s name.
@@ -156,9 +158,9 @@ class Util {
 let chris = { name: 'Chris' }
 Util.view(chris) // returns an uncalled function
 Util.view(chris)() // throws an error!
-Util.view(chris).person() // '<span>Chris</span>'
-Util.view(chris).cap(true) // '<h1>CHRIS</h1>'
-Util.view(chris).cap(false) // '<h1>Chris</h1>'
+Util.view(chris).person() // returns '<span>Chris</span>'
+Util.view(chris).cap(true) // returns '<h1>CHRIS</h1>'
+Util.view(chris).cap(false) // returns '<h1>Chris</h1>'
 ```
 
 ### Discussion
