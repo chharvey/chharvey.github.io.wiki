@@ -119,7 +119,7 @@ class Util {
   /**
    * Render any data in HTML.
    * Displays:
-   * - `Util.view()` - returns an ERROR! (no default display)
+   * - `Util.view(data)()` - Error: no default display
    * - `Util.view(data).cap()` - display a person’s name with a capitalization option
    * @param {*} data any data to render
    * @returns {function(?):string} a function returning HTML output
