@@ -39,6 +39,7 @@ class Person {
      * Default display. Takes no arguments.
      * Return a <span> element with this name.
      * Call `Person#view()` to render this display.
+     * @memberof Person.view
      * @returns {string} HTML output
      */
     function returned() {
@@ -49,6 +50,7 @@ class Person {
     /**
      * Return an <h1> element with this person’s name, optionally capitalized.
      * Call `Person#view.cap()` to render this display.
+     * @memberof Person.view
      * @param {boolean} capitalize `true` if you want the output capitalized
      * @returns {string} HTML output
      */
@@ -126,12 +128,14 @@ class Util {
    */
   static view(data) { // [#1]
     /**
+     * @private
      * @throws {Error} if no display has been chosen
      */
     function returned() { throw new Error('Please select a display: `Util.view(data)[display](...args)`.') } // [#2]
     /**
      * Return a <span> element with a person’s name.
      * Call `Util.view(data).person()` to render this display.
+     * @memberof Util.view
      * @returns {string} HTML output
      */
     returned.person = function () {
