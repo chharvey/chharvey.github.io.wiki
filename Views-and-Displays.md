@@ -135,7 +135,8 @@ class Util {
 ### Test
 ```js
 let chris = { name: 'Chris' }
-Util.view(chris) // an object literal
+Util.view // [Function: view]
+Util.view(chris) // { person: [Function: person], cap: [Function: cap] }
 Util.view(chris).person() // '<span>Chris</span>'
 Util.view(chris).cap(true) // '<h1>CHRIS</h1>'
 Util.view(chris).cap(false) // '<h1>Chris</h1>'
