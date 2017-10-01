@@ -26,8 +26,8 @@ class Person {
     this.name = name
   }
   /**
-   * Render this person in HTML.
-   * Displays: // [#1]
+   * @summary Render this person in HTML.
+   * @description Displays: // [#1]
    * - `Person#view()` - default display
    * - `Person#view.cap()` - display the name with a capitalization option
    * @returns {Person.View} a function returning HTML output
@@ -41,7 +41,8 @@ class Person {
       /**
        * Default display. Takes no arguments.
        * Return a `<span>` element with this name.
-       * Call `Person#view()` to render this display.
+       * @summary Call `Person#view()` to render this display.
+       * @version STABLE
        * @returns {string} HTML output
        */
       constructor() {
@@ -49,7 +50,8 @@ class Person {
       }
       /**
        * Return an `<h1>` element with this person’s name, optionally capitalized.
-       * Call `Person#view.cap()` to render this display.
+       * @summary Call `Person#view.cap()` to render this display.
+       * @version STABLE
        * @param {boolean} capitalize `true` if you want the output capitalized
        * @returns {string} HTML output
        */
@@ -95,20 +97,21 @@ Being an instance of `Person.View`, this function also has instance methods (one
 class Util {
   /** @private */ constructor() {}
   /**
-   * Render any data in HTML.
-   * Displays:
+   * @summary Render any data in HTML.
+   * @description Displays:
    * - `Util.view(data).cap()` - display a person’s name with a capitalization option
    * @param   {*} data any data to render
    * @returns {Util.View} a function returning HTML output
    */
   static view(data) { // [#1]
     /**
-     * @namespace Util.View
+     * @mixin Util.View
      */
     return {
       /**
-       * Return a <span> element with a person’s name.
-       * Call `Util.view(data).person()` to render this display.
+       * Return a `<span>` element with a person’s name.
+       * @summary Call `Util.view(data).person()` to render this display.
+       * @version STABLE
        * @memberof Util.View
        * @returns {string} HTML output
        */
@@ -116,8 +119,9 @@ class Util {
         return `<span>${data.name}</span>` // [#2]
       },
       /**
-       * Return an <h1> element with this person’s name, optionally capitalized.
-       * Call `my_person.view(data).cap()` to render this display.
+       * Return an `<h1>` element with this person’s name, optionally capitalized.
+       * @summary Call `my_person.view(data).cap()` to render this display.
+       * @version STABLE
        * @memberof Util.View
        * @param   {boolean} capitalize `true` if you want the output capitalized
        * @returns {string} HTML output
