@@ -25,17 +25,23 @@ Use `[aria-hidden="true"]` to hide an element from assistive technology and the 
 *`[role="none"]`… coming soon…*
 
 ## Semantically Hidden
-Use the HTML `[hidden]` attribute to hide the element completely, effectively removing it from the DOM and from semantic parsers such as document outliners. Elements with the `[hidden]` attribute are not visible in any presentation. Use this method on elements that are no longer, or not yet, relevant to the current browsing context, but that could possibly be exposed to the user at a later time. For example, content that has already loaded but that is only available after login should be semantically hidden from users before they’ve logged in. Another example is exposing a text field to a user only after a checkbox has been ticked. Since the text field is only relevant to the user once the checkbox is ticked, it should have the `[hidden]` attribute until the user ticks the box (the attribute can then be removed with Javascript).
+Use the HTML `[hidden]` attribute to hide the element completely from the front end, effectively removing it from  user agents’ rendering of the DOM. Elements with the `[hidden]` attribute are not visible in any *presentation*, though they are still parsed and evaluated on the back end. Use this method on elements that are no longer, or not yet, relevant to the current browsing context, but that could possibly be exposed to the user at a later time.
 
-Most browsers by default style `[hidden]` elements such that they are not visually exposed, and screen readers are supposed to do so as well. Thus it is not necessary to visually hide `[hidden]` elements or add `[aria-hidden="true"]` yourself. And unlike visually hidden elements, `[hidden]` elements are not shown even when CSS is turned off.
+For example, content that has already loaded but that is only available after login should be semantically hidden from users before they’ve logged in. Another example is exposing a text field to a user only after a checkbox has been ticked. Since the text field is only relevant to the user once the checkbox is ticked, it should have the `[hidden]` attribute until the user ticks the box (the attribute can then be removed with Javascript).
+
+Most browsers by default style `[hidden]` elements such that they are not visually exposed, and screen readers are supposed to do so as well. Thus it is not necessary to visually hide `[hidden]` elements or add `[aria-hidden="true"]` yourself. And unlike visually hidden elements, `[hidden]` elements are not shown at all, even when CSS is disabled.
+
+**Note:** Be sure not to use `[hidden]` to hide content that you do not want evaluated by search engines and back-end tools like Structured Data parsers. This attribute hides content from the front end only, but the content could still influence SEO. There are ways of hiding content from SEO, which are not discussed in this article.
 
 ## Not Displayed
 The CSS properties `display: none;` or `visibility: hidden;` are tricky because they do not easily fit into any of the 3 categories above. While CSS `display` and `visibility` typically affect only visual media, some screen readers (driven by a rendering engine) have learnt to ignore these elements as well. However, they are still exposed to the DOM and other semantic parsers, so other screen readers driven by these engines would still expose these elements to users. Therefore I would consider `display: none;` and `visibility: hidden;` to be dynamic states that could change at any time during user interaction, and that wouldn’t require any semantic HTML attributes.
 
-For example, use `display: none;` to hide the mobile menu button on large screens. Now instead, we could have written a JS function to add `[class="visually-hidden"]`, `[aria-hidden="true"]`, and `[hidden]` to the `button` element when the screen is larger than, say, 45em. But not only is this the semantically improper solution, it’s also not the easiest. With a simple media query,
+For example, use `display: none;` to hide the mobile menu button on large screens.
+
 ```css
 @media screen and (min-width: 45em) {
   button.menu-button { display: none; }
 }
 ```
-we can visually hide the button and also hide it from *some* screen readers. Since the button doesn’t semantically affect the document in any serious way (like a `section` or `h1` would do), it’s frankly okay if the other screen readers and DOM parsers still render it. Not to mention, this solution is JS-free. (The same applies to `visibility`, with the difference being that `visibility` doesn’t collapse layout.)
+
+Now instead, we could have written a JS function to add `[class="visually-hidden"]`, `[aria-hidden="true"]`, and `[hidden]` to the `button` element when the screen is larger than 45em. But not only is this the semantically improper solution, it’s also not the easiest. With the simple media query above, we can visually hide the button and also hide it from *most* screen readers. Since the button doesn’t semantically affect the document in any serious way (like a `section` or `h1` would do), it’s frankly okay if the other screen readers still render it. Not to mention, this solution is JS-free. (The same applies to `visibility`, with the difference being that `visibility` doesn’t collapse layout.)
