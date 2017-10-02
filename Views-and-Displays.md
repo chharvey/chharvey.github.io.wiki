@@ -56,9 +56,11 @@ class Person {
        * @returns {string} HTML output
        */
       cap(capitalize) {
-        return `<h1>${(capitalized) ? self.name.toUpperCase() : self.name}</h1>` // #[2]
-        // better:
-        // return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${self.name}</h1>`
+        return (function () { // #[5]
+          return `<h1>${(capitalized) ? this.name.toUpperCase() : this.name}</h1>` // #[2]
+          // better:
+          // return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${this.name}</h1>`
+        }).call(self)
       }
     }
     return new Person.View()
@@ -85,6 +87,7 @@ Being an instance of `Person.View`, this function also has instance methods (one
 2. Inside our instance method `view()`, the `this` keyword refers to an instance of Person. We declare `let self = this` so that we can reference this person instance with `self` from within inner function definitions. Inside the `Person.View` class, if we used `this`, that would refer to the instance of that class, i.e., the function instance. So we use `self` to refer to the person instance.
 3. The `Person#view()` method returns a new instance of `Person.View`, which extends `Function`, so every instance will itself also be a function, which can be called. In addition, we have defined instance methods such as `cap()`, properties of the function, which can be used to specify other displays.
 4. The constructor function is called when a new instance of the view is created, and it should call the default display. Since `Person.View` extends `Function`, we send the body of the default display as a string to `super()`. Thus calling `chris.view()` really constructs `new Function(body_of_default_display)` and then immediately calls it.
+5. For instance methods (not the constructor), use an IIFE (“immediately invoked function expression”) if you want to type the `this` keyword to make it clear to code readers that the display applies to a person. Note that inside the `Person.View` class, `this` refers to the instance of that class, not an instance of `Person`. So we must invoke the IIFE in the context of `self`.
 
 ## Static Method View
 
