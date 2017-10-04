@@ -6,6 +6,8 @@ Most views are instance methods and belong to a class, but some views can be sta
 
 # Code Templates
 
+**UPDATE:** I wrote a [`View` class] (link to repo, pending) to make this process much easier than previous methodologies. Everything below has been updated accordingly.
+
 ## Instance Method View
 
 ### Code
@@ -23,62 +25,42 @@ class Person {
   }
   /**
    * @summary Render this person in HTML. // [#1]
-   * @type {Person.View}
+   * @see Person.VIEW
+   * @type {View}
    */
   get view() {
-    let self = this // [#3]
     /**
-     * @summary A set of functions returning HTML output. // [#1]
+     * @summary This view object is a set of functions returning HTML output. // [#1]
      * @description Available displays:
      * - `Person#view.default()` - default display
      * - `Person#view.cap()` - display the name with a capitalization option
-     * @namespace Person.View
-     * @type {!Object<function(?):string>}
+     * @namespace Person.VIEW
+     * @type {View}
      */
-    return {
-      /**
-       * Default display. Takes no arguments. // [#2]
-       * Return a `<span>` element with this name.
-       * @summary Call `Person#view.default()` to render this display.
-       * @memberof Person.View
-       * @version STABLE
-       * @returns {string} HTML output
-       */
-      default() {
-        return (function () {
-          return `<span>${this.name}</span>`
-        }).call(self) // #[3]
-      },
+    /**
+     * Default display. Takes no arguments. // [#2]
+     * Return a `<span>` element with this name.
+     * @summary Call `Person#view()` to render this display.
+     * @function Person.VIEW.default
+     * @version STABLE
+     * @returns {string} HTML output
+     */
+    return new View(function () {
+      return `<span>${this.name}</span>` // [#3]
+    }, this) // [#3]
       /**
        * Return an `<h1>` element with this person’s name, optionally capitalized. // [#2]
        * @summary Call `Person#view.cap()` to render this display.
-       * @memberof Person.View
+       * @function Person.VIEW.cap
        * @version STABLE
        * @param   {boolean} capitalize `true` if you want the output capitalized
        * @returns {string} HTML output
        */
-      cap(capitalize) {
-        return (function () {
-          return `<h1>${(capitalized) ? this.name.toUpperCase() : this.name}</h1>`
+      .addDisplay(function cap(capitalize) { // [#4]
+          return `<h1>${(capitalized) ? this.name.toUpperCase() : this.name}</h1>` // [#3]
           // better:
           // return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${this.name}</h1>`
-        }).call(self) // #[3]
-      },
-    }
-  }
-
-  /**
-   * @summary Render the default display.
-   * @description Shortcut for `this.view.default()`.
-   * @type {string}
-   * @throws {ReferenceError} if default display has not been defined
-   */
-  get display() {
-    try {
-      return this.view.default() // [#4]
-    } catch (e) {
-      throw new ReferenceError('Person#view.default has not been defined.')
-    }
+      })
   }
 }
 ```
@@ -86,25 +68,22 @@ class Person {
 ### Test
 ```js
 let chris = new Person('Chris')
-chris.view.default() // '<span>Chris</span>'
+chris.view() // '<span>Chris</span>' // you need the parens () to call the View function
 chris.view.cap(true) // '<h1>CHRIS</h1>'
 chris.view.cap(false) // '<h1>Chris</h1>'
-chris.display() // '<span>Chris</span>'
 ```
 
 ### Discussion
 `Person#view` is a getter, meaning that to “call” it you’ll type `chris.view` in your code. ([Read more about getter functions on MDN.](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get))
-The getter returns an object literal (the “view”) with function values. These functions are called “displays”, and they must each return a single string. There *must* be one default display (called `default`), and it must take zero parameters. All non-default displays can take any number and type of parameters, which should be documented thoroughly.
+The getter returns a View object (that is, an instance of `View`). This object is basically a function with “own properties,” which are each functions themselves. These functions are called “displays,” and each must return a single string. For non-static views (views for instantiable classes), there *must* be one default display, which takes zero parameters and is passed to the `new View()` constructor. When you call the view as a function, the default display is returned. When you call the view’s own properties, those return the other displays. All non-default displays can take any number and type of parameters, which should be documented thoroughly. Views for static classes need not—*and should not*—have a default display; we cover this in the next section.
 
-In the example above, there are two displays: `default` and `cap`. By design, `Person#view.default` takes zero parameters and returns a string. `Person#view.cap` is an alternative display that takes one parameter.
-
-In addition to the `#view` getter method, this class also has a `#display` getter method, which is simply a shortcut for `Person#view.default`.
+[Read the API docs for `class View` here.] (link to docs, pending)
 
 ### Footnotes
-1. The description of the `#view` getter should be short and indicate the type: a virtual type called `Person.View`. (Virtual types are for documentation only, and `Person.View` serves solely to group the displays in the docs.) In addition to documenting `Person#view`, you should also document the return value (the object literal) as the `Person.View` namespace. In this documentation, list each display with a short description for quick reference. Like a table of contents.
-2. Document each display thoroughly. The `@summary` should tell users how to call the display, and the `@description` should describe the markup returned. Also include `@memberof` because JSDoc doesn’t recognize children of return statements.
-3. Inside our instance method `#view`, the `this` keyword refers to an instance of `Person`. However, from within the inner function definitions, `this` would refer to the object literal. Therefore we declare `let self = this` so that we can reference this person instance from inside the object literal, and for each display we wrap the returned value with an IIFE (“immediately invoked function expression”), called in the context of `self`.
-4. If `Person#view.default` is undefined, attempting to call it will throw an error. Instead of an unhelpful “undefined is not a function”, we catch it and instead throw a more descriptive error.
+1. The description of the `#view` getter should be short and indicate the returned type: `View`. Also provide a link to the virtual namespace called `Person.VIEW` (which serves solely to group the displays in the docs). In addition to documenting `Person#view`, you should also document the return value (the View object) as the `Person.VIEW` namespace. In this documentation, list each display with a short description for quick reference. Like a table of contents.
+2. Document each display thoroughly. The `@summary` should tell users how to call the display, and the `@description` should describe the markup returned. Also use the JSDoc tag `@function` to tell JSDoc it’s a function and that it’s a member of `Person.VIEW`.
+3. In the Person class, we pass `this` as the 2nd parameter to the new view. It uses this person as its data object. Inside each display function, `this` refers to the person (not the view itself). It’s all taken care of inside the [`View` class] (link to source, pending).
+4. When adding a display, you must provide a *named function*. This allows you to access the display later.
 
 ## Static Method View
 
@@ -117,43 +96,43 @@ In addition to the `#view` getter method, this class also has a `#display` gette
 class Util {
   /** @private */ constructor() {}
   /**
-   * @summary Render any data in HTML. // [#2]
+   * @summary Render any data in HTML. // [#3]
+   * @see Util.VIEW
    * @param   {*} data any data to render
-   * @returns {Util.View} a function returning HTML output
+   * @returns {View}
    */
   static view(data) { // [#1]
     /**
-     * @summary A set of functions returning HTML output. // #[2]
+     * @summary This view object is a set of functions returning HTML output. // #[3]
      * @description Available displays:
      * - `Util.view(data).cap()` - display a person’s name with a capitalization option
-     * @namespace Util.View
-     * @type {!Object<function(?):string>}
+     * @namespace Util.VIEW
+     * @type {View}
      */
-    return {
+    return new View(null, data) // [#2]
       /**
-       * Return a `<span>` element with a person’s name. // #[3]
+       * Return a `<span>` element with a person’s name. // #[4]
        * @summary Call `Util.view(data).person()` to render this display.
-       * @memberof Util.View
+       * @function Util.VIEW.person
        * @version STABLE
        * @returns {string} HTML output
        */
-      person() {
-        return `<span>${data.name}</span>` // [#4]
-      },
+      .addDisplay(function person() {
+        return `<span>${this.name}</span>` // [#5]
+      })
       /**
-       * Return an `<h1>` element with a person’s name, optionally capitalized. // #[3]
+       * Return an `<h1>` element with a person’s name, optionally capitalized. // #[4]
        * @summary Call `Util.view(data).cap()` to render this display.
-       * @memberof Util.View
+       * @function Util.VIEW.cap
        * @version STABLE
        * @param   {boolean} capitalize `true` if you want the output capitalized
        * @returns {string} HTML output
        */
-      cap(capitalize) {
-        return `<h1>${(capitalized) ? data.name.toUpperCase() : data.name}</h1>` // [#4]
+      .addDisplay(function cap(capitalize) {
+        return `<h1>${(capitalized) ? this.name.toUpperCase() : this.name}</h1>` // [#5]
         // better:
-        // return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${data.name}</h1>`
-      },
-    }
+        // return `<h1 style="text-transform: ${(capitalize) ? 'uppercase' : 'normal'}">${this.name}</h1>`
+      })
   }
 }
 ```
@@ -161,7 +140,8 @@ class Util {
 ### Test
 ```js
 let chris = { name: 'Chris' }
-Util.view(chris) // { person: [Function: person], cap: [Function: cap] }
+Util.view(chris) // View { [Function: ...], _DATA: ... }
+Util.view(chris)() // ReferenceError!
 Util.view(chris).person() // '<span>Chris</span>'
 Util.view(chris).cap(true) // '<h1>CHRIS</h1>'
 Util.view(chris).cap(false) // '<h1>Chris</h1>'
@@ -170,10 +150,11 @@ Util.view(chris).cap(false) // '<h1>Chris</h1>'
 ### Discussion
 In the examples above, `Person` is too small to be its own class. So instead of creating a whole class `Person` and constructing an instance `new Person('Chris')`, we just use a generic object `{name: 'Chris'}`. Now since the `Object` class doesn’t have a `Object#view` instance method (and `Object#toString` is not good enough), we use a static utility class and create a static method on it that takes our data as a parameter.
 
-Instead of an instantiable class, `Util` is a static class (a.k.a “namespace”), used for globally-accessible fields and methods. `Util.view` is a static method containing displays that don’t belong in a data type. Like `Person#view`, `Util.view` returns a simple object literal with function values. This view differs in that it does not have a default display.
+Instead of an instantiable class, `Util` is a static class (a.k.a “namespace”), used for globally-accessible fields and methods. `Util.view` is a static method containing displays that don’t belong in a data type. Like `Person#view`, `Util.view` returns a simple object literal with function values. But unlike `Person#view`, `Util.view` is not a getter (it takes data as a parameter), and it does not have a default display.
 
 ### Footnotes
-1. Note the change in function signature. This is a static method, and not a getter. It takes exactly one argument, of any type. There is no reference to `this` anywhere.
-2. Document the param type and virtual return type of the `Util.view` method. Then as in `Person#view`, describe the returned object literal as a namespace with a list of available displays.
-3. As in `Person#view`, document each display thoroughly, using `@summary` to tell users how to call it, and `@memberof` to tell JSDoc who its parent is.
-4. Inside the static displays, we use the param `data` instead of `this` or `self` to make it clear to code readers that we’re in a static function.
+1. Note the change in function signature. This is a static method, and not a getter. It takes exactly one argument, of any type.
+2. In the view constructor, we pass `null` instead of a function, because static views should not have a default display.
+3. Document the param type and return type of the `Util.view` method. Then as in `Person#view`, describe the returned view object as a virtual namespace with a list of available displays.
+4. As in `Person#view`, document each display thoroughly, using `@summary` to tell users how to call it, and `@function` to tell JSDoc what it is and where it belongs.
+5. Inside each display function, `this` refers to the data provided at construction.
