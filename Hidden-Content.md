@@ -17,26 +17,26 @@ method | clickable | tab&shy;able | screen reader | layout | SEO | animatable | 
 # Types of Hidden-ness
 
 ## Visually Hidden
-Use positioning or sizing (most of the CSS methods above) to hide an element visually while still leaving it accessible to screen readers. This method is best for exposing elements to visually-impaired users who are not able to perceive visual cues on the page.
+Use positioning or sizing (most of the CSS methods above) to hide an element visually while still leaving it accessible to screen readers. This method is best for exposing elements that help users who are not able to perceive visual cues on the page, without distracting sighted users. An example of such an element is a [skip link](https://github.com/chharvey/chharvey.github.io/wiki/Accessible-Skip-Links).
 
 ## Accessibly Hidden
-Use `[aria-hidden="true"]` to hide an element from assistive technology and the accessibility tree. Depending on your stylesheet, these elements may still be exposed visually, and it is best practice to leave them as such. This method is best for elements that add visual flair to a page but are not semantically important and cannot be done solely through CSS (such as the use of background images).
+Use [`[aria-hidden="true"]`](https://www.w3.org/TR/wai-aria/states_and_properties#aria-hidden) to hide an element from assistive technology and the [accessibility tree](https://developers.google.com/web/fundamentals/accessibility/semantics-builtin/the-accessibility-tree). Depending on your stylesheet, these elements may still be exposed visually, and it is best practice to leave them as such. This method is best for elements that add visual flair to a page but are not semantically important and cannot be replaced with css-only solutions. For example, in [a button with an icon](https://github.com/chharvey/chharvey.github.io/wiki/Accessible-Icon-Links) *and text* (if the icon uses a glyph or ligature and cannot be presented with pure css), you should hide the icon from screen readers so as not to distract the listener. They will still receive the text content of the button.
 
 *`[role="none"]`… coming soon…*
 
 ## Semantically Hidden
-Use the HTML `[hidden]` attribute to hide the element completely from the front end, effectively removing it from  user agents’ rendering of the DOM. Elements with the `[hidden]` attribute are not visible in any *presentation*, though they are still parsed and evaluated on the back end. Use this method on elements that are no longer, or not yet, relevant to the current browsing context, but that could possibly be exposed to the user at a later time.
+Use the [html `[hidden]` attribute](https://www.w3.org/TR/html/editing.html#the-hidden-attribute) to hide the element completely from the front end, effectively removing it from  user agents’ rendering of the DOM. Elements with the `[hidden]` attribute are not exposed in any *presentation* (visual or otherwise), though they are still parsed and evaluated on the back end. Use this method on elements that are no longer, or not yet, relevant to the current browsing context, but that could possibly be exposed to the user at a later time.
 
-For example, content that has already loaded but that is only available after login should be semantically hidden from users before they’ve logged in. Another example is exposing a text field to a user only after a checkbox has been ticked. Since the text field is only relevant to the user once the checkbox is ticked, it should have the `[hidden]` attribute until the user ticks the box (the attribute can then be removed with Javascript).
+Content that has already loaded but that is, e.g., only available after login should be semantically hidden from users before they’ve logged in. Another example is exposing a text field to a user only after a checkbox has been ticked. Since the text field is only relevant to the user once the checkbox is ticked, it should have the `[hidden]` attribute until the user ticks the box (the attribute can then be removed with Javascript).
 
-Most browsers by default style `[hidden]` elements such that they are not visually exposed, and screen readers are supposed to do so as well. Thus it is not necessary to visually hide `[hidden]` elements or add `[aria-hidden="true"]` yourself. And unlike visually hidden elements, `[hidden]` elements are not shown at all, even when CSS is disabled.
+Most browsers style `[hidden]` elements such that they are not visually exposed, and screen readers are supposed to do so as well. Thus it is not necessary to visually hide these elements or add `[aria-hidden="true"]` yourself. And unlike visually hidden elements, `[hidden]` elements are not shown at all, even when CSS is disabled.
 
 **Note:** Be sure not to use `[hidden]` to hide content that you do not want evaluated by search engines and back-end tools like Structured Data parsers. This attribute hides content from the front end only, but the content could still influence SEO. There are ways of hiding content from SEO, which are not discussed in this article.
 
 ## Not Displayed
 The CSS properties `display: none;` or `visibility: hidden;` are tricky because they do not easily fit into any of the 3 categories above. While CSS `display` and `visibility` typically affect only visual media, some screen readers (driven by a rendering engine) have learnt to ignore these elements as well. However, they are still exposed to the DOM and other semantic parsers, so other screen readers driven by these engines would still expose these elements to users. Therefore I would consider `display: none;` and `visibility: hidden;` to be dynamic states that could change at any time during user interaction, and that wouldn’t require any semantic HTML attributes.
 
-For example, use `display: none;` to hide the mobile menu button on large screens.
+For instance, use `display: none;` to hide the mobile menu button on large screens.
 
 ```css
 @media screen and (min-width: 45em) {
