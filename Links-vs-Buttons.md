@@ -50,7 +50,7 @@ There are different types of buttons, whose functions each give a promise to the
 - `button[type="reset"]` resets all the fields in the button’s form to their default value
 - `button[type="submit"]` submits the button’s form
 - `button[type="button"]` does nothing, apart from any author-defined scripts
-  (such as opening a dialog popup or modifying the DOM).
+  (such as opening a dialog popup or modifying the DOM)
 
 None of these promises are guaranteed by links.
 
@@ -84,7 +84,7 @@ While it’s okay to deviate slightly from those standards with your brand style
 mixing the styles of native elements can be very confusing and even frustrating to users.
 Put it this way: you wouldn’t put bullets on an ordered list, would you?
 
-When a hyperlink *looks* like a button, users may not realize they’ll be taken away from
+When a hyperlink *looks* like a button, users might not realize they’ll be taken away from
 the current page upon click. If there’s any unsaved work, it could be lost.
 Therefore, a common response of designers/developers is to simply
 have the link open in a new window—also bad UX, but for reasons not discussed here.
@@ -127,19 +127,19 @@ Therefore, any styling of “live” hyperlinks should be done with the `a[href]
 More information is available in the
 [HTML Recommendation](https://www.w3.org/TR/html52/textlevel-semantics.html#the-a-element).
 
-The reasoning behind this principle is that we may have a situation in which
+The reasoning behind this principle is that we might have a situation in which
 a possible hyperlink may be added, which is not yet determined at compile time.
 For example, this could be done via front-end script after the user loads the page,
 or conditionally based on a database entry.
-In these situations and we cannot change the element on the fly
+In these situations, we cannot change the element on the fly
 (e.g. we cannot change a `<span>` to an `<a>`),
-thus it is best practice to use an `<a>` element,
+so it’s best to write an `<a>` element,
 and than use logic to adjust the attributes if and when necessary.
 
-You should also put the `[role="none"]` attribute on anchor placeholders,
-so that assistive technology does not misidentify them as active hyperlinks.
+You should also put the `[role="none presentation"]` attribute on anchor placeholders,
+so that older assistive technology does not misidentify them as active hyperlinks.
 When an anchor placeholder does become a live hyperlink, the `[href]` attribute should be added
-(whose value is the target’s URL), and `[role="none"]` should be removed.
+(whose value is the target’s URL), and `[role]` should be removed.
 
 # Code Examples
 
@@ -185,7 +185,7 @@ button:hover {
 
 Differentiate between hyperlinks and anchor placeholders.
 ```html
-before state change: <a role="none"><img class="disabled" src="info.svg" alt=""/> details not available</a>
+before state change: <a role="none presentation"><img class="disabled" src="info.svg" alt=""/> details not available</a>
 after  state change: <a href="./details.html"><img src="info.svg" alt=""/> more details</a>
 ```
 
