@@ -18,16 +18,51 @@ As stated above, [the `title` attribute is not very accessible](https://silktide
 Additionally, it offers no <abbr title="Search Engine Optimization">SEO</abbr> benefits.
 Still, authors fill in this field because it is available in most <abbr title="Content Management System">CMS</abbr>s.
 
+<figure>
+<h3 id="example-bad-link-title"><strong>Bad</strong> Example:</h3>
+<pre>
+Minimum Design Loads and Associated Criteria for Buildings and Other Structures.
+Digital access to both ASCE/SEI 7-16 and 7-10.
+&lt;a href="//asce7.info" title="Learn More"&gt;Learn More&lt;/a&gt;.
+</pre>
+<figcaption><p>The link text “Learn More” is duplicated into the <code>title</code> attribute.
+	It is not perceivable to all users, and when it <em>is</em> perceivable, it’s redundant,
+	and possibly annoying. This usage of the <code>title</code> attribute is utterly useless.
+	Furthermore, the link text “Learn More” is not meaningful.</p></figcaption>
+</figure>
+
 Instead of using `title`, authors should include descriptive information in the link text itself.
 Not only will this text be perceivable to everyone, but it is more helpful when skimming or
 “tabbing through” a page, and it also bumps up your search engine rankings.
+
+<figure>
+<h3 id="example-good-link-short">Good Example (link text short enough):</h3>
+<pre>
+Minimum Design Loads and Associated Criteria for Buildings and Other Structures.
+Digital access to both &lt;a href="//asce7.info"&gt;ASCE/SEI 7-16 and 7-10&lt;/a&gt;.
+</pre>
+<figcaption><p>The link contains meaningful text, and is short enough that it makes a good link.</p></figcaption>
+</figure>
 
 Sometimes there is no way around having a long description in the link text.
 When a hyperlink is longer than a single phrase, it can be annoying or confusing to users.
 Here we can use the `aria-label` attribute, which will be exposed to assistive technology
 while being hidden from visual agents.
 We can put our long descriptive text in `aria-label`, while keeping our visual link text nice and short.
-An example of this is below.
+
+<figure>
+<h3 id="example-good-link-long">Good Example (link text too long):</h3>
+<pre>
+Minimum Design Loads and Associated Criteria for Buildings and Other Structures.
+Digital access to both ASCE/SEI 7-16 and 7-10.
+&lt;a href="//asce7.info" aria-label="Access the Documents"&gt;Learn More&lt;/a&gt;.
+</pre>
+<figcaption><p>Users with screen readers will hear “Access the Documents”,
+	while sighted users will see “Learn More”.
+	This technique is useful when we would otherwise have a link that is too long
+	(containing more than a single phrase).</p></figcaption>
+</figure>
+
 
 There is one case in which using `title` on a link is acceptable:
 only when the link does not contain textual content.
@@ -35,63 +70,28 @@ In such cases, the link could be styled with CSS, or it might contain an image.
 Because CSS and imagery should not be relied upon to convey meaningful content though,
 the `title` attribute may be used as alternative text.
 
-### Examples of Link Titles
+<figure>
+<h3 id="example-good-link-empty">Good Example (empty link / link with empty elements):</h3>
+<pre>
+&lt;a title="Home" href="/"&gt;&lt;i class="glyphicons glyphicons-home"&gt;&lt;/i&gt;&lt;/a&gt;
+</pre>
+<figcaption><p>The <code>title</code> attribute labels an empty element. We should use <code>title</code>
+	instead of <code>aria-label</code> so that its value is exposed to users who aren’t using a screen reader.
+	In this example, screen readers will read the value of <code>title</code>.
+	(Read why in the next section.)</p></figcaption>
+</figure>
 
-
-#### **Bad** Example:
-
-```html
-Minimum Design Loads and Associated Criteria for Buildings and Other Structures.
-Digital access to both ASCE/SEI 7-16 and 7-10.
-<a href="//asce7.info" title="Learn More">Learn More</a>.
-```
-
-The link text “Learn More” is duplicated into the `title` attribute.
-It is not perceivable to all users, and when it *is* perceivable, it’s redundant, and possibly annoying.
-This usage of the `title` attribute is utterly useless. Furthermore, the link text “Learn More” is not meaningful.
-
-#### Good Example (link text short enough):
-
-```html
-Minimum Design Loads and Associated Criteria for Buildings and Other Structures.
-Digital access to both <a href="//asce7.info">ASCE/SEI 7-16 and 7-10</a>.
-```
-
-The link contains meaningful text, and is short enough that it makes a good link.
-
-#### Good Example (link text too long):
-
-```html
-Minimum Design Loads and Associated Criteria for Buildings and Other Structures.
-Digital access to both ASCE/SEI 7-16 and 7-10.
-<a href="//asce7.info" aria-label="Access the Documents">Learn More</a>.
-```
-
-Users with screen readers will hear “Access the Documents”, while sighted users will see “Learn More”.
-This technique is useful when we would otherwise have a link that is too long
-(containing more than a single phrase).
-
-#### Good Example (empty link / link with empty elements):
-
-```html
-<a title="Home" href="/"><i class="glyphicons glyphicons-home"></i></a>
-```
-
-The `title` attribute labels an empty element.
-We should use `title` instead of `aria-label` so that its value is exposed to users not using a screen reader.
-In this example, screen readers will read the value of `title`. (Read why in the next section.)
-
-#### Good Example (link containing an image):
-
-```html
-<a title="Home" href="/"><img alt="Home" src="logo.png"/></a>
-```
-
-In this case, `title` is needed in addition to `alt`,
-because `alt` is only exposed to those using a screen reader, or those who can’t or don’t download the image.
-For everyone else, since we cannot rely on iconography
-(not all users know that a “house” icon or the site logo represents the home page),
-`title` is needed to convey this information.
+<figure>
+<h3 id="example-good-link-image">Good Example (link containing an image):</h3>
+<pre>
+&lt;a title="Home" href="/"&gt;&lt;img alt="Home" src="logo.png"/&gt;&lt;/a&gt;
+</pre>
+<figcaption><p>In this case, <code>title</code> is needed in addition to <code>alt</code>, because
+	<code>alt</code> is only exposed to those using a screen reader, or those who can’t/don’t
+	download the image. For everyone else, since we cannot rely on iconography (not everyone knows
+	that a “house” icon or the site logo represents the home page), <code>title</code> is needed
+	to convey this information.</p></figcaption>
+</figure>
 
 ## `title` is Used in the Accessible Name Calculation
 
@@ -126,9 +126,12 @@ The `title` attribute on an
 specifies the expansion of the abbreviation.
 Some user agents have default styles for this element’s attribute.
 
-```html
-<abbr title="American Society of Civil Engineers">ASCE</abbr>
-```
+<figure>
+<pre>
+&lt;abbr title="American Society of Civil Engineers"&gt;ASCE&lt;/abbr&gt;
+</pre>
+<figcaption><p>“ASCE” is an abbreviation (technically, an initialism) of “American Society of Civil Engineers”.</p></figcaption>
+</figure>
 
 ### Definition Titles
 
@@ -137,11 +140,14 @@ The `title` attribute on a
 specifies the exact term being defined.
 This is useful when you want to define a word while displaying it in a different form or tense.
 
-```html
-An important step in our process is <dfn title="templatize">templatizing</dfn> page layouts,
-and by that I mean looking at similar (but not identical) page layouts and
+<figure>
+<pre>
+An important step in our process is &lt;dfn title="templatize"&gt;templatizing&lt;/dfn&gt;
+page layouts, and by that we mean looking at similar (but not identical) page layouts and
 creating a single template that satisfies all of them.
-```
+</pre>
+<figcaption><p>The actual term being defined is “templatize”, but the form we want is a gerund: “templatizing”.</p></figcaption>
+</figure>
 
 ### Input Titles
 
@@ -149,7 +155,11 @@ The `title` attribute on an
 [`<input>` element](https://www.w3.org/TR/html52/sec-forms.html#element-attrdef-input-title)
 with a `pattern` attribute specifies a human-readable description of that `pattern` attribute’s value.
 
-```html
-<input type="text" pattern="[0-9][A-Z]{3}"
-  title="A digit followed by three uppercase letters."/>
-```
+<figure>
+<pre>
+&lt;input type="text" pattern="[0-9][A-Z]{3}"
+	title="A single digit followed by three uppercase letters."/&gt;
+</pre>
+<figcaption><p>The natural-language phrase “A single digit followed by three uppercase letters”
+	describes the RegEx pattern “<code>[0-9][A-Z]{3}</code>”.</p></figcaption>
+</figure>
