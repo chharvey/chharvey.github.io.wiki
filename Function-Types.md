@@ -2,6 +2,7 @@
 An **impure** function causes semantically observable side-effects,
 such as modifying a global object or a parameter passed by reference.
 A **pure** function is a function that is not impure.
+Sometimes, you will see the terms **destructive** and **non-destructive**, respectively.
 
 ```js
 function radiiToAreas_impure(radii) {
@@ -51,7 +52,7 @@ Deterministic functions embody the essence of the mathematical definition of a f
 that for every given input, there exists exactly one unique output, which never changes.
 A **deterministic** function will return the same exact result every time it is called.
 A **nondeterministic** function may return a different result depending on previous transactions.
-Usually, nondeterministic functions are *stateful*, but they can be *stateless* if (pseudo-)randomness is involved.
+Usually, nondeterministic functions are *stateful*, but they can be *stateless*.
 
 ```js
 function multiply(n, m) {
@@ -60,22 +61,20 @@ function multiply(n, m) {
 multiply(2,3) // 6
 multiply(2,3) // 6
 multiply(2,3) // 6
-function multiplyByRandom(n, random) {
-  return n * random
+function multiplyByRandom(n, gen) {
+  return n * gen.random()
 }
-multiplyByRandom(2, Math.random()) // 0.63804
-multiplyByRandom(2, Math.random()) // 0.97757
-multiplyByRandom(2, Math.random()) // 1.63764
+multiplyByRandom(2, Math) // 0.63804
+multiplyByRandom(2, Math) // 1.63764
+multiplyByRandom(2, Math) // 0.97757
 ```
 
 The function `multiply` is deterministic because it returns the same result every time it’s called with the same arguments.
 A function is deterministic only if its arguments are immutable, e.g., primitive types.
-When the arguments of a function are mutable types, e.g., objects, then
+When the arguments of a function are mutable types, e.g., objects, arrays, or functions (callbacks), then
 the function cannot be deterministic, because
 it’s possible to call it again with the same arguments and obtain a different result.
-The same can be said about functions taking function parameters.
-If a nondeterministic function, e.g., `Math.random()`, can be passed as an argument
-to `multiplyByRandom`, then that function is nondeterministic.
+`multiplyByRandom`, by contrast, is nondeterministic. It is also stateless.
 
 # Recursive vs. Explicit
 A **recursive** function eventually calls itself.

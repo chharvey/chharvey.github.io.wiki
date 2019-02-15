@@ -144,7 +144,7 @@ but that’s a whole other thing.
 
 ## Anchor Placeholders
 
-I recommended not styling `<a>` elements without the `[href]` attribute.
+I recommend not styling `<a>` elements without the `[href]` attribute.
 Such elements are “placeholder anchors”, which do not lead anywhere.
 These placeholders should not be visibly discernible from surrounding prose,
 as they merely represent placeholders for where hyperlinks *could* be placed,
