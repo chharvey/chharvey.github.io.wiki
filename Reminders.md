@@ -1,23 +1,5 @@
 # HTML
 
-## Boolean Attributes
-
-In HTML4, the blatant presence of a boolean attribute implied it was true, and the absence of the attribute implied it was false. This blanket rule led to many confusing loopholes, such as setting the attribute's value to a nonstandard string or boolean keyword. With `[checked="false"]` for example, the Element's `[checked]` attribute would be rendered as true. This is because the attribute was present, despite its value being `"false"`.
-
-In HTML5, there are exactly three valid ways to mark up an Element with a boolean attribute as true: you must include the attribute either as shorthand form (without a value), or with exactly one of two values: the empty string, or a string matching the attribute's name. There is exactly one valid way to mark up the attribute as false: simply do not include it in the opening tag. The examples below are all valid HTML5 and are semantically equivalent. In addition, the last two examples are valid XML.
-
-    <div itemscope> This is valid HTML but invalid XML! </div>
-    <div itemscope=""> This is valid HTML and also valid XML. </div>
-    <div itemscope="itemscope"> This is also valid HTML and XML, but a bit verbose. </div>
-
-**The following examples are *incorrect and invalid* ways to use a boolean attribute.**
-
-    <div itemscope="true"> This is invalid! </div>
-    <div itemscope="false"> This is invalid and misleading! </div>
-    <div itemscope="1"> This is also invalid! </div>
-    <div itemscope="0"> This is also invalid! </div>
-    <div itemscope="any-other-nonempty-string"> This is also invalid! </div>
-
 ## Enumerated Attributes
 
 Enumerated attributes are attributes whose values must be chosen from a pre-defined set. An example would be `[data-status]`: its value must be exactly one of `"draft"`, `"complete"`, or `"released"`.
