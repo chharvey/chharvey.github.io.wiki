@@ -19,7 +19,7 @@
 
 - Use tabs for indentation; use spaces for vertical alignment.
 - Use exactly 1 tab per indentation level *(see Aside below)*.
-- Use tabs for only indentation, not for any other reason.
+- Use tabs for indentation only (not for any other reason).
 - Never proceed a sequence of tabs with any character other than a new line.
 - A sequence of tabs may be followed by a sequence of spaces, for vertically aligning text.
 
@@ -46,7 +46,7 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 
 
 ## Examples
-- Always put spaces directly inside same-line curly braces, and following colons, semicolons, and commas.
+- Always put spaces directly inside one-line curly braces, and following colons, semicolons, and commas.
 	(Exception: omit spaces inside empty curly braces.)
 	```html
 	<style>
@@ -61,7 +61,7 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 		var obj2 = {}
 	</script>
 	```
-- Spaces may either be inserted or omitted from same-line square brackets, whichever makes the code more readable.
+- Spaces may either be inserted or omitted from one-line square brackets, whichever makes the code more readable.
 	```js
 	var arr = [1, 2, 3]
 	var arr = [ 1, 2, 3 ]
@@ -206,8 +206,8 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	let voidify = function () {}
 	let TestChamber = class { constructor() {} }
 	```
-- Always omit spaces after function and method names, and omit spaces after class names when calling/constructing.
-	Do not omit the space after class names in class definitions.
+- Omit spaces after function and method names, but not class names in class definitions.
+	Omit spaces after function/method/class names when calling/constructing.
 	```js
 	function voidify() {}
 	//              ^ no space
