@@ -10,27 +10,29 @@
 
 
 ## General Rules
+
+### Whitespace
 - Use whitespace consistently and to improve code readability.
 - Never leave trailing whitespace at the end of a line.
 - When refactoring whitespace, more readable code takes precedence over more useful diffs.
 	That is, whitespace should be updated when refactoring, even if it makes the diff longer.
 	(Some diff tools can ignore whitespace-only changes.)
 
-
+### Indentation
 - Use tabs for indentation; use spaces for vertical alignment.
 - Use exactly 1 tab per indentation level *(see Aside below)*.
 - Use tabs for indentation only (not for any other reason).
 - Never proceed a sequence of tabs with any character other than a new line.
 - A sequence of tabs may be followed by a sequence of spaces, for vertically aligning text.
 
-
+### Line Breaks
 - In code, use blank lines only to separate code structures and improve readability.
 - Always leave a single blank line appended to the end of a file.
 - Keep lines of all code between 75–90 characters long to maximize readability.
 - Line breaks may be omitted when multiple, parallel code structures can fit on one line.
 - Line breaks may be added to improve readability and produce more useful diffs.
 
-
+### Writing Prose
 - When writing long passages of prose (in HTML, Markdown, etc.), use hard line breaks
 	to wrap text. Never let text soft-wrap or run over 100 characters per line.
 - Where possible, insert line breaks between sentences, phrases, clauses, etc.,
@@ -73,8 +75,7 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	```
 - Precede colons, semicolons, and commas with aligning spaces when there are differences,
 	but not when there are similarities.
-	```html
-	<script>
+	```js
 		var obj = {
 			one   : 1,
 			two   : 2,
@@ -87,20 +88,18 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 			'seven' , 'eight' , 'nine'  ,
 			//     ^ space before all commas
 		]
-	</script>
-	<style>
+	```
+	```css
 		.column-1 { width: 100%     ; margin-left:  0%     ; }
 		.column-2 { width:  50%     ; margin-left: 50%     ; }
 		.column-3 { width:  33.333% ; margin-left: 66.667% ; }
 		.column-4 { width:  25%     ; margin-left: 75%     ; }
 		/*                         ^ space before all semicolons */
 		/*               ^ no space before colons, because the properties are the same */
-	</style>
 	```
 - Use spaces to vertically align text.
 	Notice how the aligning spaces follow the indenting tabs. That’s allowed.
-	```html
-	<style>
+	```css
 	.selector {
 			background-image: linear-gradient(#fff, #ccc),
 			                  linear-gradient(#f3c, #4ec);
@@ -110,10 +109,15 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 			   -moz-transform: translate(100px) rotate(20deg);
 			        transform: translate(100px) rotate(20deg);
 		}
-	</style>
-	<script>
-		// TODO MISSING JSON EXAMPLE
-	</script>
+	```
+	```json
+	[
+		{ "name": "twitter" , "url": "//twitter.com/god"    , "text": "Follow God on Twitter"        },
+		{ "name": "google"  , "url": "//plus.google.com/god", "text": "Follow God on Google+"        },
+		{ "name": "facebook", "url": "//facebook.com/god"   , "text": "Like God on Facebook"         },
+		{ "name": "linkedin", "url": "//linkedin.com/god"   , "text": "Connect with God on LinkedIn" },
+		{ "name": "youtube" , "url": "//youtube.com/god"    , "text": "Watch God on YouTube"         }
+	]
 	```
 - Put spaces around math, logic, binary, and ternary operators. Never around unary operators.
 	```js
@@ -123,6 +127,12 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	let x = -i + 1
 	function nullify(x, y, ...z) { return null }
 	nullify(1, 2, ...[3, 4, 5])
+	```
+	Exception: for the purposes of readability, spaces may sometimes be omitted from math operators
+	(`+`, `-`, `*`, `/`, `**`), but *never* from comparison operators (`=`, `==`, `<`, `>`).
+- Omit spaces around the `=` in HTML attributes.
+	```html
+	<input type="checkbox" disabled=""/>
 	```
 
 
