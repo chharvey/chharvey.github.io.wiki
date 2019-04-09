@@ -130,10 +130,6 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	```
 	Exception: for the purposes of readability, spaces may sometimes be omitted from math operators
 	(`+`, `-`, `*`, `/`, `**`), but *never* from comparison operators (`=`, `==`, `<`, `>`).
-- Omit spaces around the `=` in HTML attributes.
-	```html
-	<input type="checkbox" disabled=""/>
-	```
 
 
 
@@ -148,6 +144,10 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	```html
 	<br/>
 	<img alt="" src=""/>
+	```
+- Omit spaces around the equals sign in attributes.
+	```html
+	<input type="checkbox" disabled=""/>
 	```
 - Block-level elements always get their own line. Inline-level elements should not.
 	```html
