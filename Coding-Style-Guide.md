@@ -1,21 +1,17 @@
-# Coding Style Guide
-
-
-
-## Formatting
+# Formatting
 This section covers presentational coding style.
 
 
-### Whitespace
+## Whitespace
 
-#### General
+### General
 - *Tip*: Turn on whitespace rendering in your code editor.
 - Never leave trailing whitespace at the end of a line.
 - Always leave a single trailing line break at the end of a file.
 - Always use LF line endings; never use CRLF.
 - Commit whitespace and/or formatting changes separately from any functional changes.
 
-#### Line Breaks
+### Line Breaks
 - *Tip*: Turn off soft-wrap in your code editor.
 - Keep all lines of code at a maximum of 80–100 characters.
 - Use line breaks to separate statements. It should be rare to have several statements on the same line.
@@ -33,7 +29,7 @@ This section covers presentational coding style.
 	- Using 3 blank lines is typically unnecessary. Use with discretion.
 	- 4 or more blank lines should never appear in a single file. Split the file into smaller files instead.
 
-##### Writing Prose
+#### Writing Prose
 - Hard-wrap long lines of prose text (e.g. in markup, template literals, etc.).
 - When hard-wrapping text within the same structure (e.g. paragraph), use a hanging indent.
 - Where possible, insert line breaks between sentences, phrases, clauses, etc.,
@@ -41,7 +37,7 @@ This section covers presentational coding style.
 - Never follow a one- or two-letter word with a line break.
 	Line breaks may follow three-letter words, but only rarely.
 
-#### Indentation
+### Indentation
 - Use tab characters (`\t`) for all indentation *(see Aside below)*.
 - Use exactly 1 tab per indentation level. Use tabs for indentation only (not for any other reason).
 - Never proceed a sequence of tabs with any character other than a new line.
@@ -54,7 +50,7 @@ Users with different visual preferences can use CSS or editor settings to adjust
 and future machines could understand the tab as an indentation level,
 where that matters (e.g., in whitespace-sensitive coding languages).*
 
-#### Vertical Alignment
+### Vertical Alignment
 - Several lines of code may be vertically aligned if they are within the same level of indentation,
 	and if the code on those lines is similar or parallel.
 - Use spaces for vertical alignment. Spaces instead of tabs will keep the pieces vertically aligned,
@@ -87,9 +83,9 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	```
 
 
-### Delimiters and Brace Style
+## Delimiters and Brace Style
 
-#### Separator Delimiters
+### Separator Delimiters
 - Always use semicolons at the end of:
 	- expression-statements
 	- variable and type declarations
@@ -138,7 +134,7 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	`;
 	```
 
-#### Grouping Delimiters
+### Grouping Delimiters
 - Place the opening brace after a space on the same line as the header.
 	For `if-else` blocks and `do-while` blocks, combine the `else` and `while` with the previous closing brace.
 	```js
@@ -197,7 +193,7 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	```
 
 
-### Punctuators
+## Punctuators
 - Always pad binary and ternary operators. Never pad unary operators or spread/rest syntax.
 	```js
 	if (!adopted && adopted !== false) { throw new Error(); }
@@ -216,7 +212,7 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 
 
 
-## HTML Specifics
+# HTML Specifics
 This section is specific to HTML and other related languages.
 
 - Omit spaces immediately inside tags and inside attribute values. Comments are opposite.
