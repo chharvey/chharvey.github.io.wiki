@@ -64,7 +64,7 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	⇥   ····y = 2;
 	}
 	```
-	However, this is rarely ever warrented; instead, line breaks and further indentation should be used.
+	However, this is rarely ever warranted; instead, line breaks and further indentation should be used.
 	```js
 	if (true) {
 	⇥   var
@@ -205,8 +205,8 @@ where that matters (e.g., in whitespace-sensitive coding languages).*
 	```
 - Always pad fat arrows.
 	```js
-	const expBin = (n) => { return 2 ** n }
-	return [1, 2, 3].map((n) => 2 ** n)
+	const expBin = (n) => { return 2 ** n; };
+	return [1, 2, 3].map((n) => 2 ** n);
 	```
 - Always enclose arrow function parameters in parentheses.
 
